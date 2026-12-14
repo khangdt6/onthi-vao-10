@@ -414,4 +414,77 @@ export const englishTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'anh-07',
+    subject: 'anh',
+    order: 7,
+    title: 'Ngữ âm (Phát âm – Trọng âm) & Giao tiếp thực tế',
+    subtitle: 'Quy tắc phát âm -ed / -s / nguyên âm dễ bẫy, trọng âm 2–3 âm tiết và mẫu câu giao tiếp',
+    examWeight: '1,5 – 2,0 điểm',
+    tags: ['Phonetics', 'Pronunciation', 'Word Stress', 'Communication'],
+    summary:
+      'Chiếm chắc chắn 4–6 câu mở đầu (1,0–1,5 điểm) trong đề thi vào 10 Hà Nội và TP.HCM. Đây là phần lấy điểm nhanh nhất trong 3 phút đầu phòng thi nếu thuộc lòng quy tắc trọng âm theo hậu tố và các bẫy phát âm nguyên âm.',
+    theorySections: [
+      {
+        heading: '1. Quy tắc phát âm đuôi `-ed` và `-s/-es` chuẩn 100%',
+        points: [
+          'Đuôi `-ed`: đọc là `/ɪd/` sau âm `/t/, /d/` (mẹo: *tôi đi*); đọc là `/t/` sau âm vô thanh `/k, s, ʃ, tʃ, p, f, θ/` (mẹo: *khi sang sông phải chờ thu phí*); đọc là `/d/` với các âm hữu thanh còn lại.',
+          'Đuôi `-s/-es`: đọc là `/ɪz/` sau `/s, z, ʃ, ʒ, tʃ, dʒ/` (đuôi chữ: *-s, -ss, -sh, -ch, -x, -ge, -ce*); đọc là `/s/` sau `/p, t, k, f, θ/` (mẹo: *phải kính phục tôi*); đọc là `/z/` với các âm còn lại.',
+          'Cẩn thận các từ ngoại lệ hay bẫy: *naked, wicked, learned (adj)* đọc `/ɪd/`; chữ `gh` phát âm `/f/` (*laughed* → `/t/`, *coughs* → `/s/`) hoặc câm (*ploughed* → `/d/`).',
+        ],
+      },
+      {
+        heading: '2. Quy tắc Trọng âm (Word Stress) đánh nhanh không cần tra từ điển',
+        points: [
+          'Từ 2 âm tiết: Đa số **Danh từ & Tính từ** nhấn âm 1 (*TAble, HAPpy, MOther*); đa số **Động từ** nhấn âm 2 (*beGIN, deCIDE, reLAX*). Ngoại lệ hay thi: *VI-sit, O-pen, LI-sten, OF-fer, HAP-pen* (động từ nhấn âm 1); *ma-CHINE, ho-TEL, po-LICE* (danh từ nhấn âm 2).',
+          'Nhấn **ngay trước** các hậu tố: `-tion / -sion` (*eduCAtion*), `-ic` (*ecoNOmic*), `-ial` (*inDUStrial*), `-ity` (*acTIvity*), `-logy / -graphy` (*biOlogy*).',
+          'Nhấn **chính vào** hậu tố: `-ee` (*employEE*), `-eer` (*volunTEER*), `-ese` (*VietnamESE*), `-ique` (*uNIQUE*), `-oo` (*bamBOO*).',
+          'Nhấn **cách 2 âm tính từ cuối** (âm thứ 3 từ phải sang) với hậu tố `-ate / -ize / -cy / -ty / -phy / -gy` (*CElebrate, ORganize, phoTOgraphy*).',
+        ],
+      },
+      {
+        heading: '3. Các tình huống Giao tiếp (Communication) xuất hiện nhiều nhất',
+        points: [
+          'Đáp lại lời khen (*What a nice dress!*): *Thank you. That\'s a nice compliment.* / *I\'m glad you like it.* (Tránh chọn *Of course* vì nghe tự cao).',
+          'Đáp lại lời cảm ơn (*Thanks a lot!*): *You\'re welcome.* / *My pleasure.* / *Don\'t mention it.* / *Not at all.*',
+          'Đáp lại lời xin lỗi (*I\'m sorry I\'m late*): *Never mind.* / *That\'s all right.* / *Don\'t worry about it.*',
+          'Đáp lại câu hỏi *Do you mind if I...?* (Bạn có phiền không?): Đồng ý (không phiền) phải trả lời phủ định: *Not at all.* / *No, of course not.* / *Please go ahead.*',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Bẫy kinh điển nhất phần Giao tiếp',
+        formula: 'Do / Would you mind + V-ing / if ...?  →  Đồng ý = "Not at all / No, go ahead" (KHÔNG chọn "Yes, I do")',
+      },
+    ],
+    commonMistakes: [
+      'Thấy chữ cái kết thúc bằng `e` rồi nhầm cách đọc `-ed` (phải xét **âm cuối** trước khi thêm `-ed`, ví dụ *liked* tận cùng là âm `/k/` nên đọc `/t/`).',
+      'Trả lời *"Yes, I do"* cho câu hỏi *"Do you mind if I open the window?"* (như vậy nghĩa là "Có, tôi rất phiền đấy!").',
+    ],
+    examTips: [
+      'Với câu trọng âm, luôn tìm các từ có hậu tố đặc trưng (`-tion`, `-ic`, `-ee`, `-ity`) trước để chốt chắc vị trí trọng âm của 2–3 đáp án rồi suy ra đáp án khác biệt.',
+    ],
+    problems: [
+      {
+        id: 'anh-07-p1',
+        title: 'Thực hành Ngữ âm, Trọng âm & Giao tiếp chuẩn đề vào 10',
+        difficulty: 'Cơ bản',
+        source: 'Cấu trúc câu 1–6 đề thi vào 10 Hà Nội & TP.HCM',
+        prompt:
+          '1) Chọn từ có phần gạch chân (`-ed`) phát âm khác các từ còn lại:\n   A. wash**ed**   B. laugh**ed**   C. decid**ed**   D. watch**ed**\n2) Chọn từ có vị trí trọng âm chính khác các từ còn lại:\n   A. volunteer   B. engineer   C. Vietnamese   D. tradition\n3) Chọn câu đáp phù hợp nhất:\n   – Mai: "Would you mind if I borrowed your dictionary for a minute?"\n   – Lan: "___"\n   A. Yes, I would.   B. Not at all. Here you are.   C. You\'re welcome.   D. That\'s a great idea.',
+        hints: [
+          'Câu 1: `decided` kết thúc bằng âm `/d/` → đọc `/ɪd/`.',
+          'Câu 2: Các đuôi `-eer`, `-ese` nhấn chính nó (âm 3); đuôi `-tion` nhấn ngay trước nó (âm 2).',
+          'Câu 3: Đồng ý với câu hỏi `Would you mind...` dùng `Not at all`.',
+        ],
+        solution: [
+          '**1) Chọn C (`decided`):** `decided` đọc `/ɪd/`; ba từ `washed, laughed, watched` đều đọc `/t/`.',
+          '**2) Chọn D (`tradition`):** `tra-DI-tion` nhấn âm 2 (trước `-tion`); `vol-un-TEER`, `en-gi-NEER`, `Vi-et-na-MESE` đều nhấn âm 3.',
+          '**3) Chọn B (`Not at all. Here you are.`):** Nghĩa là "Không phiền chút nào. Của bạn đây."',
+        ],
+        answer: '1) C | 2) D | 3) B',
+      },
+    ],
+  },
 ];

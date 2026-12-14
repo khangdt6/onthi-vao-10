@@ -330,4 +330,77 @@ export const literatureTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'van-06',
+    subject: 'van',
+    order: 6,
+    title: 'Tiếng Việt thực hành & Kỹ thuật viết Mở – Kết – Dẫn chứng ăn điểm',
+    subtitle: 'Phép liên kết, thành phần biệt lập, câu rút gọn/đặc biệt và kho dẫn chứng thời sự 2024–2026',
+    examWeight: '1,0 – 2,0 điểm (cộng điểm sáng tạo)',
+    tags: ['Tiếng Việt', 'Phép liên kết', 'Dẫn chứng NLXH', 'Kỹ thuật viết'],
+    summary:
+      'Kiến thức Tiếng Việt thực hành thường xuất hiện ở câu 1–2 phần Đọc hiểu hoặc lồng ghép yêu cầu phụ trong phần Viết (ví dụ: *"trong đoạn văn có sử dụng một thành phần biệt lập / một phép nối"*). Nắm chắc phần này giúp tránh mất oan 0,5–1,0 điểm và nâng chất lượng bài viết lên mức 8,5+.',
+    theorySections: [
+      {
+        heading: '1. Kiến thức Tiếng Việt hay hỏi nhất trong đề vào 10',
+        points: [
+          'Các phép liên kết câu và đoạn văn: **Phép lặp** (lặp từ ngữ), **Phép thế** (dùng đại từ/từ đồng nghĩa thay thế), **Phép nối** (tuy nhiên, bởi vì, hơn nữa, bên cạnh đó...), **Phép đồng nghĩa – trái nghĩa – liên tưởng**.',
+          'Thành phần biệt lập: **Tình thái** (chắc chắn, có lẽ, dường như...), **Cảm thán** (ôi, chao ôi, trời ơi...), **Gọi – đáp** (này, ơi, thưa...), **Phụ chú** (đặt trong ngoặc đơn, dấu gạch ngang hoặc giữa hai dấu phẩy để giải thích bổ sung).',
+          'Nghĩa tường minh và Hàm ý: phân biệt điều nói trực tiếp và điều người nói ngầm gửi gắm qua ngữ cảnh.',
+          'Phân biệt **Lời dẫn trực tiếp** (đặt trong ngoặc kép, giữ nguyên văn) và **Lời dẫn gián tiếp** (thuật lại ý, không dùng ngoặc kép).',
+        ],
+      },
+      {
+        heading: '2. Công thức Mở bài & Kết bài nhanh, tự nhiên, không sáo rỗng',
+        points: [
+          'Mở bài NLXH 2 câu chuẩn: Câu 1 nêu bối cảnh đời sống hiện đại (kỷ nguyên số, nhịp sống vội vã, hành trình trưởng thành của người trẻ) → Câu 2 dẫn trực tiếp vào vấn đề nghị luận.',
+          'Kết bài tạo dư âm: Khẳng định lại giá trị vấn đề + gửi gắm một lời nhắn nhủ chân thành mang góc nhìn của chính thế hệ Gen Z.',
+        ],
+      },
+      {
+        heading: '3. Kho 5 dẫn chứng thời sự "đa năng" (2024–2026) dễ dùng cho nhiều đề NLXH',
+        points: [
+          '**Lòng nhân ái & trách nhiệm cộng đồng:** Hình ảnh hàng nghìn tình nguyện viên, lực lượng cứu hộ và người dân cả nước chung tay hỗ trợ đồng bào miền Bắc khắc phục hậu quả bão số 3 (Yagi, 2024).',
+          '**Bảo vệ môi trường & hành động thiết thực:** Nhóm bạn trẻ *Sài Gòn Xanh* lội xuống những dòng kênh đen ô nhiễm để dọn hàng trăm tấn rác, lan tỏa phong trào sống xanh khắp cả nước.',
+          '**Ý chí vượt khó & khát vọng vươn lên:** Các học sinh Việt Nam liên tiếp giành Huy chương Vàng Olympic quốc tế (Toán, Lý, Hóa, Tin) hay các vận động viên khuyết tật Việt Nam tỏa sáng tại Paralympic.',
+          '**Giữ gìn bản sắc & kết nối thế hệ:** Dự án phục dựng hàng nghìn di ảnh liệt sĩ miễn phí của nhóm bạn trẻ *Team Lee* / *Skyline* bằng công nghệ số để trao tận tay các gia đình.',
+          '**Bản lĩnh làm chủ công nghệ & cảm xúc:** Xu hướng các trường học tổ chức ngày "không điện thoại", câu lạc bộ đọc sách và hoạt động thiện nguyện giúp học sinh kết nối thật với đời sống thay vì lệ thuộc mạng xã hội.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Cách trình bày khi đề có yêu cầu Tiếng Việt kèm theo đoạn văn',
+        formula: 'Viết đúng câu chứa yêu cầu  →  Gạch chân rõ từ ngữ đó  →  Chú thích ngắn ở dòng cuối đoạn (VD: Thành phần phụ chú: "...").',
+      },
+    ],
+    commonMistakes: [
+      'Có sử dụng phép liên kết hoặc thành phần biệt lập trong đoạn văn nhưng **quên gạch chân và chú thích** theo yêu cầu đề bài.',
+      'Kể dẫn chứng quá dài (chiếm nửa đoạn văn) thay vì tóm gọn trong 2–3 câu rồi phân tích ý nghĩa dẫn chứng.',
+    ],
+    examTips: [
+      'Dùng **thành phần phụ chú** (đặt giữa hai dấu gạch ngang `— ... —`) là cách dễ nhất và sang nhất để vừa đáp ứng yêu cầu Tiếng Việt vừa làm câu văn nghị luận có chiều sâu.',
+    ],
+    problems: [
+      {
+        id: 'van-06-p1',
+        title: 'Nhận diện phép liên kết và thành phần biệt lập trong đoạn ngữ liệu',
+        difficulty: 'Cơ bản',
+        source: 'Ôn luyện Tiếng Việt thực hành GDPT 2018',
+        excerpt:
+          '“Trong nhịp sống hiện đại, chiếc điện thoại thông minh — người bạn đồng hành quen thuộc của giới trẻ — mang lại kho tri thức khổng lồ. Tuy nhiên, nếu lệ thuộc quá mức vào nó, chúng ta sẽ dần đánh mất sự kết nối chân thành với những người thân yêu ngay bên cạnh.”',
+        prompt:
+          '1) Chỉ ra thành phần biệt lập có trong câu văn thứ nhất và gọi tên thành phần đó.\n2) Xác định hai phép liên kết được sử dụng giữa câu 1 và câu 2.',
+        hints: [
+          'Quan sát cụm từ nằm giữa hai dấu gạch ngang ở câu 1.',
+          'Ở câu 2, chú ý từ nối "Tuy nhiên" và đại từ thay thế "nó" (thay cho "chiếc điện thoại thông minh").',
+        ],
+        solution: [
+          '**1) Thành phần biệt lập:** Cụm từ *"— người bạn đồng hành quen thuộc của giới trẻ —"* là **thành phần phụ chú** (giải thích, bổ sung thêm thông tin cho "chiếc điện thoại thông minh").',
+          '**2) Hai phép liên kết giữa câu 1 và câu 2:**\n- **Phép nối:** sử dụng quan hệ từ *"Tuy nhiên"* ở đầu câu 2.\n- **Phép thế:** dùng đại từ *"nó"* ở câu 2 để thay thế cho *"chiếc điện thoại thông minh"* ở câu 1.',
+        ],
+        answer: '1) Thành phần phụ chú; 2) Phép nối ("Tuy nhiên") và Phép thế ("nó").',
+      },
+    ],
+  },
 ];

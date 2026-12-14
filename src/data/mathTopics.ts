@@ -582,4 +582,138 @@ export const mathTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'toan-08',
+    subject: 'toan',
+    order: 8,
+    title: 'Hàm số bậc nhất y = ax + b & Toán thực tế tuyến tính',
+    subtitle: 'Vị trí tương đối hai đường thẳng, bài toán cước phí – hóa đơn bậc thang và tương giao $(d)$ – $(P)$',
+    examWeight: '1,0 – 1,5 điểm',
+    tags: ['Hàm số bậc nhất', 'Toán thực tế', 'Tương giao', 'TP.HCM & Hà Nội'],
+    summary:
+      'Dạng toán ứng dụng hàm số bậc nhất $y = ax + b$ mô tả quy luật thực tế (giá cước taxi, cước điện thoại, lượng nước còn lại trong bể, tốc độ tăng trưởng doanh thu) xuất hiện rất đều đặn trong đề TP.HCM và nhiều tỉnh thành.',
+    theorySections: [
+      {
+        heading: '1. Kiến thức cốt lõi về đường thẳng $(d): y = ax + b$ ($a \\ne 0$)',
+        points: [
+          'Hệ số góc $a$: biểu thị tốc độ thay đổi của $y$ khi $x$ tăng $1$ đơn vị; tung độ gốc $b$: giá trị ban đầu khi $x = 0$.',
+          'Hai đường thẳng $y = ax + b$ và $y = a\'x + b\'$: song song $\\Leftrightarrow a = a\', b \\ne b\'$; cắt nhau $\\Leftrightarrow a \\ne a\'$; trùng nhau $\\Leftrightarrow a = a\', b = b\'$; vuông góc $\\Leftrightarrow a \\cdot a\' = -1$.',
+          'Cách lập công thức $y = ax + b$ từ $2$ cặp số liệu thực tế $(x_1; y_1)$ và $(x_2; y_2)$: thay vào lập hệ $2$ phương trình bậc nhất tìm $a, b$.',
+        ],
+      },
+      {
+        heading: '2. Hai bài toán thực tế tuyến tính hay gặp nhất',
+        points: [
+          'Bài toán tuyến tính đơn giản: chi phí gồm phần cố định $b$ (phí mở cửa, thuê bao) cộng phần biến đổi $ax$ (đơn giá $\\times$ số lượng).',
+          'Bài toán bậc thang (tiền điện, tiền nước, cước taxi nhiều chặng): tách tổng số $x$ thành từng định mức rõ ràng rồi cộng dồn chi phí từng bậc.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Xác định hệ số góc từ hai điểm $A(x_1; y_1)$ và $B(x_2; y_2)$',
+        formula: '$$a = \\frac{y_2 - y_1}{x_2 - x_1}, \\qquad b = y_1 - a x_1$$',
+      },
+      {
+        title: 'Khoảng cách giữa hai điểm $A(x_1; y_1)$ và $B(x_2; y_2)$',
+        formula: '$$AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$',
+      },
+    ],
+    commonMistakes: [
+      'Trong bài toán bậc thang, lấy toàn bộ số $x$ nhân với đơn giá bậc cao nhất thay vì tách riêng từng định mức.',
+      'Quên kiểm tra điều kiện $a \\ne 0$ khi bài toán yêu cầu "là hàm số bậc nhất".',
+    ],
+    examTips: [
+      'Khi đọc đồ thị đoạn thẳng trong bài toán thực tế, luôn ghi rõ tọa độ $2$ điểm mút $(x_1; y_1)$ và $(x_2; y_2)$ kèm đơn vị trên trục $Ox, Oy$ trước khi lập hệ phương trình tìm $a, b$.',
+    ],
+    problems: [
+      {
+        id: 'toan-08-p1',
+        title: 'Lập hàm số bậc nhất cho bài toán cước taxi theo chặng',
+        difficulty: 'Thông hiểu',
+        source: 'Dạng Toán thực tế trọng tâm TP.HCM',
+        prompt:
+          'Một hãng taxi tính giá cước như sau: giá mở cửa cho $1\\text{ km}$ đầu tiên là $15\\,000$ đồng; từ km thứ $2$ trở đi đến hết $20\\text{ km}$, mỗi km tính $12\\,000$ đồng.\n1) Viết công thức tính số tiền $y$ (đồng) phải trả theo quãng đường đi được $x$ (km) với $1 \\le x \\le 20$.\n2) Nếu anh Nam trả $171\\,000$ đồng thì anh Nam đã đi quãng đường dài bao nhiêu km?',
+        hints: [
+          'Với $x$ km ($1 \\le x \\le 20$), có $1\\text{ km}$ đầu giá $15\\,000$ đồng và $(x - 1)\\text{ km}$ sau giá $12\\,000$ đồng/km.',
+          'Thu gọn $y = 15\\,000 + 12\\,000(x - 1) = 12\\,000x + 3\\,000$.',
+        ],
+        solution: [
+          '**1) Lập công thức $y$ theo $x$:** Với $1 \\le x \\le 20$, quãng đường sau km đầu tiên là $x - 1$ (km).\nTổng số tiền phải trả là:\n$$y = 15\\,000 + 12\\,000(x - 1) = 12\\,000x + 3\\,000 \\text{ (đồng)}.$$',
+          '**2) Tìm quãng đường $x$ khi $y = 171\\,000$:**\nThay $y = 171\\,000$ vào công thức:\n$$12\\,000x + 3\\,000 = 171\\,000 \\Leftrightarrow 12\\,000x = 168\\,000 \\Leftrightarrow x = 14.$$',
+          'Giá trị $x = 14$ thỏa mãn $1 \\le x \\le 20$. Vậy anh Nam đã đi quãng đường dài $14\\text{ km}$.',
+        ],
+        answer: '1) $y = 12\\,000x + 3\\,000$; 2) $14\\text{ km}$.',
+      },
+    ],
+  },
+  {
+    id: 'toan-09',
+    subject: 'toan',
+    order: 9,
+    title: 'Toán thực tế Tối ưu & Bất đẳng thức phân loại 9,5–10',
+    subtitle: 'Tối ưu lợi nhuận – diện tích bằng hàm bậc hai và kỹ thuật chọn điểm rơi BĐT AM-GM',
+    examWeight: '0,5 điểm',
+    tags: ['Phân loại 9,5+', 'Toán tối ưu', 'Bất đẳng thức', 'Bài 5 Hà Nội'],
+    summary:
+      'Trong đề thi GDPT 2018 (đặc biệt Bài V đề Hà Nội từ 2025), câu phân loại 0,5 điểm chuyển dịch mạnh sang **bài toán thực tế tìm giá trị lớn nhất / nhỏ nhất** (tối ưu lợi nhuận bán hàng, tối ưu diện tích đất rào lưới, tối ưu chi phí làm hộp) song song với BĐT AM-GM truyền thống.',
+    theorySections: [
+      {
+        heading: '1. Phương pháp giải bài toán Tối ưu thực tế (Đưa về tam thức bậc hai)',
+        points: [
+          'Bước 1: Đặt ẩn $x$ (thường là số lần giảm giá, chiều rộng mảnh đất, hoặc số xe tăng thêm) kèm điều kiện thực tế chặt chẽ.',
+          'Bước 2: Biểu diễn đại lượng cần tối ưu (doanh thu, lợi nhuận, diện tích) dưới dạng tam thức bậc hai $f(x) = ax^2 + bx + c$.',
+          'Bước 3: Đưa về dạng bình phương hoàn hảo $f(x) = a\\left(x + \\frac{b}{2a}\\right)^2 + k$. Nếu $a < 0$ thì $\\max f(x) = k$ tại $x = -\\frac{b}{2a}$; nếu $a > 0$ thì $\\min f(x) = k$ tại $x = -\\frac{b}{2a}$.',
+          'Bước 4: Nếu $x$ buộc phải là số nguyên mà $-\\frac{b}{2a}$ không nguyên, xét hai giá trị nguyên gần $-\\frac{b}{2a}$ nhất để kết luận chính xác.',
+        ],
+      },
+      {
+        heading: '2. Kỹ thuật Bất đẳng thức AM-GM chọn điểm rơi',
+        points: [
+          'Dự đoán dấu "=" xảy ra (thường tại vị trí đối xứng $x = y = z$ hoặc giá trị biên từ giả thiết).',
+          'Tách ghép các số hạng sao cho khi áp dụng $a + b \\ge 2\\sqrt{ab}$, hai số hạng $a$ và $b$ bằng nhau đúng tại điểm rơi.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Cực trị tam thức bậc hai $f(x) = ax^2 + bx + c$ ($a \\ne 0$)',
+        formula: '$$f(x) = a\\left(x + \\frac{b}{2a}\\right)^2 + \\left(c - \\frac{b^2}{4a}\\right)$$',
+      },
+      {
+        title: 'Bất đẳng thức Cauchy-Schwarz dạng phân thức (Engel)',
+        formula: '$$\\frac{a^2}{x} + \\frac{b^2}{y} \\ge \\frac{(a+b)^2}{x+y} \\quad (x, y > 0), \\text{ dấu "=" khi } \\frac{a}{x} = \\frac{b}{y}$$',
+      },
+    ],
+    commonMistakes: [
+      'Bỏ quên điều kiện nguyên của $x$ khi đỉnh parabol $-\\frac{b}{2a}$ là số thập phân (ví dụ số chiếc xe hay số phòng cho thuê phải là số nguyên).',
+      'Áp dụng BĐT AM-GM nhưng các dấu "=" ở từng bước không xảy ra đồng thời tại cùng một giá trị biến.',
+    ],
+    examTips: [
+      'Bài toán tối ưu thực tế bằng tam thức bậc hai dễ ăn trọn 0,5 điểm hơn nhiều so với BĐT thuần túy — hãy luôn bình tĩnh đặt ẩn và biểu diễn đại lượng cần tìm theo $x$.',
+    ],
+    problems: [
+      {
+        id: 'toan-09-p1',
+        title: 'Bài toán thực tế tối ưu lợi nhuận kinh doanh (định hướng Bài V Hà Nội 2025)',
+        difficulty: 'Vận dụng cao',
+        source: 'Mô hình Bài V GDPT 2018 Hà Nội',
+        prompt:
+          'Một công ty du lịch dự định tổ chức tour tham quan với giá vé $1\\,000\\,000$ đồng/người. Ở mức giá này sẽ có $60$ khách đăng ký. Qua khảo sát, cứ giảm giá vé $50\\,000$ đồng/người thì sẽ có thêm $5$ khách đăng ký. Biết chi phí cố định cho chuyến đi là $20\\,000\\,000$ đồng và chi phí phục vụ mỗi khách là $300\\,000$ đồng. Hỏi công ty nên bán vé với giá bao nhiêu để thu được lợi nhuận lớn nhất?',
+        hints: [
+          'Gọi $x$ là số lần giảm giá $50\\,000$ đồng ($x \\ge 0$). Giá vé mới là $1\\,000\\,000 - 50\\,000x$, số khách là $60 + 5x$.',
+          'Lợi nhuận trên mỗi khách là $(1\\,000\\,000 - 50\\,000x) - 300\\,000 = 700\\,000 - 50\\,000x$ (đồng).',
+        ],
+        solution: [
+          'Đặt đơn vị tính tiền là **nghìn đồng** cho gọn. Gọi $x$ là số lần giảm giá $50$ nghìn đồng ($x \\ge 0$).',
+          'Giá vé sau giảm là $1000 - 50x$ (nghìn đồng); số khách đăng ký là $60 + 5x$ (người).',
+          'Lợi nhuận thu được từ mỗi khách (sau khi trừ chi phí phục vụ $300$ nghìn đồng/khách) là $(1000 - 50x) - 300 = 700 - 50x$ (nghìn đồng).',
+          'Tổng lợi nhuận $L(x)$ (nghìn đồng) của công ty là:\n$$L(x) = (700 - 50x)(60 + 5x) - 20\\,000 = -250x^2 + 500x + 22\\,000.$$',
+          'Biến đổi về dạng bình phương:\n$$L(x) = -250(x^2 - 2x + 1) + 22\\,250 = -250(x - 1)^2 + 22\\,250 \\le 22\\,250.$$',
+          'Dấu "=" xảy ra khi $x = 1$ (thỏa mãn). Khi đó giá vé tối ưu là $1\\,000\\,000 - 50\\,000 \\cdot 1 = 950\\,000$ đồng/người và lợi nhuận lớn nhất đạt $22\\,250\\,000$ đồng.',
+        ],
+        answer: 'Nên bán vé với giá $950\\,000$ đồng/người (lợi nhuận tối đa $22\\,250\\,000$ đồng).',
+      },
+    ],
+  },
 ];

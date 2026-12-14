@@ -4,18 +4,20 @@ import {
   BookOpen,
   LayoutDashboard,
   ClipboardCheck,
+  FileText,
   CheckCircle2,
   Menu,
   X,
 } from 'lucide-react';
-import { allTopics, subjectMeta } from './data';
+import { allTopics, pastExams, subjectMeta } from './data';
 import type { SubjectId } from './types/study';
 import { OverviewView } from './components/OverviewView';
 import { TopicDetailView } from './components/TopicDetailView';
 import { QuickQuizView } from './components/QuickQuizView';
+import { PastExamsView } from './components/PastExamsView';
 import { RichText } from './components/RichText';
 
-type ActiveMode = 'overview' | 'topics' | 'quiz';
+type ActiveMode = 'overview' | 'topics' | 'exams' | 'quiz';
 
 const STORAGE_KEY = 'onthi10_completed_topics_v1';
 
@@ -149,7 +151,19 @@ export default function App() {
               }`}
             >
               <BookOpen className="h-4 w-4" />
-              Kho chuyên đề ({allTopics.length})
+              Chuyên đề ({allTopics.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('exams')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
+                mode === 'exams'
+                  ? 'bg-slate-100 text-[#0F172A]'
+                  : 'text-slate-600 hover:text-[#0F172A]'
+              }`}
+            >
+              <FileText className="h-4 w-4" />
+              Đề thi 2024–2026 ({pastExams.length})
             </button>
             <button
               type="button"
@@ -161,7 +175,7 @@ export default function App() {
               }`}
             >
               <ClipboardCheck className="h-4 w-4" />
-              Luyện đề nhanh
+              Luyện nhanh
             </button>
           </nav>
 
@@ -189,7 +203,8 @@ export default function App() {
             [
               { id: 'overview', label: 'Tổng quan' },
               { id: 'topics', label: 'Chuyên đề' },
-              { id: 'quiz', label: 'Luyện đề' },
+              { id: 'exams', label: 'Đề 2 năm' },
+              { id: 'quiz', label: 'Luyện nhanh' },
             ] as const
           ).map((nav) => (
             <button
@@ -213,9 +228,12 @@ export default function App() {
             completedIds={completedIds}
             onStartSubject={startSubject}
             onOpenTopic={openTopic}
+            onOpenExams={() => setMode('exams')}
             onStartQuiz={() => setMode('quiz')}
           />
         )}
+
+        {mode === 'exams' && <PastExamsView />}
 
         {mode === 'quiz' && <QuickQuizView onOpenTopic={openTopic} />}
 

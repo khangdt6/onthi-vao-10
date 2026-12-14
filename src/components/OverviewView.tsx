@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, ClipboardCheck, Layers } from 'lucide-react';
-import { allTopics, examBlueprints, subjectMeta } from '../data';
+import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Layers } from 'lucide-react';
+import { allTopics, examBlueprints, pastExams, subjectMeta } from '../data';
 import type { SubjectId } from '../types/study';
 import { RichText } from './RichText';
 
@@ -8,6 +8,7 @@ interface OverviewViewProps {
   completedIds: string[];
   onStartSubject: (subject: SubjectId) => void;
   onOpenTopic: (topicId: string) => void;
+  onOpenExams: () => void;
   onStartQuiz: () => void;
 }
 
@@ -15,6 +16,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   completedIds,
   onStartSubject,
   onOpenTopic,
+  onOpenExams,
   onStartQuiz,
 }) => {
   const [blueprintTab, setBlueprintTab] = useState<SubjectId>('toan');
@@ -41,9 +43,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               Hệ thống chuyên đề luyện thi vào lớp 10
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-              Tổng hợp đầy đủ 18 chuyên đề cốt lõi cho 3 môn thi công lập Toán, Ngữ Văn và Tiếng Anh
-              theo Chương trình GDPT 2018. Có công thức chuẩn KaTeX, bài tập kèm lời giải ẩn/hiện,
-              cấu trúc đề Hà Nội – TP.HCM và bộ câu hỏi luyện nhanh.
+              Tổng hợp đầy đủ {totalTopics} chuyên đề cốt lõi cho 3 môn thi công lập Toán, Ngữ Văn và
+              Tiếng Anh theo Chương trình GDPT 2018, kèm {pastExams.length} bộ đề thi chính thức hai
+              năm gần nhất (2024–2026) của Hà Nội & TP.HCM có lời giải chi tiết.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button
@@ -52,7 +54,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
               >
                 <BookOpen className="h-4 w-4" />
-                Mở kho chuyên đề
+                Mở {totalTopics} chuyên đề
+              </button>
+              <button
+                type="button"
+                onClick={onOpenExams}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+              >
+                <FileText className="h-4 w-4" />
+                Xem đề thi 2024–2026
               </button>
               <button
                 type="button"
@@ -60,7 +70,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
               >
                 <ClipboardCheck className="h-4 w-4" />
-                Làm bài luyện đề nhanh
+                Luyện đề nhanh
               </button>
             </div>
           </div>
@@ -237,7 +247,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="rounded-lg border border-slate-200 p-4">
             <div className="text-xs font-bold text-[#1D4ED8]">Giai đoạn 1 · Xây nền chắc</div>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Hoàn thành đủ lý thuyết, công thức và bài tập cơ bản ở cả 18 chuyên đề. Mục tiêu nắm chắc 7,5–8,0 điểm không sai câu nhận biết – thông hiểu.
+              Hoàn thành đủ lý thuyết, công thức và bài tập cơ bản ở cả {totalTopics} chuyên đề. Mục tiêu nắm chắc 7,5–8,0 điểm không sai câu nhận biết – thông hiểu.
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 p-4">

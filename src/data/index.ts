@@ -2,6 +2,7 @@ import { mathTopics } from './mathTopics';
 import { literatureTopics } from './literatureTopics';
 import { englishTopics } from './englishTopics';
 import { examBlueprints, quizQuestions } from './blueprintsAndQuizzes';
+import { pastExams } from './pastExams';
 import type { StudyTopic, SubjectId } from '../types/study';
 
 export const allTopics: StudyTopic[] = [
@@ -55,4 +56,4 @@ export const subjectMeta: Record<
   },
 };
 
-export { mathTopics, literatureTopics, englishTopics, examBlueprints, quizQuestions };
+export { mathTopics, literatureTopics, englishTopics, examBlueprints, quizQuestions, pastExams };

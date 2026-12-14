@@ -61,3 +61,25 @@ export interface ExamBlueprint {
   highlights: string[];
   breakdown: { part: string; score: string; detail: string }[];
 }
+
+export interface PastExamSection {
+  partTitle: string;
+  score: string;
+  excerpt?: string;
+  question: string;
+  solution: string[];
+  finalAnswer?: string;
+}
+
+export interface PastExam {
+  id: string;
+  subject: SubjectId;
+  year: string; // e.g., "2026–2027", "2025–2026", "2024–2025"
+  examDate: string; // e.g., "08/06/2025"
+  region: 'Hà Nội' | 'TP.HCM';
+  title: string;
+  duration: string;
+  badge: string; // e.g., "Đề chính thức · GDPT 2018"
+  overview: string;
+  sections: PastExamSection[];
+}

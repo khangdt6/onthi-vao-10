@@ -124,7 +124,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                               checked ? 'text-emerald-600' : 'text-slate-300 group-hover:text-slate-400'
                             }`}
                           />
-                          <span className="line-clamp-1 font-medium">{topic.title}</span>
+                          <span className="line-clamp-1 font-medium">
+                            <RichText text={topic.title} inline />
+                          </span>
                         </button>
                       </li>
                     );

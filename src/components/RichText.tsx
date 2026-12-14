@@ -4,10 +4,10 @@ import katex from 'katex';
 interface RichTextProps {
   text: string;
   className?: string;
+  inline?: boolean;
 }
 
 function renderInlineFormatting(segment: string, keyPrefix: string): React.ReactNode[] {
-  // Handle **bold**, *italic*, and `code`
   const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   const parts = segment.split(tokenRegex);
   return parts.map((part, idx) => {
@@ -51,48 +51,51 @@ function renderLatex(math: string, displayMode: boolean): string {
   }
 }
 
-export const RichText: React.FC<RichTextProps> = ({ text, className = '' }) => {
-  // Split by display math $$...$$ or inline math $...$
-  const mathRegex = /(\$\$[\s\S]+?\$\$|\$(?!\$)[^$\n]+?\$)/g;
+const MATH_REGEX = /(\$\$[\s\S]+?\$\$|\$(?!\$)[^$\n]+?\$)/g;
+
+function renderSegments(line: string, lineKey: string): React.ReactNode[] {
+  const segments = line.split(MATH_REGEX);
+  return segments.map((seg, segIdx) => {
+    if (seg.startsWith('$$') && seg.endsWith('$$')) {
+      const html = renderLatex(seg.slice(2, -2), true);
+      return (
+        <span
+          key={`dm-${lineKey}-${segIdx}`}
+          className="my-2 block overflow-x-auto"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      );
+    }
+    if (seg.startsWith('$') && seg.endsWith('$') && seg.length > 2) {
+      const html = renderLatex(seg.slice(1, -1), false);
+      return (
+        <span
+          key={`im-${lineKey}-${segIdx}`}
+          className="inline-block align-baseline"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      );
+    }
+    return (
+      <React.Fragment key={`txt-${lineKey}-${segIdx}`}>
+        {renderInlineFormatting(seg, `${lineKey}-${segIdx}`)}
+      </React.Fragment>
+    );
+  });
+}
+
+export const RichText: React.FC<RichTextProps> = ({ text, className = '', inline = false }) => {
+  if (inline) {
+    return <span className={className}>{renderSegments(text, 'inline')}</span>;
+  }
+
   const lines = text.split('\n');
 
   return (
     <div className={`space-y-2 leading-relaxed ${className}`}>
       {lines.map((line, lineIdx) => {
         if (!line.trim()) return <div key={`empty-${lineIdx}`} className="h-1" />;
-
-        const segments = line.split(mathRegex);
-        return (
-          <div key={`line-${lineIdx}`}>
-            {segments.map((seg, segIdx) => {
-              if (seg.startsWith('$$') && seg.endsWith('$$')) {
-                const html = renderLatex(seg.slice(2, -2), true);
-                return (
-                  <div
-                    key={`dm-${lineIdx}-${segIdx}`}
-                    className="my-2 overflow-x-auto"
-                    dangerouslySetInnerHTML={{ __html: html }}
-                  />
-                );
-              }
-              if (seg.startsWith('$') && seg.endsWith('$') && seg.length > 2) {
-                const html = renderLatex(seg.slice(1, -1), false);
-                return (
-                  <span
-                    key={`im-${lineIdx}-${segIdx}`}
-                    className="inline-block align-baseline"
-                    dangerouslySetInnerHTML={{ __html: html }}
-                  />
-                );
-              }
-              return (
-                <React.Fragment key={`txt-${lineIdx}-${segIdx}`}>
-                  {renderInlineFormatting(seg, `${lineIdx}-${segIdx}`)}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        );
+        return <div key={`line-${lineIdx}`}>{renderSegments(line, String(lineIdx))}</div>;
       })}
     </div>
   );

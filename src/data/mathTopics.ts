@@ -70,19 +70,19 @@ export const mathTopics: StudyTopic[] = [
         difficulty: 'Thông hiểu',
         source: 'Cấu trúc đề thi vào 10 Hà Nội',
         prompt:
-          'Cho hai biểu thức $A = \\frac{\\sqrt{x} + 2}{\\sqrt{x} - 3}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} - 3} + \\frac{6\\sqrt{x}}{9 - x} - \\frac{3}{\\sqrt{x} + 3}$ với $x \\ge 0, x \\ne 9$.\n1) Tính giá trị của $A$ khi $x = 16$.\n2) Chứng minh $B = \\frac{\\sqrt{x} - 3}{\\sqrt{x} + 3}$.\n3) Đặt $P = A \\cdot B$. Tìm tất cả các giá trị nguyên của $x$ để $P$ nhận giá trị nguyên.',
+          'Cho hai biểu thức $A = \\frac{\\sqrt{x} + 9}{\\sqrt{x} - 3}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} - 3} + \\frac{6\\sqrt{x}}{9 - x} - \\frac{3}{\\sqrt{x} + 3}$ với $x \\ge 0, x \\ne 9$.\n1) Tính giá trị của $A$ khi $x = 16$.\n2) Chứng minh $B = \\frac{\\sqrt{x} - 3}{\\sqrt{x} + 3}$.\n3) Đặt $P = A \\cdot B$. Tìm tất cả các giá trị nguyên của $x$ để $P$ nhận giá trị nguyên.',
         hints: [
           'Đổi dấu $\\frac{6\\sqrt{x}}{9 - x} = -\\frac{6\\sqrt{x}}{x - 9} = -\\frac{6\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$.',
-          'Với $P = \\frac{\\sqrt{x}+2}{\\sqrt{x}+3} = 1 - \\frac{1}{\\sqrt{x}+3}$, chú ý $\\sqrt{x}+3 \\ge 3$.',
+          'Tách phần nguyên $P = \\frac{\\sqrt{x}+9}{\\sqrt{x}+3} = 1 + \\frac{6}{\\sqrt{x}+3}$, chú ý $\\sqrt{x}+3 \\ge 3$ và nhớ đối chiếu ĐKXĐ $x \\ne 9$.',
         ],
         solution: [
-          '**1) Tính $A$ khi $x = 16$:** Thay $x = 16$ (thỏa mãn ĐKXĐ) vào $A$, ta được $A = \\frac{\\sqrt{16}+2}{\\sqrt{16}-3} = \\frac{4+2}{4-3} = 6$.',
+          '**1) Tính $A$ khi $x = 16$:** Thay $x = 16$ (thỏa mãn ĐKXĐ) vào $A$, ta được $A = \\frac{\\sqrt{16}+9}{\\sqrt{16}-3} = \\frac{4+9}{4-3} = 13$.',
           '**2) Rút gọn $B$:** Với $x \\ge 0, x \\ne 9$, mẫu thức chung là $(\\sqrt{x}-3)(\\sqrt{x}+3)$:\n$$B = \\frac{\\sqrt{x}(\\sqrt{x}+3) - 6\\sqrt{x} - 3(\\sqrt{x}-3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\frac{x + 3\\sqrt{x} - 6\\sqrt{x} - 3\\sqrt{x} + 9}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$$\n$$B = \\frac{x - 6\\sqrt{x} + 9}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\frac{(\\sqrt{x}-3)^2}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\frac{\\sqrt{x}-3}{\\sqrt{x}+3} \\quad (\\text{đpcm}).$$',
-          '**3) Tìm $x \\in \\mathbb{Z}$ để $P \\in \\mathbb{Z}$:**\nTa có $P = A \\cdot B = \\frac{\\sqrt{x}+2}{\\sqrt{x}-3} \\cdot \\frac{\\sqrt{x}-3}{\\sqrt{x}+3} = \\frac{\\sqrt{x}+2}{\\sqrt{x}+3} = 1 - \\frac{1}{\\sqrt{x}+3}$.',
-          'Vì $x \\ge 0 \\Rightarrow \\sqrt{x} \\ge 0 \\Rightarrow \\sqrt{x} + 3 \\ge 3 \\Rightarrow 0 < \\frac{1}{\\sqrt{x}+3} \\le \\frac{1}{3}$. Suy ra $\\frac{2}{3} \\le P < 1$.',
-          'Trong nửa khoảng $\\left[\\frac{2}{3}; 1\\right)$ không có giá trị nguyên nào. Vậy không tồn tại giá trị nguyên của $x$ để $P$ nguyên.',
+          '**3) Tìm $x \\in \\mathbb{Z}$ để $P \\in \\mathbb{Z}$:**\nTa có $P = A \\cdot B = \\frac{\\sqrt{x}+9}{\\sqrt{x}-3} \\cdot \\frac{\\sqrt{x}-3}{\\sqrt{x}+3} = \\frac{\\sqrt{x}+9}{\\sqrt{x}+3} = 1 + \\frac{6}{\\sqrt{x}+3}$.',
+          'Để $P \\in \\mathbb{Z}$ thì $\\frac{6}{\\sqrt{x}+3} \\in \\mathbb{Z}$. Vì $x \\in \\mathbb{Z}$ và $x \\ge 0$, kết hợp $\\sqrt{x}+3 \\ge 3$ nên $\\sqrt{x}+3$ phải là ước nguyên dương của $6$ lớn hơn hoặc bằng $3$, tức là $\\sqrt{x}+3 \\in \\{3; 6\\}$.',
+          '- Với $\\sqrt{x} + 3 = 3 \\Leftrightarrow \\sqrt{x} = 0 \\Leftrightarrow x = 0$ (thỏa mãn ĐKXĐ $x \\ge 0, x \\ne 9$).\n- Với $\\sqrt{x} + 3 = 6 \\Leftrightarrow \\sqrt{x} = 3 \\Leftrightarrow x = 9$ (**loại** vì vi phạm ĐKXĐ $x \\ne 9$).\nVậy giá trị nguyên duy nhất cần tìm là $x = 0$.',
         ],
-        answer: '1) $A = 6$; 2) đpcm; 3) Không tồn tại $x \\in \\mathbb{Z}$ thỏa mãn.',
+        answer: '1) $A = 13$; 2) đpcm; 3) $x = 0$.',
       },
       {
         id: 'toan-01-p2',
@@ -120,7 +120,7 @@ export const mathTopics: StudyTopic[] = [
         heading: '1. Các nhóm toán thực tế xuất hiện nhiều nhất',
         points: [
           'Nhóm Tài chính – Mua sắm: Giảm giá chồng giảm giá (giá sau giảm $a\\%$ là $P(1 - \\frac{a}{100})$), thuế VAT, tính tiền điện/nước theo định mức.',
-          'Nhóm Chuyển động: $S = v \\cdot t$; xuôi dòng $v_{xuôi} = v_{thực} + v_{nước}$, ngược dòng $v_{ngược} = v_{thực} - v_{nước}$.',
+          'Nhóm Chuyển động: $S = v \\cdot t$; xuôi dòng $v_{\\text{xuôi}} = v_{\\text{thực}} + v_{\\text{nước}}$, ngược dòng $v_{\\text{ngược}} = v_{\\text{thực}} - v_{\\text{nước}}$.',
           'Nhóm Năng suất – Làm chung/riêng: Coi toàn bộ công việc là $1$ đơn vị; nếu làm một mình hết $x$ giờ thì $1$ giờ làm được $\\frac{1}{x}$ công việc.',
           'Nhóm Hình học – Thực tế: Tăng/giảm kích thước mảnh đất hình chữ nhật, tính số sản phẩm kế hoạch và thực tế vượt mức.',
         ],
@@ -128,7 +128,7 @@ export const mathTopics: StudyTopic[] = [
       {
         heading: '2. Trình bày chuẩn tránh mất điểm trình bày',
         points: [
-          'Gọi ẩn phải kèm đầy đủ **đơn vị** và **điều kiện chặt** (ví dụ: $x, y \\in \\mathbb{N}^*$ hoặc $x > v_{nước}$).',
+          'Gọi ẩn phải kèm đầy đủ **đơn vị** và **điều kiện chặt** (ví dụ: $x, y \\in \\mathbb{N}^*$ hoặc $x > v_{\\text{nước}}$).',
           'Mọi đại lượng trung gian biểu diễn theo ẩn đều phải ghi rõ đơn vị.',
           'Giải hệ xong bắt buộc có dòng: "Đối chiếu với điều kiện bài toán, ta thấy $x = \\dots, y = \\dots$ thỏa mãn" rồi mới kết luận.',
         ],
@@ -402,7 +402,7 @@ export const mathTopics: StudyTopic[] = [
       },
     ],
     commonMistakes: [
-      'Nhầm giữa rút đồng thời 2 thẻ (không kể thứ tự: $\{1; 2\}$ và $\{2; 1\}$ là một) với rút lần lượt từng thẻ (có kể thứ tự: $(1; 2) \\ne (2; 1)$).',
+      'Nhầm giữa rút đồng thời 2 thẻ (không kể thứ tự: $\\{1; 2\\}$ và $\\{2; 1\\}$ là một) với rút lần lượt từng thẻ (có kể thứ tự: $(1; 2) \\ne (2; 1)$).',
       'Quên viết kết quả xác suất dưới dạng phân số tối giản.',
       'Tính tổng tần số $N$ sai do đếm sót một giá trị trong bảng số liệu thô.',
     ],
@@ -419,7 +419,7 @@ export const mathTopics: StudyTopic[] = [
         prompt:
           'Một hộp chứa $5$ tấm thẻ cùng loại được đánh số lần lượt là $1, 2, 3, 4, 5$. Lấy ngẫu nhiên đồng thời $2$ tấm thẻ từ hộp.\n1) Mô tả không gian mẫu $\\Omega$ và cho biết số phần tử $n(\\Omega)$.\n2) Tính xác suất của biến cố $A$: "Tổng các số ghi trên hai tấm thẻ là một số nguyên tố".',
         hints: [
-          'Vì lấy đồng thời $2$ thẻ nên kết quả là các cặp không kể thứ tự $\{a; b\}$ với $1 \\le a < b \\le 5$.',
+          'Vì lấy đồng thời $2$ thẻ nên kết quả là các cặp không kể thứ tự $\\{a; b\\}$ với $1 \\le a < b \\le 5$.',
           'Các số nguyên tố nhỏ hơn $10$ là $2, 3, 5, 7$.',
         ],
         solution: [
@@ -544,7 +544,7 @@ export const mathTopics: StudyTopic[] = [
     keyFormulas: [
       {
         title: 'Góc nội tiếp & Góc ở tâm cùng chắn một cung',
-        formula: '$$\\widehat{ACB} = \\frac{1}{2}\\widehat{AOB} = \\frac{1}{2}\\text{sđ}\\overparen{AB}$$',
+        formula: '$$\\widehat{ACB} = \\frac{1}{2}\\widehat{AOB} = \\frac{1}{2}\\text{sđ}\\overset{\\frown}{AB}$$',
       },
       {
         title: 'Phương tích của một điểm với đường tròn (hệ thức cát tuyến – tiếp tuyến)',

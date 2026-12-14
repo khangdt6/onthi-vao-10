@@ -13,6 +13,7 @@ import type { SubjectId } from './types/study';
 import { OverviewView } from './components/OverviewView';
 import { TopicDetailView } from './components/TopicDetailView';
 import { QuickQuizView } from './components/QuickQuizView';
+import { RichText } from './components/RichText';
 
 type ActiveMode = 'overview' | 'topics' | 'quiz';
 
@@ -292,7 +293,7 @@ export default function App() {
                                 : 'font-medium text-slate-700'
                             }`}
                           >
-                            {topic.title}
+                            <RichText text={topic.title} inline />
                           </div>
                         </div>
                       </button>

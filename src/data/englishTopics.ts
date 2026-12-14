@@ -80,9 +80,9 @@ export const englishTopics: StudyTopic[] = [
       {
         heading: '1. Cặp thì dễ nhầm & hay thi nhất',
         points: [
-          'Quá khứ đơn ($V_2/V_{ed}$) vs Hiện tại hoàn thành ($have/has + V_3/V_{ed}$): QKĐ có mốc thời gian cụ thể đã kết thúc (*yesterday, last year, in 2020, ago*); HTHT gắn với *since, for, yet, already, just, ever, never, recently, so far*.',
+          'Quá khứ đơn ($V_2/V_{ed}$) vs Hiện tại hoàn thành ($\\text{have/has} + V_3/V_{ed}$): QKĐ có mốc thời gian cụ thể đã kết thúc (*yesterday, last year, in 2020, ago*); HTHT gắn với *since, for, yet, already, just, ever, never, recently, so far*.',
           'Phối hợp Quá khứ tiếp diễn & Quá khứ đơn: Hành động đang diễn ra (*was/were + V-ing*) thì hành động khác xen vào (*V2/ed*) với *When / While*.',
-          'Quá khứ hoàn thành ($had + V_3/ed$): Hành động xảy ra trước một hành động khác trong quá khứ (*Before + QKĐ, QKHT*; *After + QKHT, QKĐ*).',
+          'Quá khứ hoàn thành ($\\text{had} + V_3/V_{ed}$): Hành động xảy ra trước một hành động khác trong quá khứ (*Before + QKĐ, QKHT*; *After + QKHT, QKĐ*).',
         ],
       },
       {

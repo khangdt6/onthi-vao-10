@@ -93,9 +93,11 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
         </div>
 
         <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
-          {topic.title}
+          <RichText text={topic.title} inline />
         </h1>
-        <p className="mt-2 text-base text-slate-600">{topic.subtitle}</p>
+        <p className="mt-2 text-base text-slate-600">
+          <RichText text={topic.subtitle} inline />
+        </p>
 
         <div className="mt-4 rounded-xl border border-slate-200/80 bg-white p-4 text-sm text-slate-700">
           <RichText text={topic.summary} />
@@ -143,14 +145,15 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
       </div>
 
       {/* Tab 1: Theory & Formulas */}
-      {activeTab === 'theory' && (
-        <div className="mt-6 space-y-6">
+      <div className={`mt-6 space-y-6 ${activeTab === 'theory' ? 'block' : 'hidden print:block'}`}>
           {topic.theorySections.map((section, idx) => (
             <section
               key={idx}
               className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
             >
-              <h2 className="text-base font-bold text-[#0F172A]">{section.heading}</h2>
+              <h2 className="text-base font-bold text-[#0F172A]">
+                <RichText text={section.heading} inline />
+              </h2>
               <ul className="mt-3.5 space-y-3">
                 {section.points.map((point, pIdx) => (
                   <li key={pIdx} className="flex gap-3 text-[15px] text-slate-700">
@@ -177,7 +180,9 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
                     key={idx}
                     className="rounded-lg border border-slate-200 bg-white p-4"
                   >
-                    <div className="text-xs font-semibold text-slate-500">{item.title}</div>
+                    <div className="text-xs font-semibold text-slate-500">
+                      <RichText text={item.title} inline />
+                    </div>
                     <div className="mt-1.5 text-[15px] font-medium text-[#0F172A]">
                       <RichText text={item.formula} />
                     </div>
@@ -191,12 +196,10 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
               </div>
             </section>
           )}
-        </div>
-      )}
+      </div>
 
       {/* Tab 2: Practice Problems */}
-      {activeTab === 'practice' && (
-        <div className="mt-6 space-y-6">
+      <div className={`mt-6 space-y-6 ${activeTab === 'practice' ? 'block' : 'hidden print:block'}`}>
           {topic.problems.map((problem, idx) => {
             const showHint = !!openHints[problem.id];
             const showSolution = !!openSolutions[problem.id];
@@ -220,7 +223,9 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
                   )}
                 </div>
 
-                <h3 className="mt-3 text-base font-bold text-[#0F172A]">{problem.title}</h3>
+                <h3 className="mt-3 text-base font-bold text-[#0F172A]">
+                  <RichText text={problem.title} inline />
+                </h3>
 
                 {problem.excerpt && (
                   <blockquote className="font-reading mt-3 whitespace-pre-line rounded-lg border-l-4 border-slate-300 bg-slate-50 px-4 py-3 text-[15px] italic leading-relaxed text-slate-800">
@@ -292,21 +297,17 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
                     </div>
                     <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm font-medium text-emerald-900">
                       <span className="font-bold">Đáp số / Kết luận: </span>
-                      <span className="inline-block">
-                        <RichText text={problem.answer} />
-                      </span>
+                      <RichText text={problem.answer} inline />
                     </div>
                   </div>
                 )}
               </section>
             );
           })}
-        </div>
-      )}
+      </div>
 
       {/* Tab 3: Common Mistakes & Exam Tips */}
-      {activeTab === 'tips' && (
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className={`mt-6 grid gap-5 sm:grid-cols-2 ${activeTab === 'tips' ? 'grid' : 'hidden print:grid'}`}>
           <section className="rounded-xl border border-rose-200 bg-rose-50/40 p-5">
             <h2 className="flex items-center gap-2 text-base font-bold text-rose-900">
               <AlertTriangle className="h-4 w-4 text-rose-600" />
@@ -336,8 +337,7 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
               ))}
             </ul>
           </section>
-        </div>
-      )}
+      </div>
 
       {/* Bottom Prev / Next Navigation */}
       <nav className="no-print mt-10 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
@@ -355,7 +355,7 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
             <div className="min-w-0">
               <div className="text-[11px] text-slate-500">Chuyên đề trước</div>
               <div className="truncate text-sm font-semibold text-slate-800">
-                {prevTopic.title}
+                <RichText text={prevTopic.title} inline />
               </div>
             </div>
           </button>
@@ -376,7 +376,7 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
             <div className="min-w-0">
               <div className="text-[11px] text-slate-500">Chuyên đề tiếp theo</div>
               <div className="truncate text-sm font-semibold text-slate-800">
-                {nextTopic.title}
+                <RichText text={nextTopic.title} inline />
               </div>
             </div>
             <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />

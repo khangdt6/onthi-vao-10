@@ -1,23 +1,29 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Layers } from 'lucide-react';
+import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Layers, Search } from 'lucide-react';
 import { allTopics, examBlueprints, subjectMeta } from '../data';
 import type { SubjectId } from '../types/study';
 import { RichText } from './RichText';
 
 interface OverviewViewProps {
   completedIds: string[];
+  completedExamCount: number;
+  totalExamCount: number;
   onStartSubject: (subject: SubjectId) => void;
   onOpenTopic: (topicId: string) => void;
   onOpenExams: () => void;
   onStartQuiz: () => void;
+  onOpenSearch: () => void;
 }
 
 export const OverviewView: React.FC<OverviewViewProps> = ({
   completedIds,
+  completedExamCount,
+  totalExamCount,
   onStartSubject,
   onOpenTopic,
   onOpenExams,
   onStartQuiz,
+  onOpenSearch,
 }) => {
   const [blueprintTab, setBlueprintTab] = useState<SubjectId>('toan');
 
@@ -43,16 +49,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               Hệ thống chuyên đề luyện thi vào lớp 10
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-              Tổng hợp đầy đủ {totalTopics} chuyên đề cốt lõi cho 3 môn thi công lập Toán, Ngữ Văn và
-              Tiếng Anh theo Chương trình GDPT 2018, kèm kho 141 bộ đề thi chính thức & thi thử
-              (Hà Nội, TP.HCM, Đà Nẵng, An Giang, Nghệ An, toàn quốc & Chuyên Anh) có lời giải chi
-              tiết và 15 hình vẽ SVG chuẩn tọa độ.
+              Không gian ôn luyện tập trung cho kỳ thi tuyển sinh lớp 10 (GDPT 2018): {totalTopics}{' '}
+              chuyên đề chuẩn KaTeX, kho {totalExamCount} bộ đề thi chính thức & thi thử kèm 15 hình
+              vẽ SVG chi tiết, quản lý tiến độ và tìm kiếm tức thì.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <button
                 type="button"
                 onClick={() => onStartSubject('toan')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
               >
                 <BookOpen className="h-4 w-4" />
                 Mở {totalTopics} chuyên đề
@@ -63,7 +68,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
               >
                 <FileText className="h-4 w-4" />
-                Mở kho 141 đề thi
+                Quản lý {totalExamCount} đề thi
               </button>
               <button
                 type="button"
@@ -71,7 +76,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
               >
                 <ClipboardCheck className="h-4 w-4" />
-                Luyện đề nhanh
+                Luyện nhanh
+              </button>
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200"
+              >
+                <Search className="h-4 w-4" />
+                Tìm kiếm (Ctrl+K)
               </button>
             </div>
           </div>
@@ -80,17 +93,28 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="rounded-xl border border-slate-200 bg-white p-5">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Tiến độ ôn tập của bạn</span>
-              <span className="text-[#0F172A]">{progressPercent}%</span>
+              <span className="text-[#0F766E]">{progressPercent}%</span>
             </div>
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-[#0F172A] transition-all duration-300"
+                className="h-full rounded-full bg-[#0F766E] transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <p className="mt-3 text-xs text-slate-600">
-              Đã hoàn thành <strong className="text-[#0F172A]">{completedCount}</strong> / {totalTopics} chuyên đề. Tiến độ được lưu tự động trên trình duyệt.
-            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-xs">
+              <div>
+                <div className="text-slate-500">Chuyên đề</div>
+                <div className="font-bold text-[#0F172A]">
+                  {completedCount} / {totalTopics}
+                </div>
+              </div>
+              <div>
+                <div className="text-slate-500">Đề đã làm</div>
+                <div className="font-bold text-emerald-700">
+                  {completedExamCount} / {totalExamCount}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

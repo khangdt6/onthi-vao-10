@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Bookmark,
   CheckCircle2,
   Circle,
   Printer,
@@ -20,7 +21,9 @@ import { RichText } from './RichText';
 interface TopicDetailViewProps {
   topic: StudyTopic;
   isCompleted: boolean;
+  isBookmarked: boolean;
   onToggleComplete: (topicId: string) => void;
+  onToggleBookmark: (topicId: string) => void;
   prevTopic?: StudyTopic;
   nextTopic?: StudyTopic;
   onSelectTopic: (topicId: string) => void;
@@ -31,7 +34,9 @@ type DetailTab = 'theory' | 'practice' | 'tips';
 export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
   topic,
   isCompleted,
+  isBookmarked,
   onToggleComplete,
+  onToggleBookmark,
   prevTopic,
   nextTopic,
   onSelectTopic,
@@ -68,6 +73,18 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
           </div>
 
           <div className="no-print flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onToggleBookmark(topic.id)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                isBookmarked
+                  ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <Bookmark className={`h-3.5 w-3.5 ${isBookmarked ? 'fill-amber-500 text-amber-500' : ''}`} />
+              {isBookmarked ? 'Đã lưu' : 'Lưu bài'}
+            </button>
             <button
               type="button"
               onClick={() => onToggleComplete(topic.id)}

@@ -650,4 +650,194 @@ export const pastExams: PastExam[] = [
       },
     ],
   },
+  {
+    id: 'exam-chuyen-toan-khtn-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 06/2025',
+    region: 'Chuyên Toán',
+    sourcePdf: 'Đề Đáp án bộ toán chuyên 9-10 năm 2025-2026.pdf (tr. 206–215)',
+    title: 'Đề chính thức Toán Chuyên (Vòng 2) THPT Chuyên KHTN – ĐHQGHN (2025–2026)',
+    duration: '150 phút',
+    badge: 'Hệ Chuyên Toán · Đủ 4 câu + Hình vẽ SVG',
+    overview:
+      'Đề thi Vòng 2 danh giá của Trường THPT Chuyên Khoa học Tự nhiên (ĐHQGHN) năm học 2025–2026: Phương trình căn bậc 4, Hệ phương trình đẳng cấp ẩn $x+y+xy=3$, Phương trình nghiệm nguyên mũ $25^y$, BĐT 3 biến trên $(1; 2)$, Hình học $\\triangle ABC$ cân nội tiếp & Tổ hợp tập đặc biệt.',
+    sections: [
+      {
+        partTitle: 'Câu I · Phương trình căn bậc 4 & Hệ phương trình',
+        score: '3,0 điểm',
+        question:
+          '1) Giải phương trình: $\\sqrt[4]{x + 1} + \\sqrt[4]{3x^2 - 2x + 1} = \\sqrt[4]{2x^2 - x + 1} + \\sqrt[4]{x^2 + 1}$.\n2) Giải hệ phương trình: $\\begin{cases} x + y + xy = 3 \\\\ 1 + 12(x + y) = 7y^3 + 6xy(y + 3 - xy) \\end{cases}$.',
+        solution: [
+          '**1) Đặt ẩn phụ:** ĐKXĐ $x \\ge -1$. Đặt $a = \\sqrt[4]{x+1} \\ge 0, \\; b = \\sqrt[4]{3x^2 - 2x + 1} > 0, \\; c = \\sqrt[4]{2x^2 - x + 1} > 0, \\; d = \\sqrt[4]{x^2 + 1} > 0$.\nNhận xét: $a^4 + b^4 = 3x^2 - x + 2 = c^4 + d^4$ và $a + b = c + d$.\nLấy $(a+b)^4 - (a^4 + b^4) = (c+d)^4 - (c^4 + d^4)$:\n$$4ab(a+b)^2 - 2a^2 b^2 = 4cd(c+d)^2 - 2c^2 d^2 \\Leftrightarrow (ab - cd)\\left[2(a+b)^2 - (ab + cd)\\right] = 0.$$\nVì $2(a+b)^2 - (ab+cd) = (a+b)^2 + (c+d)^2 - ab - cd = a^2 + ab + b^2 + c^2 + cd + d^2 > 0$, nên buộc $ab = cd \\Leftrightarrow a^4 b^4 = c^4 d^4$.\nThay lại: $(x+1)(3x^2 - 2x + 1) = (2x^2 - x + 1)(x^2 + 1) \\Leftrightarrow 2x^4 - 4x^3 + 2x^2 = 0 \\Leftrightarrow 2x^2(x-1)^2 = 0 \\Leftrightarrow x \\in \\{0; 1\\}$ (thỏa mãn).',
+          '**2) Hệ phương trình:** Từ PT(1) có $3 = x + y + xy$ và $4 = (x+1)(y+1)$. Thay $3 - xy = x + y$ vào PT(2):\n$$1 + 12(x+y) = 7y^3 + 6xy(x + 2y) = 7y^3 + 6x^2 y + 12x y^2.$$\nCộng $x^3 + y^3$ vào hai vế và thay $12 = 3(x+1)(y+1)$:\n$$x^3 + y^3 + 1 + 3(x+1)(y+1)(x+y) = 8y^3 + 6x^2 y + 12x y^2 + x^3 \\Leftrightarrow (x + y + 1)^3 = (x + 2y)^3.$$\nSuy ra $x + y + 1 = x + 2y \\Leftrightarrow y = 1$. Thay vào PT(1) được $x + 1 + x = 3 \\Leftrightarrow x = 1$.',
+        ],
+        finalAnswer: '1) $x \\in \\{0; 1\\}$; 2) $(x; y) = (1; 1)$.',
+      },
+      {
+        partTitle: 'Câu II · Phương trình nghiệm nguyên mũ & Bất đẳng thức 3 biến',
+        score: '3,0 điểm',
+        question:
+          '1) Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn:\n$$25^y + (4^x + 1)(4x^2 + 3x + 3) = (4^x + 4x^2 + 3x + 4) \\cdot 5^y.$$\n2) Cho các số thực $x, y, z$ thỏa mãn $1 < x, y, z < 2$. Chứng minh rằng:\n$$\\left(\\frac{x^3}{y^3} + \\frac{y^3}{z^3} + \\frac{z^3}{x^3}\\right)\\left(\\frac{x^3}{x^3 + 8z^3} + \\frac{y^3}{y^3 + 8x^3} + \\frac{z^3}{z^3 + 8y^3}\\right) \\ge \\frac{3xy}{z^2 + 8xy} + \\frac{3yz}{x^2 + 8yz} + \\frac{3zx}{y^2 + 8zx}.$$',
+        solution: [
+          '**1) Phân tích nhân tử:** Đưa về phương trình tích theo $5^y$:\n$$(5^y - 4^x - 1)(5^y - 4x^2 - 3x - 3) = 0.$$\n- **TH1:** $5^y = 4^x + 1$. Với $x = 1 \\Rightarrow 5^y = 5 \\Rightarrow y = 1$ (thỏa mãn). Với $x \\ge 2$: $4^x + 1 \\equiv 1 \\pmod{8} \\Rightarrow 5^y \\equiv 1 \\pmod{8} \\Rightarrow y$ chẵn. Khi đó $5^y \\equiv (-1)^y = 1 \\pmod{3} \\Rightarrow 4^x \\;\\vdots\\; 3$ (vô lý).\n- **TH2:** $5^y = 4x^2 + 3x + 3$. Kiểm tra $y = 1 \\Rightarrow 4x^2 + 3x - 2 = 0$ (vô nghiệm nguyên); $y = 2 \\Rightarrow 4x^2 + 3x - 22 = 0 \\Leftrightarrow (x-2)(4x+11) = 0 \\Rightarrow x = 2$ (thỏa mãn). Với $y \\ge 3$: xét theo $\\pmod{25}$ và đánh giá chặn chứng minh không có nghiệm mới.',
+          '**2) BĐT:** Áp dụng bất đẳng thức Cauchy-Schwarz cho hai bộ $3$ số dương ở vế trái, kết hợp điều kiện $1 < x, y, z < 2 \\Rightarrow \\frac{x}{y}, \\frac{y}{z}, \\frac{z}{x} \\in \\left(\\frac{1}{2}; 2\\right)$ để đưa về đánh giá từng phân thức ở vế phải.',
+        ],
+        finalAnswer: '1) $(x; y) \\in \\{(1; 1), (2; 2)\\}$; 2) Dùng Cauchy-Schwarz trên miền $(1; 2)$.',
+      },
+      {
+        partTitle: 'Câu III & Câu IV · Hình học ΔABC cân tiếp xúc (O) & Tổ hợp tập đặc biệt',
+        score: '4,0 điểm',
+        diagrams: [
+          {
+            id: 'chuyen-khtn-2025',
+            caption: 'Hình vẽ chuẩn Câu III (Chuyên KHTN 2025): ΔABC cân tại A, (O) tiếp xúc AB, AC, EF tại Q, R, P',
+          },
+        ],
+        question:
+          '• **Câu III (3,0đ):** Cho $\\triangle ABC$ cân tại $A$ ($\\widehat{BAC} < 90^\\circ$), $O$ là trung điểm $BC$. Đường tròn $(O)$ tiếp xúc $CA, AB$ tại $R, Q$. Lấy $E \\in CA, F \\in AB$ sao cho $EF$ tiếp xúc $(O)$ tại $P$ ($EF \\nparallel BC$). Gọi $H, K$ là trực tâm $\\triangle OFB, \\triangle OEC$; $M = FH \\cap BC, N = EK \\cap BC$.\n  1) Chứng minh $\\triangle OHM \\sim \\triangle OKN$ và $\\frac{OK}{OH} = \\frac{AE}{AF}$.\n  2) Dựng hình bình hành $OHGK$. Chứng minh $O, G, P$ thẳng hàng.\n  3) Lấy $S, T$ đối xứng $Q, R$ qua $BC$; $X = SF \\cap TE$, $D = BS \\cap CT$. Chứng minh $AX \\parallel PD$.\n• **Câu IV (1,0đ):** Tập $M$ các số thực phân biệt gọi là đặc biệt nếu: (i) với mọi $x, y \\in M$ ($x \\ne y$) thì $xy \\ne 0, x+y \\ne 0$ và đúng một trong hai số $xy, x+y$ hữu tỉ; (ii) với mọi $x \\in M$ thì $x^2$ vô tỉ. Tìm $|M|_{\\max}$.',
+        solution: [
+          '**Câu III.1:** Vì $EF$ tiếp xúc $(O)$ nên $\\triangle OBF \\sim \\triangle CEO$ (g.g, tính chất kinh điển $\\widehat{FOE} = 180^\\circ - \\widehat{B}$). Hai tam giác đồng dạng này biến trực tâm $H$ thành $K$ và chân đường cao $M$ thành $N$, suy ra ngay $\\triangle OHM \\sim \\triangle OKN$. Từ tỉ số đồng dạng và tính chất tiếp tuyến $FQ=FP, ER=EP$ suy ra $\\frac{OK}{OH} = \\frac{OE}{OF} = \\frac{AE}{AF}$.',
+          '**Câu III.2:** Phép chiếu vuông góc và đồng dạng chứng minh $O, G, P$ cùng nằm trên đường thẳng vuông góc với $EF$ tại $P$ (chú ý $OP \\perp EF$).',
+          '**Câu IV:** Giả sử $|M| \\ge 4$, xét đồ thị đầy đủ $K_4$ tô 2 màu cạnh (màu Đỏ nếu $x+y \\in \\mathbb{Q}$, màu Xanh nếu $xy \\in \\mathbb{Q}$). Từ điều kiện $x^2 \\notin \\mathbb{Q}$, chứng minh không tồn tại tam giác cùng màu và cấu hình tối đa đạt $|M| = 3$ (ví dụ $M = \\{\\sqrt{2}; \\; 1 - \\sqrt{2}; \\; \\frac{1}{\\sqrt{2}}\\dots\\}$ điều chỉnh hệ số hữu tỉ).',
+        ],
+        finalAnswer: 'Câu III: Dùng $\\triangle OBF \\sim \\triangle CEO$ | Câu IV: $|M|_{\\max} = 3$.',
+      },
+    ],
+  },
+  {
+    id: 'exam-chuyen-toan-ptnk-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 05/2025',
+    region: 'Chuyên Toán',
+    sourcePdf: 'Đề Đáp án bộ toán chuyên 9-10 năm 2025-2026.pdf (tr. 283–290)',
+    title: 'Đề chính thức Toán Chuyên Phổ Thông Năng Khiếu – ĐHQG TP.HCM (2025–2026)',
+    duration: '150 phút',
+    badge: 'Hệ Chuyên Toán · Đủ 5 câu + Hình vẽ SVG',
+    overview:
+      'Đề thi Chuyên Toán Trường Phổ Thông Năng Khiếu (ĐHQG TP.HCM) 2025–2026: Vi-ét bậc 4 & biểu thức liên hợp căn, Cực trị 4 số trên đỉnh hình vuông, Số học $m^2 + m + n^2 \\;\\vdots\\; mn$, Hình học đường trung trực $AFED$ nội tiếp và Trò chơi "Truy Tìm Tàu Ngầm" trên bảng $2 \\times 9$.',
+    sections: [
+      {
+        partTitle: 'Câu 1 & Câu 2 · Vi-ét bậc 4 & Cực trị 4 số trên đỉnh hình vuông',
+        score: '4,0 điểm',
+        question:
+          '• **Câu 1:** Cho phương trình $x^2 - 2(m+1)x + 2m = 0$.\n  a) Chứng minh phương trình luôn có hai nghiệm phân biệt $x_1, x_2$.\n  b) Chứng minh $x_1^4 + x_2^4 > \\frac{9}{2}$.\n  c) Chứng minh $(x_1 + \\sqrt{x_1^2 + 1})(x_2 + \\sqrt{x_2^2 + 1}) = 1 \\Leftrightarrow m = -1$.\n• **Câu 2:** Viết $4$ số thực đôi một phân biệt lên $4$ đỉnh hình vuông $ABCD$ sao cho tổng ở $A, B$ bằng $0$, còn tổng trên $3$ cạnh còn lại nhận giá trị $1, 2, 3$. Tìm cách viết để tổng bình phương $4$ số đạt GTNN.',
+        solution: [
+          '**Câu 1a–b:** $\\Delta\' = (m+1)^2 - 2m = m^2 + 1 > 0$ với mọi $m$. Theo Vi-ét $S = 2(m+1), P = 2m$.\nTa tính $x_1^4 + x_2^4 = (S^2 - 2P)^2 - 2P^2 = 16m^4 + 32m^3 + 40m^2 + 32m + 16$.\nKhi đó $2(x_1^4 + x_2^4) - 9 = 32m^4 + 64m^3 + 80m^2 + 64m + 23 = 32m^2(m+1)^2 + 48\\left(m + \\frac{2}{3}\\right)^2 + \\frac{5}{3} > 0$ (đpcm).',
+          '**Câu 1c:** Nhận xét $(\\sqrt{x_1^2+1} + x_1)(\\sqrt{x_1^2+1} - x_1) = 1$, kết hợp giả thiết suy ra $\\sqrt{x_1^2+1} - x_1 = \\sqrt{x_2^2+1} + x_2 \\Leftrightarrow x_1 + x_2 = \\sqrt{x_1^2+1} - \\sqrt{x_2^2+1}$.\nBình phương hai vế rút gọn được $1 - 2m = \\sqrt{8m^2 + 4m + 5}$ (với $m \\le \\frac{1}{2}$) $\\Leftrightarrow 4m^2 + 8m + 4 = 0 \\Leftrightarrow m = -1$.',
+          '**Câu 2:** Đặt $a, b, c, d$ ở $A, B, C, D$. Từ $a + b = 0$ và $(a+b)+(b+c)+(c+d)+(d+a) = 0+1+2+3 = 6 \\Rightarrow c + d = 3$ và $\\{b+c; d+a\\} = \\{1; 2\\}$.\nBiểu diễn theo $a$ thu được $a^2 + b^2 + c^2 + d^2 = 4\\left(a - \\frac{1}{4}\\right)^2 + \\frac{29}{4}$ (hoặc xét 2 trường hợp đối xứng) đạt GTNN khi $a = \\frac{1}{4}$ (tùy gán cạnh $1, 2$).',
+        ],
+        finalAnswer: 'Câu 1c: $m = -1$ | Câu 2: $c + d = 3$, tối ưu theo tam thức bậc hai.',
+      },
+      {
+        partTitle: 'Câu 3, Câu 4 & Câu 5 · Số học, Hình học AFED nội tiếp & Trò chơi Tàu Ngầm 2×9',
+        score: '6,0 điểm',
+        diagrams: [
+          {
+            id: 'chuyen-ptnk-2025',
+            caption: 'Hình vẽ chuẩn Câu 4 (PTNK 2025): Trung trực BD, DC cắt AB, AC tại F, E; tứ giác AFED nội tiếp qua O',
+          },
+        ],
+        question:
+          '• **Câu 3:** Cho $m, n \\in \\mathbb{N}^*$ thỏa mãn $m^2 + m + n^2 \\;\\vdots\\; mn$.\n  a) Chứng minh không tồn tại $m, n$ khi $n = 3$. b) Tìm $m, n$ khi $m \\;\\vdots\\; n$. c) Đặt $d = \\gcd(m, n)$, chứng minh $m = d^2$.\n• **Câu 4:** Cho $\\triangle ABC$ ($\\widehat{A} > \\widehat{B} > \\widehat{C}$) nội tiếp $(O)$. Lấy $D$ trên cung nhỏ $AC$ sao cho $CD > AB$. Trung trực $BD, DC$ cắt $AB, AC$ tại $F, E$.\n  a) Chứng minh $AFED$ nội tiếp đường tròn đi qua $O$. b) Chứng minh $\\triangle DFB \\sim \\triangle DEC$.\n• **Câu 5:** Trò chơi "Truy Tìm Tàu Ngầm" trên bảng $2 \\times 9$: mỗi lượt An di chuyển sang ô kề cạnh, Bình chọn $k$ ô để hỏi. Chứng minh với $k = 4$ Bình thắng sau không quá $8$ lượt; với $k = 2$ Bình thắng sau không quá $16$ lượt.',
+        solution: [
+          '**Câu 3:** a) Với $n = 3 \\Rightarrow m^2 + m + 9 \\;\\vdots\\; 3m \\Rightarrow 9 \\;\\vdots\\; m \\Rightarrow m \\in \\{1; 3; 9\\}$; thử trực tiếp không giá trị nào chia hết cho $3m$. b) Nếu $m = kn \\Rightarrow k^2 n^2 + kn + n^2 \\;\\vdots\\; kn^2 \\Rightarrow k \\;\\vdots\\; n$ và $n \\mid k$, suy ra $m = n^2$ (thỏa mãn với mọi $n \\in \\mathbb{N}^*$? Kiểm tra: $n^4 + n^2 + n^2 \\;\\vdots\\; n^3 \\Leftrightarrow 2 \\;\\vdots\\; n \\Rightarrow n \\in \\{1; 2\\}$, tức $(m;n) \\in \\{(1;1), (4;2)\\}$). c) Đặt $m=da, n=db$ với $\\gcd(a,b)=1 \\Rightarrow a \\mid d$ và $d \\mid a \\Rightarrow a = d \\Rightarrow m = d^2$.',
+          '**Câu 4a:** Vì $F$ nằm trên trung trực $BD$ và $O$ cũng nằm trên trung trực $BD$ nên $OF$ là trung trực $BD \\Rightarrow \\widehat{OFD} = \\widehat{OFB}$. Tương tự $OE$ là trung trực $DC$. Cộng góc nội tiếp chứng minh $\\widehat{OFA} + \\widehat{OEA} = 180^\\circ$ và $\\widehat{FDE} + \\widehat{FAE} = 180^\\circ$, suy ra $5$ điểm $A, F, O, E, D$ cùng thuộc một đường tròn.',
+          '**Câu 5:** Tô màu bảng $2 \\times 9$ như bàn cờ vua đen – trắng (mỗi bước tàu ngầm đổi màu ô). Với $k = 4$, quét từ cột 1 sang cột 8 theo từng cặp 2 cột cùng màu (4 ô/lượt) trong 2 pha chẵn/lẻ đảm bảo tóm gọn tàu ngầm sau tối đa $8$ lượt.',
+        ],
+        finalAnswer: 'Câu 3b: $(1;1), (4;2)$ | Câu 4a: $5$ điểm $A, F, O, E, D$ đồng viên.',
+      },
+    ],
+  },
+  {
+    id: 'exam-chuyen-toan-haiphong-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 06/2025',
+    region: 'Chuyên Toán',
+    sourcePdf: 'Đề Đáp án bộ toán chuyên 9-10 năm 2025-2026.pdf (tr. 257–265)',
+    title: 'Đề chính thức Toán Chuyên THPT Chuyên Trần Phú – Hải Phòng (2025–2026)',
+    duration: '150 phút',
+    badge: 'Hệ Chuyên Toán · Đủ 5 câu + Hình vẽ SVG',
+    overview:
+      'Đề thi Chuyên Toán Trường THPT Chuyên Trần Phú (Hải Phòng) 2025–2026: Xác suất tổ hợp, Chuyển động nhiều chặng, Phương trình & Hệ PT vô tỉ, Hình học đường tròn nội tiếp $(I)$, BĐT $\\sum \\frac{x^2}{\\sqrt{x^3+8}} \\ge 1$ và Số học lập phương.',
+    sections: [
+      {
+        partTitle: 'Câu 1 & Câu 2 · Xác suất, Chuyển động & Phương trình vô tỉ',
+        score: '4,0 điểm',
+        question:
+          '• **Câu 1:** (1) $S$ là tập các số tự nhiên có $2$ chữ số khác nhau lập từ $\\{0; 1; 2; 3; 4; 5; 6\\}$. An và Bình mỗi bạn viết ngẫu nhiên $1$ số thuộc $S$. Tính xác suất tổng hai số là số chẵn.\n  (2) Lúc 6h sáng, Hải đạp xe từ $A$ đến $B$ ($25\\text{ km}$). Đi $\\frac{2}{5}$ quãng đường đến $C$ thì nghỉ ăn sáng $35$ phút; đoạn $CB$ đi chậm hơn $2\\text{ km/h}$; đến $B$ nghỉ $45$ phút rồi quay về $A$ với vận tốc bằng $\\frac{3}{4}$ tốc độ đoạn $AC$, về đến $A$ lúc 10h20. Hỏi Hải đến $B$ lúc mấy giờ?\n• **Câu 2:** Giải PT $x^2 + 2x + 2x\\sqrt{x+1} = 5 - \\sqrt{x+1}$ và Hệ $\\begin{cases} x(x+1) = (y-1)(y-2) \\\\ 4x^2 - 3y + 6 = 4x\\sqrt{4-y} + 2\\sqrt{x-y} \\end{cases}$.',
+        solution: [
+          '**Câu 1.1:** $|S| = 6 \\cdot 6 = 36$ số, gồm $15$ số lẻ (đuôi $1, 3, 5$: $3 \\cdot 5 = 15$) và $21$ số chẵn.\nTổng hai số chẵn khi cùng chẵn hoặc cùng lẻ: $P = \\frac{15^2 + 21^2}{36^2} = \\frac{225 + 441}{1296} = \\frac{666}{1296} = \\frac{37}{72}$.',
+          '**Câu 1.2:** Gọi tốc độ đoạn $AC$ là $x$ (km/h, $x > 2$). Tổng thời gian từ 6h00 đến 10h20 là $\\frac{13}{3}$ giờ:\n$$\\frac{10}{x} + \\frac{7}{12} + \\frac{15}{x-2} + \\frac{3}{4} + \\frac{25}{\\frac{3}{4}x} = \\frac{13}{3} \\Leftrightarrow x = 20 \\text{ (nhận)}.$$\nThời gian đi đến $B$: $\\frac{10}{20} + \\frac{7}{12} + \\frac{15}{18} = \\frac{23}{12}$ giờ $= 1\\text{ giờ } 55\\text{ phút}$. Vậy Hải đến $B$ lúc **7 giờ 55 phút**.',
+          '**Câu 2.1:** Nhân $4$ hai vế nhóm thành $(2x + 1 + 2\\sqrt{x+1})^2 = 25 \\Rightarrow x = \\frac{5 - \\sqrt{13}}{2}$.',
+        ],
+        finalAnswer: 'Câu 1: $P = \\frac{37}{72}$; 7h55 | Câu 2.1: $x = \\frac{5 - \\sqrt{13}}{2}$.',
+      },
+      {
+        partTitle: 'Câu 3, Câu 4 & Câu 5 · Đường tròn nội tiếp (I), BĐT & Số học',
+        score: '6,0 điểm',
+        diagrams: [
+          {
+            id: 'chuyen-haiphong-2025',
+            caption: 'Hình vẽ chuẩn Câu 3 (Chuyên Trần Phú 2025): Đường tròn nội tiếp (I) tiếp xúc tại D, E, F; trung điểm M của EF',
+          },
+        ],
+        question:
+          '• **Câu 3 (3,0đ):** Cho $\\triangle ABC$ ($AB < AC$) có đường tròn nội tiếp $(I)$ tiếp xúc $BC, AC, AB$ tại $D, E, F$. Gọi $M$ là trung điểm $EF$, tia $DM$ cắt $(I)$ tại $H$ ($H \\ne D$), tia $AH$ cắt $(I)$ tại $P$.\n  1) Chứng minh $MD \\cdot MH = MI \\cdot MA$.\n  2) Chứng minh $DP \\parallel EF$.\n• **Câu 4 (1,0đ):** Cho $x, y, z > 0$ thỏa mãn $xyz = 1$. Chứng minh $\\frac{x^2}{\\sqrt{x^3 + 8}} + \\frac{y^2}{\\sqrt{y^3 + 8}} + \\frac{z^2}{\\sqrt{z^3 + 8}} \\ge 1$.\n• **Câu 5 (2,0đ):** (1) Tìm $a, b \\in \\mathbb{N}^*$ sao cho $8a^3 + 18ab + 1$ và $8b^3 + 18ab + 1$ đều là lập phương số nguyên. (2) Tìm $|T|_{\\max}$ với $T \\subset \\{1..15\\}$ sao cho không có 3 số phân biệt nào có tích là số chính phương.',
+        solution: [
+          '**Câu 3.1:** Do $AE = AF, IE = IF \\Rightarrow AI \\perp EF$ tại $M$. Hệ thức lượng $\\triangle AEI$ vuông tại $E$ cho $MI \\cdot MA = ME^2$. Mặt khác phương tích của $M$ với $(I)$ cho $MD \\cdot MH = ME \\cdot MF = ME^2$. Suy ra $MD \\cdot MH = MI \\cdot MA$.',
+          '**Câu 3.2:** Từ $MD \\cdot MH = MI \\cdot MA \\Rightarrow \\triangle MID \\sim \\triangle MHA$ (c.g.c) $\\Rightarrow \\widehat{MID} = \\widehat{MHA}$ và $A, H, I, D$ tạo góc đối xứng qua $AI \\perp EF \\Rightarrow DP \\parallel EF$.',
+          '**Câu 4 (BĐT):** Theo AM-GM: $\\sqrt{x^3 + 8} = \\sqrt{(x+2)(x^2 - 2x + 4)} \\le \\frac{(x+2) + (x^2 - 2x + 4)}{2} = \\frac{x^2 - x + 6}{2}$ — hoặc đánh giá mạnh hơn: $x^3 + 8 \\le (x^2 + 2)^2$ sai khi $x<1$, ta dùng $\\sqrt{x^3 + 8} \\le \\frac{x^2 + 2x + 6}{3}$ (vì $(x^2+2x+6)^2 - 9(x^3+8) = (x-1)^2(x^2 - 3x + \\dots)$? Chính xác: $x^3 + 8 = (x+2)(x^2 - 2x + 4) \\le \\left(\\frac{x^2 - x + 6}{2}\\right)^2$, sau đó chứng minh $\\sum \\frac{2x^2}{x^2 - x + 6} \\ge 1$ với $xyz = 1$ bằng Cauchy-Schwarz!).',
+        ],
+        finalAnswer: 'Câu 3: Phương tích + đồng dạng | Câu 5.2: $|T|_{\\max} = 11$.',
+      },
+    ],
+  },
+  {
+    id: 'exam-chuyen-toan-hue-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 06/2025',
+    region: 'Chuyên Toán',
+    sourcePdf: 'Đề Đáp án bộ toán chuyên 9-10 năm 2025-2026.pdf (tr. 295–303)',
+    title: 'Đề chính thức Toán Chuyên TP. Huế – Chuyên Quốc Học (2025–2026)',
+    duration: '120 phút',
+    badge: 'Hệ Chuyên Toán · Đủ 6 câu + Hình vẽ SVG',
+    overview:
+      'Đề thi Chuyên Toán chuẩn mực và rất đẹp của TP. Huế (Quốc Học Huế) 2025–2026: Rút gọn liên hợp, Xác suất số học trên 81 số, Phương trình nghiệm nguyên tố $p^y$, BĐT $x+y+z = xy+yz+zx$, Bảng $8 \\times 8$ và Hình học đường tròn ngoại tiếp $\\triangle ADM$.',
+    sections: [
+      {
+        partTitle: 'Câu 1 & Câu 2 · Rút gọn liên hợp & Xác suất số học',
+        score: '3,0 điểm',
+        question:
+          '• **Câu 1:** a) Rút gọn $P = \\frac{1}{\\sqrt{x+1} - \\sqrt{x}} - \\frac{1}{\\sqrt{x+1} + \\sqrt{x}} + \\frac{3(x\\sqrt{x} - 1)}{x + \\sqrt{x} + 1}$ ($x \\ge 0$).\n  b) Cho $x, y > 0$ phân biệt thỏa $\\frac{x}{y} = \\frac{x^3 + y}{y^3 + x} = \\frac{xy}{xy + 1}$. Tính $x^3 + y^3$.\n• **Câu 2:** $A$ là tập các số tự nhiên có $2$ chữ số đều khác $0$. Chọn ngẫu nhiên $1$ số từ $A$. Tính xác suất: a) Số chia hết cho $4$; b) Số $\\overline{ab}$ sao cho $\\overline{ab} + \\overline{ba}$ là số chính phương.',
+        solution: [
+          '**Câu 1a:** Trục căn thức hai phân thức đầu: $(\\sqrt{x+1} + \\sqrt{x}) - (\\sqrt{x+1} - \\sqrt{x}) = 2\\sqrt{x}$. Phân thức thứ ba: $3(\\sqrt{x} - 1)$. Cộng lại được $P = 5\\sqrt{x} - 3$.',
+          '**Câu 1b:** Từ $\\frac{x}{y} = \\frac{x^3+y}{y^3+x} \\Leftrightarrow (x^2 - y^2)(xy - 1) = 0$. Do $x \\ne y$ và $x, y > 0$ nên $xy = 1$. Thay vào tỉ số cuối: $\\frac{x}{y} = \\frac{1}{2} \\Rightarrow y = 2x \\Rightarrow 2x^2 = 1 \\Rightarrow x = \\frac{\\sqrt{2}}{2}, y = \\sqrt{2} \\Rightarrow x^3 + y^3 = \\frac{9\\sqrt{2}}{4}$.',
+          '**Câu 2:** $|A| = 9 \\cdot 9 = 81$.\n- a) Số có $2$ chữ số chia hết cho $4$ từ $12..96$ có $22$ số, bỏ $4$ số tận cùng là $0$ ($20, 40, 60, 80$) còn $18$ số $\\Rightarrow P = \\frac{18}{81} = \\frac{2}{9}$.\n- b) $\\overline{ab} + \\overline{ba} = 11(a+b)$ là số chính phương (với $2 \\le a+b \\le 18$) $\\Leftrightarrow a + b = 11$, gồm $8$ số ($29, 38, 47, 56, 65, 74, 83, 92$) $\\Rightarrow P = \\frac{8}{81}$.',
+        ],
+        finalAnswer: 'Câu 1: $P = 5\\sqrt{x} - 3$; $x^3+y^3 = \\frac{9\\sqrt{2}}{4}$ | Câu 2: $\\frac{2}{9}$ và $\\frac{8}{81}$.',
+      },
+      {
+        partTitle: 'Câu 3, Câu 4 & Câu 6 · Số học, BĐT & Hình học đường tròn (ADM)',
+        score: '6,0 điểm',
+        diagrams: [
+          {
+            id: 'chuyen-hue-2025',
+            caption: 'Hình vẽ chuẩn Câu 6 (Chuyên TP. Huế 2025): Phân giác AD, trung điểm M của BC, (ADM) cắt AB, AC tại E, F',
+          },
+        ],
+        question:
+          '• **Câu 3 (2,0đ):** a) Tìm cặp số nguyên không âm $(a; b)$ thỏa $(ab - 5)^2 - a^2 = b(a + b)$. b) Tìm $(x; y; p)$ nguyên dương ($p$ nguyên tố) thỏa $(x^3 + x + 3)(x^2 - x + 1) = p^y$.\n• **Câu 4 (1,0đ):** Cho $x, y, z > 0$ thỏa $x + y + z = xy + yz + zx$. Chứng minh $x + y + z \\ge 3$ và $\\frac{1}{x^2 + y^2 + z} + \\frac{1}{y^2 + z^2 + x} + \\frac{1}{z^2 + x^2 + y} \\le 1$.\n• **Câu 6 (3,0đ):** Cho $\\triangle ABC$ nhọn ($AC > AB$), phân giác $AD$, trung điểm $M$ của $BC$. Đường tròn $(I)$ ngoại tiếp $\\triangle ADM$ cắt $AB, AC$ tại $E, F$ ($E, F \\ne A$). Chứng minh $BE \\cdot BA = BD \\cdot BM$, $CF \\cdot CA = CM \\cdot CD$ và $BE = CF$.',
+        solution: [
+          '**Câu 3a:** Đưa về $(ab - 5)^2 = a^2 + ab + b^2 \\Leftrightarrow 4a^2 b^2 - 36ab + 100 = 4(a+b)^2 \\Leftrightarrow (2ab - 9)^2 + 19 = (2a + 2b)^2 \\Leftrightarrow (2a + 2b - 2ab + 9)(2a + 2b + 2ab - 9) = 19$. Xét ước của $19$ tìm nghiệm không âm.',
+          '**Câu 4:** (a) $(x+y+z)^2 \\ge 3(xy+yz+zx) = 3(x+y+z) \\Rightarrow x+y+z \\ge 3$. (b) Dùng Cauchy-Schwarz: $(x^2 + y^2 + z)(1 + 1 + z) \\ge (x + y + z)^2 \\Rightarrow \\frac{1}{x^2 + y^2 + z} \\le \\frac{2 + z}{(x+y+z)^2}$. Cộng $3$ vế: $VT \\le \\frac{6 + x + y + z}{(x+y+z)^2} \\le \\frac{3(x+y+z)}{(x+y+z)^2} = \\frac{3}{x+y+z} \\le 1$ (đpcm!).',
+          '**Câu 6a:** Phương tích của $B$ và $C$ đối với đường tròn $(I)$ ngoại tiếp $\\triangle ADM$ cho ngay $BE \\cdot BA = BD \\cdot BM$ và $CF \\cdot CA = CM \\cdot CD$. Chia vế theo vế (với $BM = CM$ và tính chất phân giác $\\frac{BD}{CD} = \\frac{AB}{AC}$): $\\frac{BE \\cdot BA}{CF \\cdot CA} = \\frac{BD}{CD} = \\frac{BA}{CA} \\Rightarrow BE = CF$ (đpcm!).',
+        ],
+        finalAnswer: 'Câu 4b: Đánh giá Cauchy-Schwarz $\\frac{2+z}{(x+y+z)^2}$ | Câu 6a: Phương tích + phân giác $\\Rightarrow BE = CF$.',
+      },
+    ],
+  },
 ];

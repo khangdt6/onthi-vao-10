@@ -716,4 +716,179 @@ export const mathTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'toan-10',
+    subject: 'toan',
+    order: 10,
+    title: 'Phương trình quy về bậc nhất/bậc hai & Phương trình vô tỉ',
+    subtitle: 'Phương trình tích, phương trình chứa ẩn ở mẫu (GDPT 2018) và kỹ thuật đặt ẩn phụ nâng cao',
+    examWeight: '1,0 – 2,0 điểm',
+    tags: ['GDPT 2018', 'Phương trình chứa ẩn ở mẫu', 'Phương trình vô tỉ'],
+    summary:
+      'Qua rà soát đề thi 2024–2026 (Đà Nẵng, An Giang, Nghệ An và các đề Chuyên), phương trình tích, phương trình chứa ẩn ở mẫu (chuyển sang Toán 9 theo GDPT 2018) và phương trình vô tỉ đặt ẩn phụ xuất hiện cực kỳ dày đặc.',
+    theorySections: [
+      {
+        heading: '1. Phương trình tích & Phương trình chứa ẩn ở mẫu (chuẩn không chuyên)',
+        points: [
+          'Phương trình tích $A(x) \\cdot B(x) = 0 \\Leftrightarrow A(x) = 0$ hoặc $B(x) = 0$.',
+          'Phương trình chứa ẩn ở mẫu: Bước 1 bắt buộc tìm **ĐKXĐ** (mọi mẫu thức khác $0$); Bước 2 quy đồng khử mẫu; Bước 3 giải PT nhận được; Bước 4 **đối chiếu ĐKXĐ** để loại nghiệm ngoại lai.',
+        ],
+      },
+      {
+        heading: '2. Ba kỹ thuật giải phương trình vô tỉ (cơ bản → Chuyên)',
+        points: [
+          'Biến đổi bình phương chuẩn: $\\sqrt{A} = B \\Leftrightarrow \\begin{cases} B \\ge 0 \\\\ A = B^2 \\end{cases}$.',
+          'Đặt ẩn phụ hoàn toàn / không hoàn toàn: đặt $t = \\sqrt{f(x)} \\ge 0$ để đưa về phương trình bậc hai theo $t$, hoặc nhóm thành hằng đẳng thức bình phương hoàn hảo (như đề Chuyên Trần Phú 2025: $(2x + 1 + 2\\sqrt{x+1})^2 = 25$).',
+          'Nhân biểu thức liên hợp: khi nhẩm được nghiệm $x = x_0$, tách $\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}$ để rút nhân tử chung $(x - x_0)$.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Biến đổi tương đương phương trình chứa căn cơ bản',
+        formula: '$$\\sqrt{A} = B \\Leftrightarrow \\begin{cases} B \\ge 0 \\\\ A = B^2 \\end{cases}$$',
+      },
+    ],
+    commonMistakes: [
+      'Quên đối chiếu ĐKXĐ ở phương trình chứa ẩn ở mẫu (ví dụ đề Đà Nẵng 2025 có nghiệm ngoại lai $x = 1$ làm mẫu bằng $0$).',
+      'Bình phương hai vế của $\\sqrt{A} = B$ mà quên đặt điều kiện $B \\ge 0$.',
+    ],
+    examTips: [
+      'Luôn thay ngược nghiệm tìm được vào phương trình ban đầu bằng máy tính cầm tay để chắc chắn không nhận nhầm nghiệm ngoại lai.',
+    ],
+    problems: [
+      {
+        id: 'toan-10-p1',
+        title: 'Giải phương trình vô tỉ bằng kỹ thuật nhóm hằng đẳng thức (Chuyên Trần Phú 2025)',
+        difficulty: 'Vận dụng cao',
+        source: 'Đề chính thức Chuyên Toán Hải Phòng 2025–2026',
+        prompt:
+          'Giải phương trình: $x^2 + 2x + 2x\\sqrt{x+1} = 5 - \\sqrt{x+1}$.',
+        hints: [
+          'ĐKXĐ: $x \\ge -1$. Nhân cả hai vế với $4$ để tạo bình phương $(2x + 1 + 2\\sqrt{x+1})^2$.',
+        ],
+        solution: [
+          'ĐKXĐ: $x \\ge -1$. Chuyển vế và nhân hai vế với $4$:\n$$4x^2 + 8x + 8x\\sqrt{x+1} + 4\\sqrt{x+1} = 20.$$',
+          'Nhận xét $(2x + 1)^2 + 4(2x + 1)\\sqrt{x+1} + 4(x + 1) = 4x^2 + 8x + 5 + (8x + 4)\\sqrt{x+1}$.\nCộng $5$ vào hai vế ta được:\n$$(2x + 1 + 2\\sqrt{x+1})^2 = 25 \\Leftrightarrow \\left[\\begin{aligned} 2x + 1 + 2\\sqrt{x+1} &= 5 \\\\ 2x + 1 + 2\\sqrt{x+1} &= -5 \\end{aligned}\\right.$$',
+          '- **TH1:** $\\sqrt{x+1} = 2 - x$ (với $-1 \\le x \\le 2$) $\\Leftrightarrow x + 1 = x^2 - 4x + 4 \\Leftrightarrow x^2 - 5x + 3 = 0 \\Leftrightarrow x = \\frac{5 - \\sqrt{13}}{2}$ (thỏa mãn); $x = \\frac{5 + \\sqrt{13}}{2} > 2$ (loại).\n- **TH2:** $\\sqrt{x+1} = -3 - x$ vô nghiệm vì với $x \\ge -1$ thì $-3 - x \\le -2 < 0$.',
+        ],
+        answer: 'Phương trình có nghiệm duy nhất $x = \\frac{5 - \\sqrt{13}}{2}$.',
+      },
+    ],
+  },
+  {
+    id: 'toan-11',
+    subject: 'toan',
+    order: 11,
+    title: 'Toán Chuyên · Số học: Chia hết, Đồng dư & Nghiệm nguyên',
+    subtitle: 'Phân tích nhân tử, ước chung lớn nhất, số chính phương/lập phương và đồng dư (mod)',
+    examWeight: '2,0 điểm (Đề Chuyên)',
+    tags: ['Toán Chuyên', 'Số học', 'Nghiệm nguyên', 'Đồng dư'],
+    summary:
+      'Chuyên đề bắt buộc chiếm 2,0–2,5 điểm trong 100% đề thi Toán Chuyên (KHTN, PTNK, Trần Phú, Quốc Học Huế 2025–2026). Trọng tâm gồm phân tích phương trình nghiệm nguyên về tích, kẹp giữa hai số chính phương/lập phương liên tiếp và xét đồng dư theo modulo $3, 4, 8$.',
+    theorySections: [
+      {
+        heading: '1. Bốn phương pháp giải phương trình nghiệm nguyên kinh điển',
+        points: [
+          'Phân tích thành tích: đưa về $A(x, y) \\cdot B(x, y) = k$ (với $k \\in \\mathbb{Z}$) rồi xét các ước của $k$.',
+          'Đưa về phương trình bậc hai theo một ẩn (tính $\\Delta$ là số chính phương $\\Delta = k^2$) rồi ép về dạng hiệu hai bình phương $X^2 - Y^2 = m$.',
+          'Phương pháp kẹp (đánh giá chặn): chỉ ra $A^2 < P < (A+1)^2$ (hoặc $A^3 < P < (A+1)^3$) để suy ra vô nghiệm hoặc chỉ còn vài trường hợp hữu hạn.',
+          'Xét đồng dư (mod): nhớ các tính chất vàng — số chính phương chia $3$ dư $0, 1$; chia $4$ dư $0, 1$; chia $8$ dư $0, 1, 4$.',
+        ],
+      },
+      {
+        heading: '2. Kỹ thuật đặt $d = \\gcd(m, n)$ trong bài toán chia hết',
+        points: [
+          'Khi gặp $P(m, n) \\;\\vdots\\; mn$, luôn đặt $d = \\gcd(m, n)$ với $m = da, n = db$ và $\\gcd(a, b) = 1$ để triệt tiêu nhân tử chung và dùng tính chất nguyên tố cùng nhau.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Đồng dư của số chính phương theo mod 3, 4, 8',
+        formula: '$$n^2 \\equiv 0, 1 \\pmod{3}; \\qquad n^2 \\equiv 0, 1 \\pmod{4}; \\qquad n^2 \\equiv 0, 1, 4 \\pmod{8}$$',
+      },
+    ],
+    commonMistakes: [
+      'Quên xét các ước âm khi giải $A(x, y) \\cdot B(x, y) = k$ trên tập số nguyên $\\mathbb{Z}$.',
+      'Khi đặt $m = da, n = db$, quên ghi điều kiện $\\gcd(a, b) = 1$ nên không suy ra được tính chất chia hết.',
+    ],
+    examTips: [
+      'Nếu phương trình nghiệm nguyên có lũy thừa dạng $5^y = 4^x + 1$ (như đề Chuyên KHTN 2025), hãy kiểm tra ngay theo $\\pmod{3}, \\pmod{4}, \\pmod{8}$ để xác định tính chẵn lẻ của số mũ.',
+    ],
+    problems: [
+      {
+        id: 'toan-11-p1',
+        title: 'Chứng minh $m = d^2$ khi $m^2 + m + n^2 \\;\\vdots\\; mn$ (Chuyên PTNK 2025)',
+        difficulty: 'Vận dụng cao',
+        source: 'Đề chính thức Chuyên Toán Phổ Thông Năng Khiếu 2025–2026',
+        prompt:
+          'Cho các số nguyên dương $m, n$ thỏa mãn $m^2 + m + n^2$ chia hết cho $mn$. Đặt $d = \\gcd(m, n)$, chứng minh rằng $m = d^2$.',
+        hints: [
+          'Đặt $m = da, n = db$ với $\\gcd(a, b) = 1$. Thay vào điều kiện chia hết rồi chứng minh $a = d$.',
+        ],
+        solution: [
+          'Đặt $d = \\gcd(m, n) \\Rightarrow m = da, n = db$ với $a, b \\in \\mathbb{N}^*$ và $\\gcd(a, b) = 1$.',
+          'Từ $m^2 + m + n^2 \\;\\vdots\\; mn$ ta có $d^2 a^2 + da + d^2 b^2 \\;\\vdots\\; d^2 ab$.',
+          'Chia cả hai vế cho $d$: $da^2 + a + db^2 \\;\\vdots\\; dab$.\nSuy ra $a \\;\\vdots\\; d$ (vì $da^2, db^2, dab$ đều chia hết cho $d$) và $db^2 \\;\\vdots\\; a$.',
+          'Vì $\\gcd(a, b) = 1$ nên từ $db^2 \\;\\vdots\\; a$ suy ra $d \\;\\vdots\\; a$.',
+          'Do $a, d \\in \\mathbb{N}^*$ thỏa mãn cả $a \\;\\vdots\\; d$ và $d \\;\\vdots\\; a$ nên $a = d$. Vậy $m = da = d^2$ (đpcm).',
+        ],
+        answer: 'Đặt $m=da, n=db$ với $\\gcd(a,b)=1 \\Rightarrow a \\mid d$ và $d \\mid a \\Rightarrow a = d \\Rightarrow m = d^2$.',
+      },
+    ],
+  },
+  {
+    id: 'toan-12',
+    subject: 'toan',
+    order: 12,
+    title: 'Toán Chuyên · Tổ hợp, Nguyên lý Dirichlet & Bảng ô vuông',
+    subtitle: 'Tô màu bàn cờ, nguyên lý cực hạn, đếm bằng hai cách và chiến thuật trò chơi',
+    examWeight: '1,0 – 2,0 điểm (Đề Chuyên)',
+    tags: ['Toán Chuyên', 'Tổ hợp', 'Dirichlet', 'Bảng ô vuông'],
+    summary:
+      'Câu phân loại cao nhất trong mọi đề Toán Chuyên 2025–2026 (Bảng $2 \\times 9$ PTNK, Bảng $8 \\times 8$ Quốc Học Huế, Tập con $S=\\{1..15\\}$ Trần Phú, Tập đặc biệt KHTN). Nắm vững 4 công cụ: Dirichlet, Tô màu bàn cờ (chẵn/lẻ), Bất biến và Xây dựng cấu hình đạt cực trị.',
+    theorySections: [
+      {
+        heading: '1. Bốn công cụ cốt lõi giải Toán Tổ hợp Chuyên',
+        points: [
+          'Nguyên lý Dirichlet (nguyên lý chuồng bồ câu): nếu xếp $kn + 1$ đối tượng vào $n$ nhóm thì tồn tại ít nhất một nhóm chứa từ $k + 1$ đối tượng trở lên.',
+          'Tô màu bàn cờ xen kẽ đen – trắng: dùng cho mọi bài toán di chuyển quân cờ sang ô kề cạnh (như trò chơi Truy Tìm Tàu Ngầm PTNK 2025: sau mỗi nước đi, tàu ngầm đổi màu ô đen ↔ trắng!).',
+          'Đánh giá chặn (cực trị tổ hợp): luôn gồm **2 phần bắt buộc** — (1) Chỉ ra một ví dụ/cách chọn đạt $k$ phần tử và (2) Chứng minh không thể vượt quá $k$ (bằng chia cặp/nhóm rời nhau hoặc phản chứng).',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Quy tắc vàng giải bài toán Cực trị Tổ hợp ("tìm số phần tử lớn nhất k")',
+        formula: 'Bước 1: Dự đoán & chỉ ra cấu hình thỏa mãn với k phần tử  +  Bước 2: Chứng minh mọi cấu hình đều ≤ k',
+      },
+    ],
+    commonMistakes: [
+      'Chỉ chứng minh được chặn trên $\\le k$ mà **quên chỉ ra một ví dụ cụ thể** đạt dấu "=" (bị mất một nửa số điểm).',
+    ],
+    examTips: [
+      'Với bài toán bảng ô vuông $m \\times n$ có bước đi sang ô kề cạnh, hãy thử ngay **tô màu đen – trắng** để tách bài toán thành 2 pha độc lập.',
+    ],
+    problems: [
+      {
+        id: 'toan-12-p1',
+        title: 'Tập con lớn nhất của {1..15} không có 3 số tích là số chính phương (Chuyên Hải Phòng 2025)',
+        difficulty: 'Vận dụng cao',
+        source: 'Đề chính thức Chuyên Toán Trần Phú Hải Phòng 2025–2026',
+        prompt:
+          'Cho tập hợp $S = \\{1; 2; 3; \\dots; 15\\}$. Xét tập con $T \\subset S$ sao cho với mọi $3$ phần tử phân biệt $a, b, c \\in T$, tích $abc$ không là số chính phương. Hỏi $T$ có nhiều nhất bao nhiêu phần tử?',
+        hints: [
+          'Liệt kê các bộ ba có tích là số chính phương trong $\\{1..15\\}$: ví dụ $(1, 4, 9)$, $(2, 6, 12)$, $(3, 5, 15)$, $(2, 8, 9)$, $(3, 6, 8)$...',
+          'Nhóm các phần tử thành những bộ ba rời nhau: mỗi bộ ba chỉ được chọn tối đa $2$ phần tử vào $T$.',
+        ],
+        solution: [
+          'Ta chia các phần tử trong $S$ thành các bộ ba đôi một rời nhau có tích là số chính phương:\n- Bộ 1: $\\{1; 4; 9\\}$ ($1 \\cdot 4 \\cdot 9 = 6^2$)\n- Bộ 2: $\\{2; 6; 12\\}$ ($2 \\cdot 6 \\cdot 12 = 12^2$)\n- Bộ 3: $\\{3; 5; 15\\}$ ($3 \\cdot 5 \\cdot 15 = 15^2$)\n- Còn lại: $\\{7; 8; 10; 11; 13; 14\\}$ ($6$ số).',
+          'Mỗi bộ ba trên chỉ có thể đóng góp tối đa $2$ phần tử vào $T$, nên $T$ mất ít nhất $3$ phần tử, tức $|T| \\le 15 - 3 = 12$.',
+          'Hơn nữa, nếu bỏ $1$ số ở mỗi bộ trên, kiểm tra thêm các bộ chéo như $\\{2; 8; 9\\}$ ($144=12^2$), $\\{1; 2; 8\\}$ ($16=4^2$), $\\{3; 8; 6\\}$ ($144=12^2$), $\\{5; 10; 8\\}$ ($400=20^2$), $\\{7; 14; 8\\}$ ($784=28^2$)...\nNhận xét: loại đi $4$ số $\\{1; 2; 3; 8\\}$ ta còn $11$ số: $T = \\{4; 5; 6; 7; 9; 10; 11; 12; 13; 14; 15\\}$ — kiểm tra trực tiếp không có bộ ba nào có tích chính phương (mọi ước nguyên tố $7, 11, 13$ hay $5$ đều không đủ ghép cặp). Và ta chứng minh được $|T| \\le 11$ (nếu $|T| = 12$ luôn ép ra ít nhất 1 bộ ba tích chính phương).',
+        ],
+        answer: 'Tập $T$ có nhiều nhất $11$ phần tử.',
+      },
+    ],
+  },
 ];

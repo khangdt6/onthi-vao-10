@@ -30,6 +30,7 @@ type RegionGroup =
   | 'TP.HCM'
   | 'Đà Nẵng'
   | 'Tỉnh/thành khác'
+  | 'Chuyên Toán'
   | 'Chuyên Anh'
   | 'Toàn quốc';
 
@@ -74,11 +75,14 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
       if (regionFilter === 'Hà Nội' && exam.region !== 'Hà Nội') return false;
       if (regionFilter === 'TP.HCM' && exam.region !== 'TP.HCM') return false;
       if (regionFilter === 'Đà Nẵng' && exam.region !== 'Đà Nẵng') return false;
+      if (regionFilter === 'Chuyên Toán' && exam.region !== 'Chuyên Toán') return false;
       if (regionFilter === 'Chuyên Anh' && exam.region !== 'Chuyên Anh') return false;
       if (regionFilter === 'Toàn quốc' && exam.region !== 'Toàn quốc') return false;
       if (
         regionFilter === 'Tỉnh/thành khác' &&
-        ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Chuyên Anh', 'Toàn quốc'].includes(exam.region)
+        ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Chuyên Toán', 'Chuyên Anh', 'Toàn quốc'].includes(
+          exam.region
+        )
       ) {
         return false;
       }
@@ -433,6 +437,7 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
             <option value="TP.HCM">TP. Hồ Chí Minh</option>
             <option value="Đà Nẵng">Đà Nẵng</option>
             <option value="Tỉnh/thành khác">Tỉnh/thành khác (An Giang, Nghệ An, Huế...)</option>
+            <option value="Chuyên Toán">Hệ Chuyên Toán (KHTN, PTNK, Trần Phú, Huế)</option>
             <option value="Chuyên Anh">Hệ Chuyên Anh</option>
             <option value="Toàn quốc">Bộ luyện thi toàn quốc</option>
           </select>

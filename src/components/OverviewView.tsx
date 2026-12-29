@@ -50,8 +50,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
               Không gian ôn luyện tập trung cho kỳ thi tuyển sinh lớp 10 (GDPT 2018): {totalTopics}{' '}
-              chuyên đề chuẩn KaTeX, kho {totalExamCount} bộ đề thi chính thức & thi thử kèm 15 hình
-              vẽ SVG chi tiết, quản lý tiến độ và tìm kiếm tức thì.
+              chuyên đề chuẩn KaTeX (gồm cả Toán Chuyên), kho {totalExamCount} bộ đề thi chính thức
+              & thi thử kèm 19 hình vẽ SVG chi tiết, quản lý tiến độ và tìm kiếm tức thì.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               <button

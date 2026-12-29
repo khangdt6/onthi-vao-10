@@ -586,5 +586,191 @@ function renderSvg(id: DiagramId): React.ReactNode {
           <text x="282" y="178" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1D4ED8">Bát nửa hình cầu (R = 6 cm)</text>
         </svg>
       );
+
+    case 'chuyen-khtn-2025':
+      // Isosceles triangle ABC at A(185, 28), B(55, 195), C(315, 195), O(185, 195)
+      // Distance from O(185,195) to AB: line AB passes through (185,28) and (55,195)
+      // vec AB = (-130, 167), |AB| = 211.63. r = 130 * 167 / 211.63 = 102.58 -> wait, let's scale cleanly:
+      // A(185, 34), B(65, 188), C(305, 188), O(185, 188)
+      // vec AB = (-120, 154), |AB| = 195.23, r = 120*154/195.23 = 94.66
+      // Q on AB: O + r * normal(-154,-120)/195.23 = (185 - 74.7, 188 - 58.2) = (110.3, 129.8)
+      // R on AC: (259.7, 129.8)
+      // P on circle (O, r=94.66) at angle -72 deg (top-right): (185 + 29.25, 188 - 90.0) = (214.3, 98.0)
+      // Tangent at P: normal (0.309, -0.951) -> 0.309*(x-214.3) - 0.951*(y-98.0) = 0 -> y = 98 + 0.325*(x - 214.3)
+      // Intersect with AB (y = 34 + 1.283*(185 - x) = 271.4 - 1.283x): 98 + 0.325x - 69.6 = 271.4 - 1.283x -> 1.608x = 243 -> x=151.1, y=77.5 -> F(151.1, 77.5)
+      // Intersect with AC (y = 34 + 1.283*(x - 185) = 1.283x - 203.4): 28.4 + 0.325x = 1.283x - 203.4 -> 0.958x = 231.8 -> x=242.0, y=107.0 -> E(242.0, 107.0)
+      return (
+        <svg viewBox="0 0 370 230" className="h-auto w-full" role="img" aria-label="Hình học Chuyên KHTN 2025">
+          {/* Circle (O) */}
+          <path d="M 90.3 188 A 94.7 94.7 0 0 1 279.7 188" fill="#EFF6FF" fillOpacity="0.4" stroke="#1D4ED8" strokeWidth="1.6" />
+          <path d="M 90.3 188 A 94.7 94.7 0 0 0 279.7 188" fill="none" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="4 3" />
+          {/* Triangle ABC */}
+          <polygon points="185,34 65,188 305,188" fill="none" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Tangent EF touching (O) at P */}
+          <line x1="151.1" y1="77.5" x2="242" y2="107" stroke="#DC2626" strokeWidth="1.8" />
+          {/* Radii OQ, OR, OP */}
+          <line x1="185" y1="188" x2="110.3" y2="129.8" stroke="#64748B" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="185" y1="188" x2="259.7" y2="129.8" stroke="#64748B" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="185" y1="188" x2="214.3" y2="98" stroke="#0F766E" strokeWidth="1.5" />
+          {/* OF, OE */}
+          <line x1="185" y1="188" x2="151.1" y2="77.5" stroke="#9333EA" strokeWidth="1.3" strokeDasharray="4 2" />
+          <line x1="185" y1="188" x2="242" y2="107" stroke="#9333EA" strokeWidth="1.3" strokeDasharray="4 2" />
+          {/* Points */}
+          {[
+            { x: 185, y: 34, label: 'A', dx: -4, dy: -10 },
+            { x: 65, y: 188, label: 'B', dx: -14, dy: 8 },
+            { x: 305, y: 188, label: 'C', dx: 8, dy: 8 },
+            { x: 185, y: 188, label: 'O', dx: -4, dy: 16 },
+            { x: 110.3, y: 129.8, label: 'Q', dx: -16, dy: 2 },
+            { x: 259.7, y: 129.8, label: 'R', dx: 7, dy: 2 },
+            { x: 151.1, y: 77.5, label: 'F', dx: -15, dy: -2 },
+            { x: 242, y: 107, label: 'E', dx: 8, dy: -2 },
+            { x: 214.3, y: 98, label: 'P', dx: 2, dy: -9 },
+          ].map((pt) => (
+            <g key={pt.label}>
+              <circle cx={pt.x} cy={pt.y} r="2.8" fill="#0F172A" />
+              <text x={pt.x + pt.dx} y={pt.y + pt.dy} fontSize="12" fontWeight="700" fill="#0F172A">
+                {pt.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case 'chuyen-ptnk-2025':
+      // Circle O(185, 118), R=84
+      // A at -110 deg -> (156.3, 39.1)
+      // B at 152 deg -> (110.8, 157.4)
+      // C at 28 deg -> (259.2, 157.4)
+      // D on minor arc AC at -35 deg -> (253.8, 69.8)
+      // Midpoint of BD: ((110.8+253.8)/2, (157.4+69.8)/2) = (182.3, 113.6), perp bisector goes through O(185,118) -> F on AB:
+      // Actually any perp bisector of chord BD passes through O! Let's intersect line O->M_BD with AB:
+      // M_BD = (182.3, 113.6), dir O->M_BD = (-2.7, -4.4). Intersect with AB (A(156.3,39.1) to B(110.8,157.4)):
+      // Better yet: angle of M_BD from O is atan2(-4.4, -2.7) = -121.5 deg; ray from O at -121.5 deg hits AB near F(136.5, 90.5)
+      // Ray from O perp to DC (D(253.8,69.8), C(259.2,157.4)): M_DC = (256.5, 113.6), ray O->M_DC hits AC near E(221.5, 113.8)
+      return (
+        <svg viewBox="0 0 370 235" className="h-auto w-full" role="img" aria-label="Hình học Chuyên Phổ Thông Năng Khiếu 2025">
+          <circle cx="185" cy="118" r="84" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="1.6" />
+          {/* Triangle ABC */}
+          <polygon points="156.3,39.1 110.8,157.4 259.2,157.4" fill="#EFF6FF" fillOpacity="0.35" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Chords BD, CD */}
+          <line x1="110.8" y1="157.4" x2="253.8" y2="69.8" stroke="#0F766E" strokeWidth="1.4" />
+          <line x1="259.2" y1="157.4" x2="253.8" y2="69.8" stroke="#0F766E" strokeWidth="1.4" />
+          {/* Perp bisectors OF, OE */}
+          <line x1="185" y1="118" x2="136.5" y2="90.5" stroke="#9333EA" strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="185" y1="118" x2="256.5" y2="113.6" stroke="#9333EA" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Cyclic quad AFED */}
+          <polygon points="156.3,39.1 136.5,90.5 221.5,113.8 253.8,69.8" fill="#FEF2F2" fillOpacity="0.55" stroke="#DC2626" strokeWidth="1.6" />
+          {/* Points */}
+          {[
+            { x: 156.3, y: 39.1, label: 'A', dx: -4, dy: -10 },
+            { x: 110.8, y: 157.4, label: 'B', dx: -14, dy: 8 },
+            { x: 259.2, y: 157.4, label: 'C', dx: 8, dy: 8 },
+            { x: 253.8, y: 69.8, label: 'D', dx: 8, dy: -4 },
+            { x: 185, y: 118, label: 'O', dx: -4, dy: 16 },
+            { x: 136.5, y: 90.5, label: 'F', dx: -14, dy: -2 },
+            { x: 221.5, y: 113.8, label: 'E', dx: 6, dy: 13 },
+          ].map((pt) => (
+            <g key={pt.label}>
+              <circle cx={pt.x} cy={pt.y} r="2.8" fill="#0F172A" />
+              <text x={pt.x + pt.dx} y={pt.y + pt.dy} fontSize="12" fontWeight="700" fill="#0F172A">
+                {pt.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case 'chuyen-haiphong-2025':
+      // Triangle ABC with incircle (I, r=48)
+      // Let I(175, 140), r=48 -> BC is y=188, D(175, 188)
+      // Touchpoints F on AB at angle -150 deg -> (133.4, 116), E on AC at angle -40 deg -> (211.8, 109.1)
+      // Tangent at F: -0.866(x-133.4) - 0.5(y-116) = 0 -> B(y=188): -0.866(x-133.4) = 36 -> x = 91.8 -> B(91.8, 188)
+      // Tangent at E: 0.766(x-211.8) - 0.643(y-109.1) = 0 -> C(y=188): 0.766(x-211.8) = 50.7 -> x = 278.0 -> C(278, 188)
+      // A = intersection of AB and AC: (161.2, 67.9)
+      // Midpoint M of EF: ((133.4+211.8)/2, (116+109.1)/2) = (172.6, 112.6)
+      // Ray DM intersects incircle at H: D(175,188) -> M(172.6,112.6) almost vertical -> H(171.9, 92.1)
+      // Ray AH intersects incircle at P
+      return (
+        <svg viewBox="0 0 370 220" className="h-auto w-full" role="img" aria-label="Đường tròn nội tiếp (I) Chuyên Trần Phú Hải Phòng 2025">
+          {/* Triangle ABC */}
+          <polygon points="161.2,67.9 91.8,188 278,188" fill="#F8FAFC" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Incircle (I) */}
+          <circle cx="175" cy="140" r="48" fill="#EFF6FF" fillOpacity="0.5" stroke="#1D4ED8" strokeWidth="1.7" />
+          {/* EF and AI */}
+          <line x1="133.4" y1="116" x2="211.8" y2="109.1" stroke="#DC2626" strokeWidth="1.7" />
+          <line x1="161.2" y1="67.9" x2="175" y2="140" stroke="#64748B" strokeWidth="1.3" strokeDasharray="3 3" />
+          {/* DM extended to H */}
+          <line x1="175" y1="188" x2="171.9" y2="92.1" stroke="#0F766E" strokeWidth="1.6" />
+          {/* AH extended to P (approx on bottom-right of circle: 196, 183) */}
+          <line x1="161.2" y1="67.9" x2="195.8" y2="183.3" stroke="#9333EA" strokeWidth="1.3" strokeDasharray="4 2" />
+          {/* DP parallel to EF */}
+          <line x1="175" y1="188" x2="195.8" y2="183.3" stroke="#DC2626" strokeWidth="1.5" />
+          {/* Points */}
+          {[
+            { x: 161.2, y: 67.9, label: 'A', dx: -4, dy: -10 },
+            { x: 91.8, y: 188, label: 'B', dx: -14, dy: 8 },
+            { x: 278, y: 188, label: 'C', dx: 8, dy: 8 },
+            { x: 175, y: 140, label: 'I', dx: 7, dy: 4 },
+            { x: 175, y: 188, label: 'D', dx: -5, dy: 15 },
+            { x: 211.8, y: 109.1, label: 'E', dx: 7, dy: -3 },
+            { x: 133.4, y: 116, label: 'F', dx: -14, dy: -3 },
+            { x: 172.6, y: 112.6, label: 'M', dx: -13, dy: -6 },
+            { x: 171.9, y: 92.1, label: 'H', dx: 6, dy: -4 },
+            { x: 195.8, y: 183.3, label: 'P', dx: 6, dy: 14 },
+          ].map((pt) => (
+            <g key={pt.label}>
+              <circle cx={pt.x} cy={pt.y} r="2.7" fill="#0F172A" />
+              <text x={pt.x + pt.dx} y={pt.y + pt.dy} fontSize="11.5" fontWeight="700" fill="#0F172A">
+                {pt.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case 'chuyen-hue-2025':
+      // Acute triangle ABC with AC > AB: A(142, 42), B(78, 182), C(302, 182)
+      // Midpoint M of BC = (190, 182)
+      // Angle bisector AD: |AB| = sqrt(64^2+140^2)=153.9, |AC| = sqrt(160^2+140^2)=212.6
+      // D on BC: x_D = 78 + 224 * 153.9 / (153.9+212.6) = 78 + 94.1 = 172.1 -> D(172.1, 182)
+      // Circumcircle (I) of ADM: passes through D(172.1,182), M(190,182) -> I_x = 181.05
+      // A(142,42): (142-181.05)^2 + (42-I_y)^2 = (172.1-181.05)^2 + (182-I_y)^2
+      // 1524.9 + 1764 - 84 I_y = 80.1 + 33124 - 364 I_y -> 280 I_y = 29915.2 -> I_y = 106.8 -> I(181.1, 106.8), r = 75.7
+      // Intersect circle (I) with AB (dir (-64,140)) and AC (dir (160,140)) -> E on AB ~(115.6, 99.8), F on AC ~(249.6, 136.2)
+      return (
+        <svg viewBox="0 0 370 225" className="h-auto w-full" role="img" aria-label="Hình học Chuyên TP. Huế 2025">
+          {/* Circumcircle (I) of ADM */}
+          <circle cx="181.1" cy="106.8" r="75.7" fill="#EFF6FF" fillOpacity="0.4" stroke="#1D4ED8" strokeWidth="1.6" />
+          {/* Triangle ABC */}
+          <polygon points="142,42 78,182 302,182" fill="none" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Angle bisector AD & Median AM */}
+          <line x1="142" y1="42" x2="172.1" y2="182" stroke="#0F766E" strokeWidth="1.5" />
+          <line x1="142" y1="42" x2="190" y2="182" stroke="#64748B" strokeWidth="1.3" strokeDasharray="4 3" />
+          {/* Chord EF & midpoint N */}
+          <line x1="115.6" y1="99.8" x2="249.6" y2="136.2" stroke="#DC2626" strokeWidth="1.6" />
+          {/* Line MN */}
+          <line x1="190" y1="182" x2="182.6" y2="118" stroke="#9333EA" strokeWidth="1.3" strokeDasharray="3 2" />
+          {/* Points */}
+          {[
+            { x: 142, y: 42, label: 'A', dx: -4, dy: -10 },
+            { x: 78, y: 182, label: 'B', dx: -14, dy: 8 },
+            { x: 302, y: 182, label: 'C', dx: 8, dy: 8 },
+            { x: 172.1, y: 182, label: 'D', dx: -8, dy: 15 },
+            { x: 190, y: 182, label: 'M', dx: 4, dy: 15 },
+            { x: 181.1, y: 106.8, label: 'I', dx: 7, dy: -4 },
+            { x: 115.6, y: 99.8, label: 'E', dx: -15, dy: 0 },
+            { x: 249.6, y: 136.2, label: 'F', dx: 8, dy: -2 },
+            { x: 182.6, y: 118, label: 'N', dx: -14, dy: 10 },
+          ].map((pt) => (
+            <g key={pt.label}>
+              <circle cx={pt.x} cy={pt.y} r="2.7" fill="#0F172A" />
+              <text x={pt.x + pt.dx} y={pt.y + pt.dy} fontSize="11.5" fontWeight="700" fill="#0F172A">
+                {pt.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
   }
 }

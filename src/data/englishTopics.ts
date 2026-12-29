@@ -487,4 +487,66 @@ export const englishTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'anh-08',
+    subject: 'anh',
+    order: 8,
+    title: 'Dạng bài phân hóa GDPT 2018: Điền mệnh đề vào bài đọc & Tra mục từ điển',
+    subtitle: 'Text Completion (4 mệnh đề - Hà Nội 2026) & Dictionary Entry (TP.HCM 2025–2026)',
+    examWeight: '1,0 – 1,5 điểm (Phân loại 9+)',
+    tags: ['GDPT 2018', 'Text Completion', 'Dictionary Entry', 'Hà Nội & TP.HCM'],
+    summary:
+      'Qua rà soát đề mẫu Sở GD&ĐT Hà Nội 2026–2027 (Q37–40 bài đọc Typhoon Yagi) và đề chính thức TP.HCM 2025–2026, hai dạng bài hoàn toàn mới này xuất hiện cố định ở phần cuối đề để phân loại học sinh điểm 8,5–10.',
+    theorySections: [
+      {
+        heading: '1. Dạng Điền 4 cụm từ / mệnh đề vào đoạn văn (Text Completion — Hà Nội)',
+        points: [
+          'Bước 1: Đọc câu chứa chỗ trống và xác định **thành phần ngữ pháp bị thiếu** (thiếu Vị ngữ động từ chính? thiếu Mệnh đề quan hệ? hay thiếu Chủ ngữ?).',
+          'Bước 2: Kiểm tra **thì (Tense) & sự hòa hợp Chủ ngữ – Động từ** (ví dụ chủ ngữ số nhiều *Coastal areas* phải đi với *were flooded*, chủ ngữ số ít hiện tại *Typhoon Yagi* đi với *is now remembered*).',
+          'Bước 3: Kiểm tra **mạch logic ý nghĩa** với câu trước và câu sau để loại phương án nhiễu.',
+        ],
+      },
+      {
+        heading: '2. Dạng Đọc mục từ điển điền 2–3 từ (Dictionary Entry — TP.HCM)',
+        points: [
+          'Đề cho ảnh chụp một mục từ điển (gồm phiên âm, từ loại, các cụm collocation/idiom cố định) và 2 câu hỏi điền đúng **2 hoặc 3 từ** từ mục từ điển đó.',
+          'Mẹo ăn trọn điểm: Gạch chân giới từ hoặc động từ đứng ngay cạnh chỗ trống trong câu hỏi rồi đối chiếu trực tiếp với phần **in đậm (bold phrases)** trong mục từ điển — chú ý đếm chính xác số lượng từ đề yêu cầu!',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Quy tắc vàng xử lý Text Completion (Q37–40 Hà Nội)',
+        formula: 'Xác định cấu trúc thiếu (S / V / O)  →  Khớp thì & số ít/nhiều  →  Khớp mạch nghĩa đoạn văn',
+      },
+    ],
+    commonMistakes: [
+      'Điền vượt quá số từ quy định ở bài Dictionary Entry (đề yêu cầu "two or three words" nhưng viết 4 từ).',
+      'Không kiểm tra thì quá khứ/hiện tại khi ghép mệnh đề trong bài Text Completion.',
+    ],
+    examTips: [
+      'Làm câu dễ nhận diện ngữ pháp nhất trước (ví dụ chỗ trống thiếu động từ số nhiều) để loại dần các phương án còn lại cho 3 câu kia.',
+    ],
+    problems: [
+      {
+        id: 'anh-08-p1',
+        title: 'Thực hành chuẩn Dictionary Entry (TP.HCM) & Text Completion (Hà Nội)',
+        difficulty: 'Vận dụng',
+        source: 'Tổng hợp đề chính thức Hà Nội & TP.HCM 2025–2026',
+        excerpt:
+          '[DICTIONARY ENTRY]\nadvantage /ədˈvæn.tɪdʒ/ (noun)\n• take advantage of sth: make good use of an opportunity\n• have an advantage over sb: be in a better position than someone else\n• to your advantage: helpful to you',
+        prompt:
+          'Điền đúng **2–4 từ** từ mục từ điển trên vào chỗ trống:\n1) Students should ___ free online libraries to improve their English reading skills.\n2) Bilingual candidates often ___ other applicants when applying for international jobs.',
+        hints: [
+          'Câu 1: tận dụng cơ hội tốt = *take advantage of*.',
+          'Câu 2: có lợi thế hơn ai đó = *have an advantage over*.',
+        ],
+        solution: [
+          '**1) `take advantage of`:** Sau động từ khuyết thiếu `should` cần động từ nguyên thể; nghĩa là "tận dụng thư viện trực tuyến miễn phí".',
+          '**2) `have an advantage over`:** Chủ ngữ số nhiều `Bilingual candidates` + trạng từ `often` → chia hiện tại đơn `have an advantage over`.',
+        ],
+        answer: '1) take advantage of | 2) have an advantage over',
+      },
+    ],
+  },
 ];

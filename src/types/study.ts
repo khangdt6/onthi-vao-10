@@ -77,7 +77,11 @@ export type DiagramId =
   | 'dn2025-crow-cylinder'
   | 'anh-hn-signs'
   | 'ag2025-coil'
-  | 'na2025-bowl';
+  | 'na2025-bowl'
+  | 'chuyen-khtn-2025'
+  | 'chuyen-ptnk-2025'
+  | 'chuyen-haiphong-2025'
+  | 'chuyen-hue-2025';
 
 export interface PastExamSection {
   partTitle: string;

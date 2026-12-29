@@ -1,46 +1,61 @@
 import { useState, useEffect, useCallback } from 'react';
 
-interface StudyProgressState {
+export interface StudyProgressState {
   completedTopics: string[];
   bookmarkedTopics: string[];
+  completedProblems: string[];
   completedExams: string[];
   bookmarkedExams: string[];
+  topicNotes: Record<string, string>;
+  examNotes: Record<string, string>;
 }
 
-const STORAGE_KEY = 'onthi10_workspace_state_v2';
-const LEGACY_TOPICS_KEY = 'onthi10_completed_topics_v1';
+const STORAGE_KEY = 'onthi10_workspace_state_v3';
+const LEGACY_V2_KEY = 'onthi10_workspace_state_v2';
+const LEGACY_V1_KEY = 'onthi10_completed_topics_v1';
+
+const EMPTY_STATE: StudyProgressState = {
+  completedTopics: [],
+  bookmarkedTopics: [],
+  completedProblems: [],
+  completedExams: [],
+  bookmarkedExams: [],
+  topicNotes: {},
+  examNotes: {},
+};
+
+function sanitizeState(parsed: Partial<StudyProgressState>): StudyProgressState {
+  return {
+    completedTopics: Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [],
+    bookmarkedTopics: Array.isArray(parsed.bookmarkedTopics) ? parsed.bookmarkedTopics : [],
+    completedProblems: Array.isArray(parsed.completedProblems) ? parsed.completedProblems : [],
+    completedExams: Array.isArray(parsed.completedExams) ? parsed.completedExams : [],
+    bookmarkedExams: Array.isArray(parsed.bookmarkedExams) ? parsed.bookmarkedExams : [],
+    topicNotes: parsed.topicNotes && typeof parsed.topicNotes === 'object' ? parsed.topicNotes : {},
+    examNotes: parsed.examNotes && typeof parsed.examNotes === 'object' ? parsed.examNotes : {},
+  };
+}
 
 function loadInitialState(): StudyProgressState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<StudyProgressState>;
+    const rawV3 = localStorage.getItem(STORAGE_KEY);
+    if (rawV3) return sanitizeState(JSON.parse(rawV3));
+
+    const rawV2 = localStorage.getItem(LEGACY_V2_KEY);
+    if (rawV2) return sanitizeState(JSON.parse(rawV2));
+
+    const rawV1 = localStorage.getItem(LEGACY_V1_KEY);
+    if (rawV1) {
+      const legacyIds = JSON.parse(rawV1);
       return {
-        completedTopics: Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [],
-        bookmarkedTopics: Array.isArray(parsed.bookmarkedTopics) ? parsed.bookmarkedTopics : [],
-        completedExams: Array.isArray(parsed.completedExams) ? parsed.completedExams : [],
-        bookmarkedExams: Array.isArray(parsed.bookmarkedExams) ? parsed.bookmarkedExams : [],
-      };
-    }
-    const legacy = localStorage.getItem(LEGACY_TOPICS_KEY);
-    if (legacy) {
-      const legacyIds = JSON.parse(legacy);
-      return {
+        ...EMPTY_STATE,
         completedTopics: Array.isArray(legacyIds) ? legacyIds : [],
-        bookmarkedTopics: [],
-        completedExams: [],
-        bookmarkedExams: [],
       };
     }
   } catch {
     // ignore storage read errors
   }
-  return {
-    completedTopics: [],
-    bookmarkedTopics: [],
-    completedExams: [],
-    bookmarkedExams: [],
-  };
+  return EMPTY_STATE;
 }
 
 function toggleInList(list: string[], id: string): string[] {
@@ -72,6 +87,13 @@ export function useStudyProgress() {
     }));
   }, []);
 
+  const toggleProblemComplete = useCallback((id: string) => {
+    setState((prev) => ({
+      ...prev,
+      completedProblems: toggleInList(prev.completedProblems, id),
+    }));
+  }, []);
+
   const toggleExamComplete = useCallback((id: string) => {
     setState((prev) => ({
       ...prev,
@@ -86,11 +108,54 @@ export function useStudyProgress() {
     }));
   }, []);
 
+  const setTopicNote = useCallback((id: string, note: string) => {
+    setState((prev) => {
+      const next = { ...prev.topicNotes };
+      if (note.trim()) next[id] = note;
+      else delete next[id];
+      return { ...prev, topicNotes: next };
+    });
+  }, []);
+
+  const setExamNote = useCallback((id: string, note: string) => {
+    setState((prev) => {
+      const next = { ...prev.examNotes };
+      if (note.trim()) next[id] = note;
+      else delete next[id];
+      return { ...prev, examNotes: next };
+    });
+  }, []);
+
+  const exportStateJson = useCallback(() => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `onthi10-tien-do-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [state]);
+
+  const importStateJson = useCallback((rawJson: string): boolean => {
+    try {
+      const parsed = JSON.parse(rawJson);
+      setState(sanitizeState(parsed));
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
   return {
     ...state,
     toggleTopicComplete,
     toggleTopicBookmark,
+    toggleProblemComplete,
     toggleExamComplete,
     toggleExamBookmark,
+    setTopicNote,
+    setExamNote,
+    exportStateJson,
+    importStateJson,
   };
 }

@@ -209,7 +209,7 @@ export const CommandSearchModal: React.FC<CommandSearchModalProps> = ({
             <span>↑ ↓ Di chuyển</span>
             <span>ESC Đóng</span>
           </div>
-          <span>22 chuyên đề · {allExams.length} bộ đề thi</span>
+          <span>{allTopics.length} chuyên đề · {allExams.length} bộ đề thi</span>
         </div>
       </div>
     </div>

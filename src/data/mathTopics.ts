@@ -891,4 +891,64 @@ export const mathTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'toan-13',
+    subject: 'toan',
+    order: 13,
+    title: 'Toán thực tế Hình học phẳng: Lượng giác, Hình quạt tròn & Lối đi',
+    subtitle: 'Đo khoảng cách bằng giác kế, diện tích hình quạt tròn – hình vành khuyên và bài toán lối đi quanh vườn/bể bơi',
+    examWeight: '1,0 – 1,5 điểm',
+    tags: ['GDPT 2018', 'Hình học thực tế', 'Hình quạt tròn', 'Lượng giác'],
+    summary:
+      'Qua rà soát đề thi 2025–2026 của Đà Nẵng, TP.HCM và An Giang, nhóm bài toán thực tế Hình học phẳng (đo khoảng cách hai tòa nhà bằng giác kế, tính diện tích hình quạt tròn/hình vành khuyên, tính kích thước khu vườn/bể bơi có lối đi bao quanh) xuất hiện cực kỳ đều đặn và rất dễ lấy trọn điểm nếu không nhầm công thức.',
+    theorySections: [
+      {
+        heading: '1. Độ dài cung tròn, Diện tích hình quạt tròn & Hình vành khuyên',
+        points: [
+          'Độ dài cung $n^\\circ$ của đường tròn bán kính $R$: $l = \\frac{\\pi R n}{180}$.',
+          'Diện tích hình quạt tròn bán kính $R$, cung $n^\\circ$: $S_q = \\frac{\\pi R^2 n}{360} = \\frac{l \\cdot R}{2}$.',
+          'Diện tích hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính $R > r$: $S_{vk} = \\pi(R^2 - r^2)$ (ứng dụng trực tiếp trong bài toán cuộn thép trụ rỗng An Giang 2025!).',
+        ],
+      },
+      {
+        heading: '2. Bài toán khu vườn / bể bơi có lối đi rộng $x$ bao quanh',
+        points: [
+          'Nếu lối đi rộng $x$ chạy **xung quanh 4 phía bên trong** hình chữ nhật kích thước $a \\times b$: kích thước phần còn lại là $(a - 2x)$ và $(b - 2x)$ (chú ý trừ **$2x$**, không phải trừ $x$!).',
+          'Nếu lối đi rộng $x$ chạy **xung quanh bên ngoài** bể bơi kích thước $a \\times b$: kích thước cả khuôn viên là $(a + 2x)$ và $(b + 2x)$; diện tích lối đi $= (a + 2x)(b + 2x) - ab$.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Hình quạt tròn & Hình vành khuyên',
+        formula: '$$l = \\frac{\\pi R n}{180}, \\qquad S_q = \\frac{\\pi R^2 n}{360}, \\qquad S_{vk} = \\pi(R^2 - r^2)$$',
+      },
+    ],
+    commonMistakes: [
+      'Trong bài toán lối đi bao quanh khu vườn 4 phía, chỉ trừ $x$ thay vì trừ $2x$ ở mỗi chiều.',
+      'Nhầm góc nội tiếp $\\widehat{BAC} = 60^\\circ$ với số đo cung $BC$ (phải nhân đôi: $\\widehat{BOC} = 2\\widehat{BAC} = 120^\\circ$ rồi mới tính diện tích hình quạt tròn!).',
+    ],
+    examTips: [
+      'Vẽ nhanh hình chữ nhật lồng nhau ra nháp để nhìn trực quan phần cộng/trừ $2x$ ở cả chiều dài và chiều rộng.',
+    ],
+    problems: [
+      {
+        id: 'toan-13-p1',
+        title: 'Tính diện tích hình quạt tròn & diện tích lối đi quanh bể bơi (Đà Nẵng 2025)',
+        difficulty: 'Thông hiểu',
+        source: 'Tổng hợp Câu 3b & 4b Đề chính thức Đà Nẵng 2025–2026',
+        prompt:
+          '1) Cho $\\triangle ABC$ nội tiếp $(O; 3\\text{ cm})$ có $\\widehat{BAC} = 60^\\circ$. Tính diện tích hình quạt tròn giới hạn bởi hai bán kính $OB, OC$ và cung nhỏ $BC$.\n2) Một bể bơi hình chữ nhật có chiều rộng $8\\text{ m}$, chiều dài $10\\text{ m}$. Người ta làm một lối đi lát gạch rộng đều $1\\text{ m}$ xung quanh bên ngoài bể bơi. Tính diện tích phần lát gạch.',
+        hints: [
+          '1) Góc ở tâm $\\widehat{BOC} = 2\\widehat{BAC} = 120^\\circ$.',
+          '2) Cả bể bơi và lối đi rộng $1\\text{ m}$ xung quanh tạo thành hình chữ nhật $(8+2) \\times (10+2)$.',
+        ],
+        solution: [
+          '**1)** Vì $\\widehat{BAC} = 60^\\circ$ là góc nội tiếp chắn cung nhỏ $BC$ nên góc ở tâm $\\widehat{BOC} = 2 \\cdot 60^\\circ = 120^\\circ$.\nDiện tích hình quạt tròn cung nhỏ $BC$:\n$$S_q = \\frac{\\pi R^2 n}{360} = \\frac{\\pi \\cdot 3^2 \\cdot 120}{360} = 3\\pi \\approx 9,42\\text{ cm}^2.$$',
+          '**2)** Diện tích bể bơi: $S_1 = 8 \\cdot 10 = 80\\text{ m}^2$.\nKích thước hình chữ nhật bao gồm cả lối đi: chiều rộng $8 + 2 \\cdot 1 = 10\\text{ m}$, chiều dài $10 + 2 \\cdot 1 = 12\\text{ m} \\Rightarrow S_2 = 10 \\cdot 12 = 120\\text{ m}^2$.\nDiện tích phần lát gạch: $S = 120 - 80 = 40\\text{ m}^2$.',
+        ],
+        answer: '1) $3\\pi \\approx 9,42\\text{ cm}^2$; 2) $40\\text{ m}^2$.',
+      },
+    ],
+  },
 ];

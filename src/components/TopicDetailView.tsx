@@ -13,6 +13,7 @@ import {
   FileCheck2,
   ChevronLeft,
   ChevronRight,
+  StickyNote,
 } from 'lucide-react';
 import type { StudyTopic } from '../types/study';
 import { subjectMeta } from '../data';
@@ -22,8 +23,12 @@ interface TopicDetailViewProps {
   topic: StudyTopic;
   isCompleted: boolean;
   isBookmarked: boolean;
+  completedProblems: string[];
+  topicNote: string;
   onToggleComplete: (topicId: string) => void;
   onToggleBookmark: (topicId: string) => void;
+  onToggleProblemComplete: (problemId: string) => void;
+  onChangeTopicNote: (topicId: string, note: string) => void;
   prevTopic?: StudyTopic;
   nextTopic?: StudyTopic;
   onSelectTopic: (topicId: string) => void;
@@ -35,8 +40,12 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
   topic,
   isCompleted,
   isBookmarked,
+  completedProblems,
+  topicNote,
   onToggleComplete,
   onToggleBookmark,
+  onToggleProblemComplete,
+  onChangeTopicNote,
   prevTopic,
   nextTopic,
   onSelectTopic,
@@ -238,6 +247,27 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
                   {problem.source && (
                     <span className="text-xs text-slate-500">{problem.source}</span>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => onToggleProblemComplete(problem.id)}
+                    className={`no-print inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      completedProblems.includes(problem.id)
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    {completedProblems.includes(problem.id) ? (
+                      <>
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        Đã làm bài này
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="h-3.5 w-3.5" />
+                        Đánh dấu đã làm
+                      </>
+                    )}
+                  </button>
                 </div>
 
                 <h3 className="mt-3 text-base font-bold text-[#0F172A]">
@@ -355,6 +385,26 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
             </ul>
           </section>
       </div>
+
+      {/* Personal Study Note (Saved locally on device) */}
+      <section className="no-print mt-8 rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
+            <StickyNote className="h-4 w-4 text-amber-600" />
+            Ghi chú cá nhân cho chuyên đề này (tự động lưu trên máy)
+          </h2>
+          {topicNote.trim() && (
+            <span className="text-[11px] font-medium text-emerald-700">Đã lưu trên trình duyệt</span>
+          )}
+        </div>
+        <textarea
+          value={topicNote}
+          onChange={(e) => onChangeTopicNote(topic.id, e.target.value)}
+          rows={3}
+          placeholder="Ghi lại điểm cần nhớ, lỗi hay sai hoặc trạng thái ôn tập (VD: Đã nắm chắc công thức, cần làm thêm bài câu c)..."
+          className="mt-3 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none"
+        />
+      </section>
 
       {/* Bottom Prev / Next Navigation */}
       <nav className="no-print mt-10 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">

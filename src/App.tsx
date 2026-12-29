@@ -75,12 +75,20 @@ export default function App() {
   const {
     completedTopics,
     bookmarkedTopics,
+    completedProblems,
     completedExams,
     bookmarkedExams,
+    topicNotes,
+    examNotes,
     toggleTopicComplete,
     toggleTopicBookmark,
+    toggleProblemComplete,
     toggleExamComplete,
     toggleExamBookmark,
+    setTopicNote,
+    setExamNote,
+    exportStateJson,
+    importStateJson,
   } = useStudyProgress();
 
   const filteredTopics = useMemo(() => {
@@ -326,7 +334,7 @@ export default function App() {
           >
             <span className="flex items-center gap-2 truncate">
               <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-              <span className="truncate">Tìm nhanh 22 chuyên đề & {allExams.length} đề...</span>
+              <span className="truncate">Tìm nhanh {allTopics.length} chuyên đề & {allExams.length} đề...</span>
             </span>
             <kbd className="hidden shrink-0 items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 sm:inline-flex">
               <Command className="h-2.5 w-2.5" />K
@@ -357,8 +365,10 @@ export default function App() {
               onSelectExam={setSelectedExamId}
               completedExamIds={completedExams}
               bookmarkedExamIds={bookmarkedExams}
+              examNotes={examNotes}
               onToggleExamComplete={toggleExamComplete}
               onToggleExamBookmark={toggleExamBookmark}
+              onChangeExamNote={setExamNote}
             />
           )}
 
@@ -369,12 +379,17 @@ export default function App() {
               allExams={allExams}
               completedTopics={completedTopics}
               bookmarkedTopics={bookmarkedTopics}
+              completedProblems={completedProblems}
               completedExams={completedExams}
               bookmarkedExams={bookmarkedExams}
+              topicNotes={topicNotes}
+              examNotes={examNotes}
               onOpenTopic={openTopic}
               onOpenExam={(id) => openExam(id)}
               onToggleTopicBookmark={toggleTopicBookmark}
               onToggleExamBookmark={toggleExamBookmark}
+              onExportJson={exportStateJson}
+              onImportJson={importStateJson}
             />
           )}
 
@@ -481,8 +496,12 @@ export default function App() {
                   topic={currentTopic}
                   isCompleted={completedTopics.includes(currentTopic.id)}
                   isBookmarked={bookmarkedTopics.includes(currentTopic.id)}
+                  completedProblems={completedProblems}
+                  topicNote={topicNotes[currentTopic.id] ?? ''}
                   onToggleComplete={toggleTopicComplete}
                   onToggleBookmark={toggleTopicBookmark}
+                  onToggleProblemComplete={toggleProblemComplete}
+                  onChangeTopicNote={setTopicNote}
                   prevTopic={prevTopic}
                   nextTopic={nextTopic}
                   onSelectTopic={openTopic}

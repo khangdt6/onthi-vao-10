@@ -484,6 +484,14 @@ export const pastExams: PastExam[] = [
           '“Má bận bao nhiêu là việc / Nên dành cho ba / Cái hạnh phúc đưa con đến trường / Mười bảy tuổi đời con / Ba mới có niềm vui của những người cha, người mẹ. / Ba vẫn ước được dặn con / Những điều rất thừa mà riêng trái tim mới hiểu / Được dắt tay con băng qua đường, / Được cười dưới mưa khi nước thấm vào lưng / Được mất ngủ bên con vì một đề thi ‘hóc búa’ / Phải ba mươi năm / Đất nước mới có ngày mình tự do đi ngoài phố / Và mỗi hạt cát ở sân trường / Mới lấp lánh màu đỏ, màu xanh... / Ôi được nhìn bằng trái tim phập phồng, lo lắng / Được nhìn bằng đôi mắt trẻ của con... / Má bận đi công tác / Nên dành cho ba / Cái hạnh phúc đưa con đến trường / Cái hạnh phúc trong lành như hơi thở của con / Cái hạnh phúc nửa đời người ba mới gặp!” (Giang Nam, Nha Trang 11-1975)',
         question:
           'Câu 1 (0,5đ): Xác định thể thơ của văn bản.\nCâu 2 (0,5đ): Ghi lại ba từ ngữ, hình ảnh thể hiện mong ước của người cha trong mười ba dòng thơ đầu.\nCâu 3 (1,0đ): Bài thơ viết vào tháng 11/1975, sau ngày đất nước thống nhất. Hoàn cảnh ra đời đó giúp em hiểu 4 dòng thơ *"Phải ba mươi năm / Đất nước mới có ngày mình tự do đi ngoài phố / Và mỗi hạt cát ở sân trường / Mới lấp lánh màu đỏ, màu xanh"* như thế nào?\nCâu 4 (1,0đ): Phân tích tác dụng của việc lặp lại từ ngữ trong hai dòng thơ: *"Ôi được nhìn bằng trái tim phập phồng, lo lắng / Được nhìn bằng đôi mắt trẻ của con"*.\nCâu 5 (1,0đ): Chia sẻ một niềm hạnh phúc giản dị của bản thân và lí giải vì sao em trân trọng điều đó (5–7 dòng).',
+        hints: [
+          'Câu 3: Mốc tháng 11/1975 (30 năm sau 1945) gắn với hòa bình, thống nhất — đối chiếu sự gian khổ chiến tranh với niềm vui bình dị được đưa con đi học.',
+          'Câu 4: Gọi đúng tên phép **điệp cấu trúc "Được nhìn bằng..."** và nêu đủ 2 tác dụng (nghệ thuật + nội dung).',
+        ],
+        takeNotes: [
+          'Đề chính thức Hà Nội 07/06/2025 là đề mẫu chuẩn nhất cho cấu trúc GDPT 2018: 5 câu Đọc hiểu (4đ) tăng dần từ Nhận biết → Thông hiểu → Vận dụng.',
+          'Ở Câu 5 (5–7 dòng), tuyệt đối không viết quá dài làm mất thời gian Phần Viết; chỉ cần 1 niềm hạnh phúc thật + 2 lí do chân thành.',
+        ],
         solution: [
           '**Câu 1:** Thể thơ **tự do** (số tiếng mỗi dòng không đều, nhịp điệu linh hoạt theo dòng cảm xúc).',
           '**Câu 2:** Chọn 3 trong các hình ảnh mong ước của cha: *được dặn con những điều rất thừa*, *được dắt tay con băng qua đường*, *được cười dưới mưa khi nước thấm vào lưng*, *được mất ngủ bên con vì một đề thi "hóc búa"*.',
@@ -610,6 +618,13 @@ export const pastExams: PastExam[] = [
         ],
         question:
           '29) What does the sign (left) mean?\n   A. There\'s no water here.   B. The faucet is dripping.   C. Water here is not drinkable.   D. Water is leaking here.\n30) What does the notice (right) say?\n   A. There won\'t be a dance class next week.\n   B. The dance class will be somewhere different this week.\n   C. The dance class will only last for half an hour.\n35–36) Reading (Cat Ba National Park): The word **"rugged"** is CLOSEST to (A. even / B. smooth / C. small / D. uneven); **"exquisite"** is CLOSEST to (A. quiet / B. ugly / C. plain / D. beautiful).\n37–40) Typhoon Yagi 2024: Điền 4 mệnh đề vào bài đọc:\n   "In 2024, Typhoon Yagi (37) ___. Coastal areas (38) ___. Local schools, farms, and shops (39) ___. ... Typhoon Yagi (40) ___."\n   A. were flooded by big waves, destroying homes, roads, and shops\n   B. is now remembered as one of the worst storms in northern Vietnam\'s history\n   C. were badly damaged, and much of the area was heavily affected\n   D. became the strongest storm to ever hit northern Vietnam',
+        hints: [
+          'Q37–40 (Text Completion): Nhìn chủ ngữ ngay trước chỗ trống — *Coastal areas* (số nhiều, quá khứ) khớp *were flooded*; *Typhoon Yagi* ở câu kết (số ít, hiện tại) khớp *is now remembered*.',
+          'Q29–30: Đọc kỹ từ khóa trên thông báo: *Room 102 is being repaired → School Hall (this week)*.',
+        ],
+        takeNotes: [
+          'Đây là 3 dạng bài phân loại 8,5–10 điểm quan trọng nhất trong đề Tiếng Anh Hà Nội GDPT 2018 (Biển báo, Từ đồng nghĩa ngữ cảnh và Điền 4 mệnh đề vào bài đọc).',
+        ],
         solution: [
           '**29) C (`Water here is not drinkable`):** Biển báo cấm uống nước tại vòi.',
           '**30) B:** Tuần này phòng 102 đang sửa nên lớp nhảy chuyển sang Hội trường (School Hall).',

@@ -89,6 +89,8 @@ export interface PastExamSection {
   excerpt?: string;
   question: string;
   diagrams?: { id: DiagramId; caption: string }[];
+  hints?: string[];
+  takeNotes?: string[];
   solution: string[];
   finalAnswer?: string;
 }

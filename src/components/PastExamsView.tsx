@@ -13,11 +13,14 @@ import {
   FileCheck,
   Image as ImageIcon,
   LayoutGrid,
+  Lightbulb,
   List,
   Loader2,
   MapPin,
   Printer,
   Search,
+  Sparkles,
+  StickyNote,
 } from 'lucide-react';
 import { subjectMeta } from '../data';
 import type { PastExam, SubjectId } from '../types/study';
@@ -43,8 +46,10 @@ interface PastExamsViewProps {
   onSelectExam: (examId: string | null) => void;
   completedExamIds: string[];
   bookmarkedExamIds: string[];
+  examNotes: Record<string, string>;
   onToggleExamComplete: (examId: string) => void;
   onToggleExamBookmark: (examId: string) => void;
+  onChangeExamNote: (examId: string, note: string) => void;
 }
 
 const PAGE_SIZE = 24;
@@ -56,8 +61,10 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
   onSelectExam,
   completedExamIds,
   bookmarkedExamIds,
+  examNotes,
   onToggleExamComplete,
   onToggleExamBookmark,
+  onChangeExamNote,
 }) => {
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
   const [regionFilter, setRegionFilter] = useState<RegionGroup>('all');
@@ -65,6 +72,7 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
 
   const filteredExams = useMemo(() => {
@@ -277,7 +285,19 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
                   </div>
                 )}
 
-                <div className="no-print mt-4">
+                <div className="no-print mt-4 flex flex-wrap items-center gap-2.5">
+                  {sec.hints && sec.hints.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenHints((prev) => ({ ...prev, [solKey]: !prev[solKey] }))
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100"
+                    >
+                      <Lightbulb className="h-3.5 w-3.5" />
+                      {openHints[solKey] ? 'Ẩn gợi ý hướng làm' : 'Xem gợi ý hướng làm'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => toggleSectionSolution(solKey)}
@@ -296,6 +316,37 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
                     )}
                   </button>
                 </div>
+
+                {sec.hints && sec.hints.length > 0 && openHints[solKey] && (
+                  <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50/60 p-4 text-sm text-amber-950">
+                    <div className="font-semibold">Gợi ý tư duy trước khi giải:</div>
+                    <ul className="mt-2 space-y-1.5">
+                      {sec.hints.map((h, hIdx) => (
+                        <li key={hIdx} className="flex gap-2">
+                          <span className="font-bold">•</span>
+                          <RichText text={h} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {sec.takeNotes && sec.takeNotes.length > 0 && (
+                  <div className="mt-4 rounded-lg border border-teal-200 bg-teal-50/50 p-4 text-sm text-teal-950">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#0F766E]">
+                      <Sparkles className="h-4 w-4" />
+                      Take-note sư phạm · Lưu ý ăn điểm
+                    </div>
+                    <ul className="mt-2 space-y-1.5">
+                      {sec.takeNotes.map((n, nIdx) => (
+                        <li key={nIdx} className="flex gap-2">
+                          <span className="font-bold text-[#0F766E]">✓</span>
+                          <RichText text={n} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div
                   className={`mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-5 ${
@@ -321,6 +372,26 @@ export const PastExamsView: React.FC<PastExamsViewProps> = ({
             );
           })}
         </div>
+
+        {/* Personal Exam Note (Saved on device) */}
+        <section className="no-print mt-6 rounded-xl border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
+              <StickyNote className="h-4 w-4 text-amber-600" />
+              Ghi chú cá nhân cho đề thi này (tự động lưu trên máy)
+            </h2>
+            {(examNotes[currentExam.id] ?? '').trim() && (
+              <span className="text-[11px] font-medium text-emerald-700">Đã lưu trên trình duyệt</span>
+            )}
+          </div>
+          <textarea
+            value={examNotes[currentExam.id] ?? ''}
+            onChange={(e) => onChangeExamNote(currentExam.id, e.target.value)}
+            rows={3}
+            placeholder="Ghi lại điểm tự chấm, thời gian làm bài hoặc câu làm sai để rút kinh nghiệm (VD: Đạt 8,5/10, cần ôn lại câu 4c hình học)..."
+            className="mt-3 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none"
+          />
+        </section>
 
         {/* Prev / Next Exam Navigation */}
         <nav className="no-print mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">

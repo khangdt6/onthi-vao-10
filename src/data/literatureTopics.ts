@@ -403,4 +403,111 @@ export const literatureTopics: StudyTopic[] = [
       },
     ],
   },
+  {
+    id: 'van-07',
+    subject: 'van',
+    order: 7,
+    title: 'Kho 6 Dàn ý Nghị luận Xã hội tuổi trẻ trọng tâm 2024–2026',
+    subtitle: 'Niềm vui tuổi học trò, Kết nối thật thời AI, Lắng nghe thấu hiểu, Dũng cảm nhận lỗi & Áp lực đồng trang lứa',
+    examWeight: '4,0 điểm (Chiếm 40% đề Văn)',
+    tags: ['NLXH trọng tâm', 'Dàn ý mẫu 8,5+', 'Đề các tỉnh 2025–2026'],
+    summary:
+      'Tổng hợp trực tiếp từ 10 đề Ngữ Văn chính thức 2025–2026 (Hà Nội, TP.HCM, Đồng Nai, Long An, Hải Phòng, Bình Phước): 100% bài văn NLXH 4,0 điểm đều xoay quanh các vấn đề tâm lý – lối sống của thế hệ Gen Z với yêu cầu đề xuất giải pháp thực tiễn.',
+    theorySections: [
+      {
+        heading: '1. Nhóm 6 chủ đề NLXH "trúng tủ" đề thi các tỉnh 2025–2026',
+        points: [
+          '**Chủ đề 1 (Hà Nội 2025):** *Làm thế nào để luôn tìm thấy niềm vui tuổi học trò?* → Trân trọng khoảnh khắc thường nhật, kết nối thầy cô/bạn bè, biến học tập thành hành trình khám phá thay vì cuộc đua điểm số.',
+          '**Chủ đề 2 (Hà Nội 2026):** *Giải pháp giúp người trẻ tạo ra kết nối thực sự có ý nghĩa* → Thiết lập giờ không màn hình, tham gia CLB/thiện nguyện, rèn kỹ năng trò chuyện trực tiếp.',
+          '**Chủ đề 3 (TP.HCM 2026):** *Thấu hiểu cảm xúc để sống yêu thương trong kỷ nguyên AI* → Nhận diện và gọi tên cảm xúc, đồng cảm không phán xét — giá trị con người mà máy móc không thay thế được.',
+          '**Chủ đề 4 (Đồng Nai 2025):** *Giải pháp khắc phục tình trạng người trẻ ngại nhận lỗi khi mắc sai lầm* → Nhìn sai lầm là bài học trưởng thành, dũng cảm xin lỗi kèm hành động sửa sai.',
+          '**Chủ đề 5 (Long An 2025):** *Giải pháp khôi phục khả năng lắng nghe và thấu hiểu* → Rèn lắng nghe chủ động (nghe để hiểu chứ không nghe để phản biện ngay), đặt điện thoại xuống khi trò chuyện.',
+          '**Chủ đề 6 (Toàn quốc):** *Ứng phó lành mạnh với áp lực đồng trang lứa (Peer Pressure)* → So sánh với chính mình ngày hôm qua, biến thành tích bạn bè thành cảm hứng học hỏi.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: 'Khung 3 tầng Giải pháp giúp bài NLXH luôn đạt điểm 3,5–4,0 / 4,0',
+        formula: 'Tầng 1: Nhận thức cá nhân (thay đổi góc nhìn)  →  Tầng 2: Hành động cụ thể mỗi ngày (làm gì, ra sao)  →  Tầng 3: Sự đồng hành của Gia đình & Nhà trường',
+      },
+    ],
+    commonMistakes: [
+      'Viết giải pháp chung chung, khẩu hiệu ("chúng ta cần cố gắng", "nhà trường cần quan tâm") mà không nêu hành động cụ thể.',
+      'Bỏ qua đoạn phản đề (phê phán thái cực lệch lạc) khiến bài lập luận một chiều.',
+    ],
+    examTips: [
+      'Mỗi khi viết xong 1 giải pháp, hãy tự hỏi "Cụ thể học sinh lớp 9 làm việc này bằng cách nào?" rồi bổ sung ngay 1 câu hành động thực tế.',
+    ],
+    problems: [
+      {
+        id: 'van-07-p1',
+        title: 'Thực hành lập dàn ý chuẩn 4,0đ: Người trẻ ngại nhận lỗi (Đề Đồng Nai 2025)',
+        difficulty: 'Vận dụng',
+        source: 'Đề chính thức Ngữ Văn Đồng Nai 2025–2026',
+        prompt:
+          'Viết bài văn nghị luận (khoảng 500 chữ) đề xuất cách giải quyết vấn đề: *"Một bộ phận người trẻ hiện nay thường né tránh, không dám nhận lỗi khi mắc sai lầm"*.',
+        hints: [
+          'Nguyên nhân: sợ mất thể diện, sợ bị chê trách, cái tôi quá lớn.',
+          'Giải pháp: (1) Thay đổi tư duy xem lỗi sai là cơ hội trưởng thành; (2) Nói lời xin lỗi thẳng thắn kèm phương án khắc phục; (3) Gia đình/nhà trường khuyến khích sự trung thực thay vì trừng phạt nặng nề.',
+        ],
+        solution: [
+          '**Mở bài:** Sai lầm là một phần tất yếu trên hành trình trưởng thành, nhưng thực trạng nhiều bạn trẻ ngại đối diện và né tránh nhận lỗi đang trở thành rào cản lớn cần được tháo gỡ.',
+          '**Thực trạng & Nguyên nhân:** Không ít học sinh khi làm sai thường đổ lỗi cho hoàn cảnh, bạn bè hoặc im lặng cho qua vì sợ mất mặt, sợ bị phê bình và chịu áp lực phải "hoàn hảo".',
+          '**Giải pháp trọng tâm:**\n1. *Cá nhân thay đổi nhận thức:* Hiểu rằng dám nhận lỗi là biểu hiện của bản lĩnh, không phải yếu đuối.\n2. *Hành động bằng công thức 3 bước:* Thừa nhận thẳng thắn → Xin lỗi chân thành → Đưa ra hành động sửa sai cụ thể.\n3. *Gia đình & nhà trường đồng hành:* Lắng nghe và ghi nhận sự trung thực khi con trẻ nhận lỗi để tạo môi trường an toàn.',
+          '**Phản đề & Kết bài:** Phê phán thái độ bao biện, giả tạo; đồng thời nhắc nhở nhận lỗi phải đi đôi với sửa lỗi. Trưởng thành bắt đầu từ khoảnh khắc ta dám đứng thẳng và nói: "Mình đã sai và mình sẽ sửa."',
+        ],
+        answer: 'Đạt trọn khung 4 phần chuẩn GDPT 2018 với giải pháp 3 tầng khả thi.',
+      },
+    ],
+  },
+  {
+    id: 'van-08',
+    subject: 'van',
+    order: 8,
+    title: 'Đọc – Viết Văn bản Thông tin giới thiệu Danh thắng & Di tích',
+    subtitle: 'Cách khai thác yếu tố phi ngôn ngữ, trình tự không gian/thời gian và kết hợp miêu tả biểu cảm (Đề Hải Phòng 2025)',
+    examWeight: '2,0 – 4,0 điểm',
+    tags: ['Văn bản thông tin', 'Danh lam thắng cảnh', 'Đề Hải Phòng 2025'],
+    summary:
+      'Dạng bài đặc trưng mới của Ngữ Văn 9 GDPT 2018 (đã xuất hiện trực tiếp trong Đề chính thức Hải Phòng 2025 với ngữ liệu giới thiệu danh thắng Tà Xùa). Học sinh cần nắm cách phân tích đặc sắc của văn bản giới thiệu di tích/danh thắng.',
+    theorySections: [
+      {
+        heading: '1. Đặc trưng của văn bản giới thiệu danh lam thắng cảnh / di tích lịch sử',
+        points: [
+          'Cấu trúc chuẩn 3 phần: Mở đầu (giới thiệu tên, vị trí địa lý, giá trị nổi bật) → Nội dung (trình bày theo trình tự không gian hoặc thời gian các đặc điểm cảnh quan, lịch sử, văn hóa) → Kết thúc (khẳng định ý nghĩa, kêu gọi bảo tồn / trải nghiệm).',
+          'Sự kết hợp nghệ thuật: lồng ghép **thông tin khách quan** (số liệu, độ cao, năm xây dựng, bản đồ) với **yếu tố miêu tả, tự sự và biểu cảm** để văn bản không khô khan.',
+        ],
+      },
+    ],
+    keyFormulas: [
+      {
+        title: '4 góc nhìn phân tích nét đặc sắc cách giới thiệu địa danh (Câu viết đoạn 150–200 chữ)',
+        formula: '1. Bố cục / trình tự triển khai  +  2. Số liệu/dẫn chứng khách quan  +  3. Yếu tố miêu tả gợi hình  +  4. Tình cảm yêu mến, tự hào của tác giả',
+      },
+    ],
+    commonMistakes: [
+      'Phân tích văn bản thông tin như một bài thơ trữ tình mà quên chỉ ra tính chính xác, khách quan của thông tin và trình tự trình bày.',
+    ],
+    examTips: [
+      'Khi gặp câu hỏi *"Phân tích nét đặc sắc trong cách tác giả giới thiệu địa danh X"*, hãy bám đúng 4 góc nhìn trong công thức trên để không bỏ sót ý nào trong biểu điểm.',
+    ],
+    problems: [
+      {
+        id: 'van-08-p1',
+        title: 'Kỹ năng viết đoạn 150 chữ phân tích cách giới thiệu danh thắng (mô phỏng Hải Phòng 2025)',
+        difficulty: 'Thông hiểu',
+        source: 'Định hướng Đề chính thức Ngữ Văn Hải Phòng 2025–2026',
+        prompt:
+          'Từ ngữ liệu giới thiệu danh thắng Tà Xùa (Sơn La) với độ cao trên 2.800m, "sống lưng khủng long" và biển mây bồng bềnh, hãy lập dàn ý đoạn văn khoảng 150 chữ phân tích nét đặc sắc trong cách giới thiệu của tác giả.',
+        hints: [
+          'Chỉ ra 3 yếu tố: thông tin khách quan chính xác (vị trí, độ cao), ngôn ngữ miêu tả giàu hình ảnh ("biển mây", "sống lưng khủng long") và tình yêu thiên nhiên đất nước.',
+        ],
+        solution: [
+          'Đoạn văn liền mạch khoảng 150 chữ gồm 4 ý: (1) Khái quát sức hấp dẫn của cách giới thiệu Tà Xùa; (2) Tính chính xác, khách quan qua vị trí địa lý và số liệu độ cao; (3) Kết hợp tinh tế yếu tố miêu tả giàu sức gợi hình khiến cảnh sắc hiện lên sống động như bức tranh; (4) Qua đó khơi gợi niềm tự hào và ý thức giữ gìn vẻ đẹp thiên nhiên quê hương.',
+        ],
+        answer: 'Đoạn văn chuẩn 4 ý, kết hợp chặt đặc trưng văn bản thông tin và yếu tố miêu tả.',
+      },
+    ],
+  },
 ];

@@ -62,11 +62,27 @@ export interface ExamBlueprint {
   breakdown: { part: string; score: string; detail: string }[];
 }
 
+export type DiagramId =
+  | 'hn2025-cylinder'
+  | 'hn2025-geometry'
+  | 'hcm2025-parabola'
+  | 'hcm2025-piechart'
+  | 'hcm2025-tennis'
+  | 'hcm2025-square'
+  | 'hcm2025-geometry'
+  | 'dn2025-buildings'
+  | 'dn2025-barchart'
+  | 'dn2025-parabola'
+  | 'dn2025-geometry'
+  | 'dn2025-crow-cylinder'
+  | 'anh-hn-signs';
+
 export interface PastExamSection {
   partTitle: string;
   score: string;
   excerpt?: string;
   question: string;
+  diagrams?: { id: DiagramId; caption: string }[];
   solution: string[];
   finalAnswer?: string;
 }
@@ -76,7 +92,8 @@ export interface PastExam {
   subject: SubjectId;
   year: string; // e.g., "2026–2027", "2025–2026", "2024–2025"
   examDate: string; // e.g., "08/06/2025"
-  region: 'Hà Nội' | 'TP.HCM';
+  region: 'Hà Nội' | 'TP.HCM' | 'Đà Nẵng';
+  sourcePdf?: string;
   title: string;
   duration: string;
   badge: string; // e.g., "Đề chính thức · GDPT 2018"

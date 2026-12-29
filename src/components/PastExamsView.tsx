@@ -1,12 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { Calendar, Clock, Eye, EyeOff, MapPin, Printer } from 'lucide-react';
+import { Calendar, Clock, Eye, EyeOff, FileCheck, MapPin, Printer } from 'lucide-react';
 import { pastExams, subjectMeta } from '../data';
 import type { SubjectId } from '../types/study';
 import { RichText } from './RichText';
+import { ExamDiagram } from './ExamDiagram';
 
 export const PastExamsView: React.FC = () => {
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
-  const [regionFilter, setRegionFilter] = useState<'all' | 'Hà Nội' | 'TP.HCM'>('all');
+  const [regionFilter, setRegionFilter] = useState<'all' | 'Hà Nội' | 'TP.HCM' | 'Đà Nẵng'>('all');
   const [selectedId, setSelectedId] = useState<string>(pastExams[0].id);
   const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
 
@@ -75,7 +76,7 @@ export const PastExamsView: React.FC = () => {
           <span className="hidden h-4 w-px bg-slate-200 sm:inline-block" />
 
           <div className="flex flex-wrap gap-1.5">
-            {(['all', 'Hà Nội', 'TP.HCM'] as const).map((reg) => (
+            {(['all', 'Hà Nội', 'TP.HCM', 'Đà Nẵng'] as const).map((reg) => (
               <button
                 key={reg}
                 type="button"
@@ -201,6 +202,12 @@ export const PastExamsView: React.FC = () => {
               <p className="mt-3.5 border-t border-slate-100 pt-3.5 text-sm leading-relaxed text-slate-600">
                 <RichText text={currentExam.overview} inline />
               </p>
+              {currentExam.sourcePdf && (
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-500">
+                  <FileCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  Trích chuẩn từ tài liệu: {currentExam.sourcePdf}
+                </div>
+              )}
             </header>
 
             <div className="mt-5 space-y-5">
@@ -230,6 +237,18 @@ export const PastExamsView: React.FC = () => {
                     <div className="mt-3.5 text-[15px] text-slate-800">
                       <RichText text={sec.question} />
                     </div>
+
+                    {sec.diagrams && sec.diagrams.length > 0 && (
+                      <div
+                        className={`mt-4 grid gap-4 ${
+                          sec.diagrams.length > 1 ? 'md:grid-cols-2' : 'grid-cols-1'
+                        }`}
+                      >
+                        {sec.diagrams.map((diag) => (
+                          <ExamDiagram key={diag.id} id={diag.id} caption={diag.caption} />
+                        ))}
+                      </div>
+                    )}
 
                     <div className="no-print mt-4">
                       <button

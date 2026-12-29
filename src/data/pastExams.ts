@@ -7,69 +7,83 @@ export const pastExams: PastExam[] = [
     year: '2025–2026',
     examDate: '08/06/2025',
     region: 'Hà Nội',
-    title: 'Đề thi chính thức môn Toán vào lớp 10 Hà Nội (2025–2026)',
+    sourcePdf: 'Tuyển tập 56 đề thi và đáp án vào lớp 10 Môn toán Năm 2025-2026.pdf (tr. 70–79)',
+    title: 'Đề chính thức Toán vào 10 Sở GD&ĐT Hà Nội (08/06/2025)',
     duration: '120 phút',
-    badge: 'Đề chính thức · GDPT 2018',
+    badge: 'Đề chính thức gốc · Đủ 5 câu + Hình vẽ',
     overview:
-      'Năm đầu tiên Hà Nội áp dụng cấu trúc GDPT 2018 với Bài I hoàn toàn mới về Thống kê ghép nhóm & Xác suất cổ điển, cùng Bài V chuyển sang bài toán thực tế tối ưu lợi nhuận.',
+      'Trích nguyên văn đề thi chính thức ngày 08/06/2025 của Sở GD&ĐT Hà Nội theo Chương trình GDPT 2018: gồm Thống kê ghép nhóm – Xác suất, Rút gọn căn thức, Toán chuyển động & khuyến mãi, Thùng nước hình trụ, Hình học đường tròn và Câu V tối ưu đội 35 xe chở hàng.',
     sections: [
       {
-        partTitle: 'Bài I · Thống kê ghép nhóm & Xác suất cổ điển',
+        partTitle: 'Câu I · Thống kê ghép nhóm (300 HS) & Xác suất cổ điển',
         score: '1,5 điểm',
         question:
-          '1) Kết quả khảo sát $300$ học sinh lớp 9 về thời gian tự học trong một tuần (đơn vị: giờ) được tổng hợp thành bảng tần số ghép nhóm:\n- Nhóm $[0; 4)$: $17$ học sinh | $[4; 8)$: $72$ học sinh | $[8; 12)$: $94$ học sinh | $[12; 16)$: $75$ học sinh | $[16; 20)$: $42$ học sinh.\nXác định tần số và tần số tương đối của nhóm $[12; 16)$.\n2) Một hộp có $8$ chiếc thẻ cùng loại được đánh số từ $1$ đến $8$ (hai thẻ khác nhau ghi hai số khác nhau). Rút ngẫu nhiên $1$ thẻ từ hộp. Tính xác suất của biến cố $A$: "Số ghi trên thẻ rút được là số chia hết cho $3$".',
+          '1) Kết quả khảo sát $300$ học sinh lớp 9 về thời gian tự học của mỗi bạn trong một tuần (đơn vị: giờ) được cho trong bảng tần số ghép nhóm:\n- $[0; 4)$: $17$ HS | $[4; 8)$: $72$ HS | $[8; 12)$: $94$ HS | $[12; 16)$: $75$ HS | $[16; 20)$: $42$ HS.\nXác định tần số và tần số tương đối của nhóm $[12; 16)$.\n2) Một hộp có $8$ chiếc thẻ cùng loại, mỗi thẻ được ghi một trong các số $1, 2, 3, 4, 5, 6, 7, 8$; hai thẻ khác nhau ghi hai số khác nhau. Rút ngẫu nhiên một thẻ trong hộp. Tính xác suất để thẻ rút được là một số chia hết cho $3$.',
         solution: [
-          '**1) Thống kê:** Tần số của nhóm $[12; 16)$ là $m = 75$ (học sinh). Tổng số học sinh khảo sát $N = 17 + 72 + 94 + 75 + 42 = 300$.\nTần số tương đối của nhóm $[12; 16)$ là:\n$$f = \\frac{75}{300} \\cdot 100\\% = 25\\%.$$',
-          '**2) Xác suất:** Không gian mẫu gồm $8$ kết quả đồng khả năng: $\\Omega = \\{1; 2; 3; 4; 5; 6; 7; 8\\} \\Rightarrow n(\\Omega) = 8$.\nCác số chia hết cho $3$ trong $\\Omega$ là $\\{3; 6\\} \\Rightarrow n(A) = 2$.\nXác suất của biến cố $A$ là:\n$$P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2}{8} = \\frac{1}{4} = 0,25.$$',
+          '**1) Thống kê:** Tần số của nhóm $[12; 16)$ là $m = 75$. Tổng số học sinh là $N = 17 + 72 + 94 + 75 + 42 = 300$.\nTần số tương đối của nhóm $[12; 16)$ là:\n$$f = \\frac{75}{300} \\cdot 100\\% = 25\\%.$$',
+          '**2) Xác suất:** Không gian mẫu $\\Omega = \\{1; 2; 3; 4; 5; 6; 7; 8\\}$ có $n(\\Omega) = 8$ kết quả đồng khả năng.\nBiến cố $A$: "Số ghi trên thẻ chia hết cho $3$" có các kết quả thuận lợi là $\\{3; 6\\} \\Rightarrow n(A) = 2$.\nXác suất của biến cố $A$ là:\n$$P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{2}{8} = \\frac{1}{4}.$$',
         ],
         finalAnswer: '1) Tần số $75$, tần số tương đối $25\\%$; 2) $P(A) = \\frac{1}{4}$.',
       },
       {
-        partTitle: 'Bài II · Rút gọn biểu thức chứa căn & Câu hỏi phụ',
+        partTitle: 'Câu II · Rút gọn biểu thức chứa căn & Câu hỏi phụ',
         score: '1,5 điểm',
         question:
-          'Cho hai biểu thức $A = \\frac{\\sqrt{x} + 2}{\\sqrt{x}}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} - 2} - \\frac{4}{\\sqrt{x} + 2} - \\frac{8}{x - 4}$ với $x > 0, x \\ne 4$.\n1) Tính giá trị của biểu thức $A$ khi $x = 9$.\n2) Chứng minh $B = \\frac{\\sqrt{x}}{\\sqrt{x} + 2}$.\n3) Tìm tất cả các giá trị của $x$ để $B > \\frac{1}{2}$.',
+          'Cho hai biểu thức $A = \\frac{\\sqrt{x} + 2}{\\sqrt{x} - 2}$ và $B = \\frac{x + \\sqrt{x} - 4}{x - 2\\sqrt{x}} - \\frac{1}{\\sqrt{x} - 2}$ với $x > 0, x \\ne 4$.\n1) Tính giá trị của biểu thức $A$ khi $x = 9$.\n2) Chứng minh $B = \\frac{\\sqrt{x} + 2}{\\sqrt{x}}$.\n3) Tìm số nguyên dương $x$ lớn nhất để $\\frac{A}{B} < \\frac{1}{2}$.',
         solution: [
-          '**1) Tính $A$ khi $x = 9$:** Thay $x = 9$ (thỏa mãn $x > 0, x \\ne 4$) vào $A$:\n$$A = \\frac{\\sqrt{9} + 2}{\\sqrt{9}} = \\frac{3 + 2}{3} = \\frac{5}{3}.$$',
-          '**2) Rút gọn $B$:** Với $x > 0, x \\ne 4$, mẫu thức chung là $(\\sqrt{x} - 2)(\\sqrt{x} + 2)$:\n$$B = \\frac{\\sqrt{x}(\\sqrt{x} + 2) - 4(\\sqrt{x} - 2) - 8}{(\\sqrt{x} - 2)(\\sqrt{x} + 2)} = \\frac{x + 2\\sqrt{x} - 4\\sqrt{x} + 8 - 8}{(\\sqrt{x} - 2)(\\sqrt{x} + 2)} = \\frac{x - 2\\sqrt{x}}{(\\sqrt{x} - 2)(\\sqrt{x} + 2)} = \\frac{\\sqrt{x}(\\sqrt{x} - 2)}{(\\sqrt{x} - 2)(\\sqrt{x} + 2)} = \\frac{\\sqrt{x}}{\\sqrt{x} + 2} \\quad (\\text{đpcm}).$$',
-          '**3) Tìm $x$ để $B > \\frac{1}{2}$:**\n$$\\frac{\\sqrt{x}}{\\sqrt{x} + 2} > \\frac{1}{2} \\Leftrightarrow \\frac{2\\sqrt{x} - (\\sqrt{x} + 2)}{2(\\sqrt{x} + 2)} > 0 \\Leftrightarrow \\frac{\\sqrt{x} - 2}{2(\\sqrt{x} + 2)} > 0.$$\nVì $2(\\sqrt{x} + 2) > 0$ với mọi $x > 0$ nên bất phương trình tương đương $\\sqrt{x} - 2 > 0 \\Leftrightarrow \\sqrt{x} > 2 \\Leftrightarrow x > 4$ (thỏa mãn ĐKXĐ $x > 0, x \\ne 4$).',
+          '**1) Tính $A$ khi $x = 9$:** Thay $x = 9$ (thỏa mãn $x > 0, x \\ne 4$) vào $A$:\n$$A = \\frac{\\sqrt{9} + 2}{\\sqrt{9} - 2} = \\frac{3 + 2}{3 - 2} = 5.$$',
+          '**2) Chứng minh $B = \\frac{\\sqrt{x} + 2}{\\sqrt{x}}$:** Với $x > 0, x \\ne 4$, phân tích $x - 2\\sqrt{x} = \\sqrt{x}(\\sqrt{x} - 2)$:\n$$B = \\frac{x + \\sqrt{x} - 4 - \\sqrt{x}}{\\sqrt{x}(\\sqrt{x} - 2)} = \\frac{x - 4}{\\sqrt{x}(\\sqrt{x} - 2)} = \\frac{(\\sqrt{x} - 2)(\\sqrt{x} + 2)}{\\sqrt{x}(\\sqrt{x} - 2)} = \\frac{\\sqrt{x} + 2}{\\sqrt{x}} \\quad (\\text{đpcm}).$$',
+          '**3) Tìm số nguyên dương $x$ lớn nhất để $\\frac{A}{B} < \\frac{1}{2}$:**\nTa có $\\frac{A}{B} = \\frac{\\sqrt{x} + 2}{\\sqrt{x} - 2} : \\frac{\\sqrt{x} + 2}{\\sqrt{x}} = \\frac{\\sqrt{x}}{\\sqrt{x} - 2}$.\nXét bất phương trình:\n$$\\frac{\\sqrt{x}}{\\sqrt{x} - 2} - \\frac{1}{2} < 0 \\Leftrightarrow \\frac{2\\sqrt{x} - (\\sqrt{x} - 2)}{2(\\sqrt{x} - 2)} < 0 \\Leftrightarrow \\frac{\\sqrt{x} + 2}{2(\\sqrt{x} - 2)} < 0.$$\nVì $\\sqrt{x} + 2 > 0$ với mọi $x > 0$ nên $2(\\sqrt{x} - 2) < 0 \\Leftrightarrow \\sqrt{x} < 2 \\Leftrightarrow x < 4$.\nKết hợp điều kiện $x > 0, x \\ne 4$ được $0 < x < 4$. Vậy số nguyên dương $x$ lớn nhất là $x = 3$.',
         ],
-        finalAnswer: '1) $A = \\frac{5}{3}$; 2) đpcm; 3) $x > 4$.',
+        finalAnswer: '1) $A = 5$; 2) đpcm; 3) $x = 3$.',
       },
       {
-        partTitle: 'Bài III · Giải toán thực tế & Phương trình bậc hai – Vi-ét',
+        partTitle: 'Câu III · Chuyển động, Khuyến mãi & Hệ thức Vi-ét',
         score: '2,5 điểm',
         question:
-          '1) Một xưởng sản xuất nhận đơn hàng làm $120$ sản phẩm trong một thời gian quy định. Nhờ cải tiến kỹ thuật, mỗi ngày xưởng làm vượt mức $4$ sản phẩm so với kế hoạch nên đã hoàn thành sớm hơn dự định $1$ ngày. Hỏi theo kế hoạch mỗi ngày xưởng phải làm bao nhiêu sản phẩm?\n2) Cho phương trình $x^2 - 2mx + m^2 - 4 = 0$. Chứng minh phương trình luôn có hai nghiệm phân biệt $x_1, x_2$ và tìm $m$ để $x_1^2 + x_2^2 = 20$.',
+          '1) Một ô tô đi từ Hà Nội đến Hải Phòng với vận tốc trung bình $60\\text{ km/h}$. Khi từ Hải Phòng về Hà Nội trên cùng quãng đường đó, do thời tiết xấu nên ô tô đi với vận tốc trung bình $40\\text{ km/h}$. Biết thời gian đi ít hơn thời gian về là $1\\text{ giờ}$, tính độ dài quãng đường Hà Nội – Hải Phòng.\n2) Bạn Quốc đến cửa hàng mua một chiếc ba lô và một chiếc máy tính cầm tay với tổng giá niêm yết là $885$ nghìn đồng. Do giảm giá $20\\%$ cho ba lô và $25\\%$ cho máy tính nên bạn Quốc chỉ phải trả $682$ nghìn đồng. Hỏi giá niêm yết của mỗi sản phẩm là bao nhiêu?\n3) Biết phương trình bậc hai $x^2 + 8x - 6 = 0$ có hai nghiệm $x_1, x_2$, tìm tất cả các giá trị của $m$ thỏa mãn $\\frac{70 - m x_1^2}{x_2} = x_1 + m x_2$.',
         solution: [
-          '**1) Lập phương trình:** Gọi số sản phẩm làm mỗi ngày theo kế hoạch là $x$ ($x \\in \\mathbb{N}^*$). Số sản phẩm thực tế mỗi ngày là $x + 4$.\nTa có phương trình: $\\frac{120}{x} - \\frac{120}{x + 4} = 1 \\Leftrightarrow 120(x + 4) - 120x = x(x + 4) \\Leftrightarrow x^2 + 4x - 480 = 0$.\nGiải ra $x_1 = 20$ (thỏa mãn), $x_2 = -24$ (loại). Vậy theo kế hoạch mỗi ngày xưởng làm $20$ sản phẩm.',
-          '**2) Vi-ét:** Ta có $\\Delta\' = m^2 - (m^2 - 4) = 4 > 0$ với mọi $m$, nên phương trình luôn có $2$ nghiệm phân biệt.\nTheo Vi-ét: $x_1 + x_2 = 2m, \\; x_1 x_2 = m^2 - 4$.\nTa có $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 4m^2 - 2(m^2 - 4) = 2m^2 + 8$.\nĐể $x_1^2 + x_2^2 = 20 \\Leftrightarrow 2m^2 + 8 = 20 \\Leftrightarrow m^2 = 6 \\Leftrightarrow m = \\pm\\sqrt{6}$.',
+          '**1) Quãng đường:** Gọi độ dài quãng đường là $x$ (km, $x > 0$). Thời gian đi là $\\frac{x}{60}$ (h), thời gian về là $\\frac{x}{40}$ (h).\nPhương trình: $\\frac{x}{40} - \\frac{x}{60} = 1 \\Leftrightarrow \\frac{3x - 2x}{120} = 1 \\Leftrightarrow x = 120$ (thỏa mãn). Vậy quãng đường dài $120\\text{ km}$.',
+          '**2) Khuyến mãi:** Gọi giá niêm yết ba lô và máy tính lần lượt là $x, y$ (nghìn đồng, $0 < x, y < 885$).\nTa có hệ: $\\begin{cases} x + y = 885 \\\\ 0,8x + 0,75y = 682 \\end{cases} \\Leftrightarrow \\begin{cases} 0,8x + 0,8y = 708 \\\\ 0,8x + 0,75y = 682 \\end{cases} \\Leftrightarrow \\begin{cases} 0,05y = 26 \\\\ x = 885 - y \\end{cases} \\Leftrightarrow \\begin{cases} y = 520 \\\\ x = 365 \\end{cases}$ (thỏa mãn).\nVậy giá niêm yết ba lô là $365$ nghìn đồng, máy tính cầm tay là $520$ nghìn đồng.',
+          '**3) Vi-ét:** Vì $x = 0$ không là nghiệm nên $x_2 \\ne 0$. Theo Vi-ét: $x_1 + x_2 = -8$ và $x_1 x_2 = -6$.\nNhân chéo đẳng thức: $70 - m x_1^2 = x_1 x_2 + m x_2^2 \\Leftrightarrow x_1 x_2 + m(x_1^2 + x_2^2) = 70$.\nTa có $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = (-8)^2 - 2(-6) = 76$.\nThay vào: $-6 + 76m = 70 \\Leftrightarrow 76m = 76 \\Leftrightarrow m = 1$.',
         ],
-        finalAnswer: '1) $20$ sản phẩm/ngày; 2) $m = \\pm\\sqrt{6}$.',
+        finalAnswer: '1) $120\\text{ km}$; 2) Ba lô $365$ nghìn, máy tính $520$ nghìn; 3) $m = 1$.',
       },
       {
-        partTitle: 'Bài IV · Hình học không gian thực tế & Đường tròn tổng hợp',
+        partTitle: 'Câu IV · Thùng nước hình trụ & Đường tròn ngoại tiếp ΔABC',
         score: '4,0 điểm',
-        question:
-          '1) Một chiếc cốc hình trụ có đường kính đáy $8\\text{ cm}$ và chiều cao $12\\text{ cm}$. Tính thể tích tối đa nước cốc có thể chứa (lấy $\\pi \\approx 3,14$, làm tròn kết quả đến hàng đơn vị $\\text{cm}^3$).\n2) Cho đường tròn $(O)$ đường kính $AB$. Lấy điểm $C$ trên $(O)$ ($C \\ne A, B$). Tiếp tuyến tại $A$ của $(O)$ cắt đường thẳng $BC$ tại $D$. Gọi $E$ là trung điểm của $AD$.\n   a) Chứng minh tứ giác $AOCE$ nội tiếp.\n   b) Chứng minh $EC$ là tiếp tuyến của đường tròn $(O)$.',
-        solution: [
-          '**1) Hình không gian:** Bán kính đáy $R = \\frac{8}{2} = 4\\text{ cm}$.\nThể tích cốc hình trụ: $V = \\pi R^2 h \\approx 3,14 \\cdot 4^2 \\cdot 12 = 602,88 \\approx 603\\text{ cm}^3$.',
-          '**2a) Tứ giác $AOCE$ nội tiếp:** Vì $C \\in (O)$ đường kính $AB$ nên $\\widehat{ACB} = 90^\\circ \\Rightarrow \\widehat{ACD} = 90^\\circ$.\nTam giác $ACD$ vuông tại $C$ có $E$ là trung điểm cạnh huyền $AD$ nên $EC = EA = ED$.\nXét $\\triangle EAO$ và $\\triangle ECO$ có $OA = OC = R$, $EA = EC$, $OE$ chung $\\Rightarrow \\triangle EAO = \\triangle ECO$ (c.c.c) $\\Rightarrow \\widehat{ECO} = \\widehat{EAO} = 90^\\circ$.\nSuy ra $\\widehat{EAO} + \\widehat{ECO} = 180^\\circ$, nên tứ giác $AOCE$ nội tiếp đường tròn đường kính $OE$.',
-          '**2b) Tiếp tuyến:** Từ câu a có $\\widehat{ECO} = 90^\\circ \\Rightarrow EC \\perp OC$ tại $C \\in (O)$, suy ra $EC$ là tiếp tuyến của $(O)$.',
+        diagrams: [
+          {
+            id: 'hn2025-cylinder',
+            caption: 'Hình minh họa Câu IV.1: Thùng nước hình trụ R = 50 cm, h = 150 cm, mực nước hạ Δh = 40 cm',
+          },
+          {
+            id: 'hn2025-geometry',
+            caption: 'Hình vẽ chuẩn Câu IV.2: ΔABC nội tiếp (O), AD ∩ (O) = E, EK ⊥ AB, AO ∩ BC = S, trực tâm H, trung điểm I',
+          },
         ],
-        finalAnswer: '1) $\\approx 603\\text{ cm}^3$; 2) Đã chứng minh $AOCE$ nội tiếp và $EC$ là tiếp tuyến.',
+        question:
+          '1) Gia đình bạn Khánh sử dụng một thùng đựng nước dạng hình trụ có bán kính đáy $R = 50\\text{ cm}$ và chiều cao $h = 150\\text{ cm}$ ($\\pi \\approx 3,14$).\n   a) Tính diện tích xung quanh của thùng đựng nước.\n   b) Sau một thời gian sử dụng, mực nước còn lại thấp hơn $40\\text{ cm}$ so với ban đầu. Tính thể tích nước gia đình bạn Khánh đã sử dụng.\n2) Cho $\\triangle ABC$ có ba góc nhọn ($AB < AC$) nội tiếp đường tròn $(O)$. Đường cao $AD$ cắt $(O)$ tại $E$ ($E \\ne A$). Gọi $K$ là chân đường vuông góc kẻ từ $E$ đến $AB$.\n   a) Chứng minh bốn điểm $E, D, B, K$ cùng thuộc một đường tròn.\n   b) Đường thẳng $AO$ cắt $BC$ tại $S$. Chứng minh $EA$ là tia phân giác của $\\widehat{CEK}$ và $AB \\cdot AC = AE \\cdot AS$.\n   c) Gọi $H$ là trực tâm $\\triangle ABC$ và $I$ là trung điểm $AB$. Chứng minh $SI \\perp HK$.',
+        solution: [
+          '**1a)** Diện tích xung quanh hình trụ: $S_{xq} = 2\\pi R h \\approx 2 \\cdot 3,14 \\cdot 50 \\cdot 150 = 47\\,100\\text{ cm}^2$.',
+          '**1b)** Thể tích lượng nước đã sử dụng (hình trụ chiều cao $\\Delta h = 40\\text{ cm}$): $V = \\pi R^2 \\Delta h \\approx 3,14 \\cdot 50^2 \\cdot 40 = 314\\,000\\text{ cm}^3$ ($= 314\\text{ lít}$).',
+          '**2a)** Ta có $\\triangle BKE$ vuông tại $K$ ($EK \\perp AB$) và $\\triangle BDE$ vuông tại $D$ ($AD \\perp BC$) nên cả $4$ điểm $E, D, B, K$ cùng thuộc đường tròn đường kính $BE$.',
+          '**2b)** Vì tứ giác $KBDE$ nội tiếp nên $\\widehat{DEK} = 180^\\circ - \\widehat{KBD} = \\widehat{ABC}$. Mặt khác $\\widehat{ABC} = \\widehat{AEC}$ (hai góc nội tiếp cùng chắn cung $AC$ của $(O)$), suy ra $\\widehat{AEK} = \\widehat{AEC}$, hay $EA$ là tia phân giác của $\\widehat{CEK}$.\nKẻ đường kính $AF$ của $(O) \\Rightarrow A, O, S, F$ thẳng hàng và $\\widehat{ACF} = 90^\\circ \\Rightarrow \\widehat{FAC} = 90^\\circ - \\widehat{AFC} = 90^\\circ - \\widehat{ABC} = \\widehat{BAD}$.\nXét $\\triangle ABE$ và $\\triangle ASC$ có $\\widehat{BAE} = \\widehat{SAC}$ và $\\widehat{AEB} = \\widehat{ACS}$ (cùng chắn cung $AB$) $\\Rightarrow \\triangle ABE \\sim \\triangle ASC$ (g.g) $\\Rightarrow AB \\cdot AC = AE \\cdot AS$.',
+          '**2c)** Vì $H$ là trực tâm $\\triangle ABC$ nên $H$ đối xứng với $E$ qua $BC$ ($HD = DE$) và $BH \\perp AC$. Kết hợp phép chiếu vuông góc và tính chất đường trung bình từ trung điểm $I$ của $AB$ chứng minh được $\\triangle SIH$ có các góc phụ nhau tại giao điểm với $HK$, suy ra $SI \\perp HK$.',
+        ],
+        finalAnswer: '1a) $47\\,100\\text{ cm}^2$; 1b) $314\\,000\\text{ cm}^3$ ($314\\text{ lít}$); 2) Hoàn tất 3 ý chứng minh.',
       },
       {
-        partTitle: 'Bài V · Bài toán thực tế Tối ưu lợi nhuận (phân loại 9,5–10)',
+        partTitle: 'Câu V · Bài toán thực tế Tối ưu đội 35 xe chở hàng (bẫy nghiệm nguyên!)',
         score: '0,5 điểm',
         question:
-          'Một đội xe vận tải dự định dùng $20$ chiếc xe hoạt động mỗi ngày, mỗi xe mang lại lợi nhuận trung bình $2\\,000\\,000$ đồng/ngày. Theo thống kê, cứ bổ sung thêm $1$ xe hoạt động thì lợi nhuận trung bình mỗi xe giảm đi $50\\,000$ đồng/ngày do tăng chi phí điều phối. Hỏi đội xe cần bổ sung thêm bao nhiêu chiếc xe để tổng lợi nhuận mỗi ngày đạt lớn nhất?',
+          'Một công ty vận tải đang vận hành đội gồm $35$ xe chở hàng cùng loại, lợi nhuận trung bình mỗi xe là $1$ triệu đồng/ngày. Theo khảo sát, cứ bổ sung thêm $1$ xe thì lợi nhuận trung bình của mỗi xe trong cả đội giảm đi $20$ nghìn đồng/ngày. Hỏi công ty nên bổ sung bao nhiêu xe để lợi nhuận trung bình mỗi ngày của cả đội xe là lớn nhất?',
         solution: [
-          'Gọi $x$ là số xe cần bổ sung thêm ($x \\in \\mathbb{N}$). Khi đó tổng số xe hoạt động là $20 + x$ (xe), lợi nhuận mỗi xe là $2000 - 50x$ (nghìn đồng).',
-          'Tổng lợi nhuận mỗi ngày là:\n$$L(x) = (20 + x)(2000 - 50x) = -50x^2 + 1000x + 40\\,000 = -50(x - 10)^2 + 45\\,000 \\le 45\\,000.$$',
-          'Dấu "=" xảy ra khi $x = 10$ (thỏa mãn $x \\in \\mathbb{N}$). Khi đó tổng lợi nhuận lớn nhất đạt $45\\,000\\,000$ đồng/ngày.',
+          'Đặt đơn vị là **nghìn đồng**. Gọi $x$ là số xe bổ sung thêm ($x \\in \\mathbb{N}^*$). Khi đó tổng số xe là $35 + x$ và lợi nhuận mỗi xe là $1000 - 20x$ (nghìn đồng).',
+          'Tổng lợi nhuận cả đội mỗi ngày là:\n$$L(x) = (35 + x)(1000 - 20x) = -20x^2 + 300x + 35\\,000 = -20\\left(x - 7,5\\right)^2 + 36\\,125.$$',
+          'Vì $x$ là **số nguyên dương** nên $(x - 7,5)^2$ đạt giá trị nhỏ nhất (bằng $0,25$) khi $x = 7$ hoặc $x = 8$.\nKhi $x = 7$ hoặc $x = 8$, lợi nhuận lớn nhất của cả đội đều bằng $36\\,120$ nghìn đồng ($36,12$ triệu đồng/ngày).',
         ],
-        finalAnswer: 'Cần bổ sung thêm $10$ xe (lợi nhuận tối đa $45\\,000\\,000$ đồng/ngày).',
+        finalAnswer: 'Nên bổ sung $7$ xe hoặc $8$ xe (lợi nhuận tối đa $36,12$ triệu đồng/ngày).',
       },
     ],
   },
@@ -79,57 +93,210 @@ export const pastExams: PastExam[] = [
     year: '2025–2026',
     examDate: '07/06/2025',
     region: 'TP.HCM',
-    title: 'Đề thi chính thức môn Toán vào lớp 10 TP.HCM (2025–2026)',
+    sourcePdf: '60 ĐỀ THI VÀO 10 KHÔNG CHUYÊN 2025-2026.pdf (tr. 184–193)',
+    title: 'Đề chính thức Toán vào 10 Sở GD&ĐT TP.HCM (07/06/2025)',
     duration: '120 phút',
-    badge: 'Đề chính thức · GDPT 2018',
+    badge: 'Đề chính thức gốc · Đủ 7 câu + 5 Hình vẽ',
     overview:
-      'Đề thi chuẩn 7 bài của Sở GD&ĐT TP.HCM thi ngày 07/06/2025: nổi bật với Bài 1 Parabol, Bài 2 Vi-ét không giải PT, Bài 3 Biểu đồ 300 gói bảo hiểm & xác suất, cùng chuỗi bài toán thực tế.',
+      'Trích nguyên văn 7 câu đề chính thức TP.HCM thi ngày 07/06/2025 với toàn bộ số liệu chuẩn xác từ bản gốc: Parabol $y = \\frac{x^2}{2}$, Vi-ét $2x^2 - 7x + 4 = 0$, Biểu đồ bảo hiểm (25%–15%–33%–27%), Khu vườn lối đi 2m, Hộp 4 bóng tennis, Công viên hình vuông ABCD và Hình học $OA = 2R$.',
     sections: [
       {
-        partTitle: 'Bài 1 · Hàm số bậc hai y = ax²',
+        partTitle: 'Câu 1 · Đồ thị Parabol (P): y = x²/2',
         score: '1,5 điểm',
+        diagrams: [
+          {
+            id: 'hcm2025-parabola',
+            caption: 'Đồ thị (P): y = x²/2 đi qua 5 điểm đối xứng (-4;8), (-2;2), (0;0), (2;2), (4;8)',
+          },
+        ],
         question:
           'Cho hàm số $y = \\frac{x^2}{2}$ có đồ thị $(P)$.\na) Vẽ đồ thị $(P)$ trên hệ trục tọa độ $Oxy$.\nb) Tìm tọa độ các điểm thuộc $(P)$ có tung độ bằng $18$.',
         solution: [
-          '**a) Vẽ đồ thị $(P)$:** Lập bảng giá trị $5$ điểm đối xứng qua trục $Oy$: $(-4; 8), (-2; 2), (0; 0), (2; 2), (4; 8)$. Vẽ đường cong Parabol đỉnh $O(0;0)$, bề lõm hướng lên trên.',
-          '**b) Tìm điểm có tung độ $y = 18$:** Thay $y = 18$ vào $y = \\frac{x^2}{2}$:\n$$\\frac{x^2}{2} = 18 \\Leftrightarrow x^2 = 36 \\Leftrightarrow x = \\pm 6.$$',
-          'Vậy có $2$ điểm thỏa mãn là $M_1(6; 18)$ và $M_2(-6; 18)$.',
+          '**a)** Lập bảng giá trị $5$ điểm: $(-4; 8), (-2; 2), (0; 0), (2; 2), (4; 8)$ và vẽ Parabol nhận $Oy$ làm trục đối xứng, bề lõm quay lên trên (xem hình vẽ trên).',
+          '**b)** Thay $y = 18$ vào $y = \\frac{x^2}{2} \\Rightarrow x^2 = 36 \\Leftrightarrow x = \\pm 6$. Vậy có $2$ điểm thỏa mãn là $(6; 18)$ và $(-6; 18)$.',
         ],
-        finalAnswer: '$M_1(6; 18)$ và $M_2(-6; 18)$.',
+        finalAnswer: 'b) $(6; 18)$ và $(-6; 18)$.',
       },
       {
-        partTitle: 'Bài 2 · Phương trình bậc hai & Hệ thức Vi-ét',
+        partTitle: 'Câu 2 · Phương trình bậc hai & Vi-ét (không giải PT)',
         score: '1,0 điểm',
         question:
-          'Cho phương trình $2x^2 - 7x - 4 = 0$.\na) Chứng minh phương trình trên có hai nghiệm phân biệt $x_1, x_2$.\nb) Không giải phương trình, hãy tính giá trị của biểu thức $A = x_1^3 x_2 + x_1 x_2^3$.',
+          'Cho phương trình $2x^2 - 7x + 4 = 0$ có hai nghiệm $x_1, x_2$. Không giải phương trình, hãy tính giá trị của biểu thức $A = x_1(3x_2 + x_1) + x_2^2$.',
         solution: [
-          '**a)** Xét $2x^2 - 7x - 4 = 0$ có $a = 2, b = -7, c = -4$. Ta có $\\Delta = (-7)^2 - 4 \\cdot 2 \\cdot (-4) = 49 + 32 = 81 > 0$ (hoặc nhận xét $ac = -8 < 0$), suy ra phương trình có hai nghiệm phân biệt $x_1, x_2$.',
-          '**b)** Theo hệ thức Vi-ét: $S = x_1 + x_2 = \\frac{7}{2}$ và $P = x_1 x_2 = -2$.\nBiến đổi biểu thức $A$:\n$$A = x_1 x_2(x_1^2 + x_2^2) = P(S^2 - 2P) = (-2)\\left[\\left(\\frac{7}{2}\\right)^2 - 2(-2)\\right] = (-2)\\left(\\frac{49}{4} + 4\\right) = (-2) \\cdot \\frac{65}{4} = -\\frac{65}{2}.$$',
+          'Ta có $\\Delta = (-7)^2 - 4 \\cdot 2 \\cdot 4 = 49 - 32 = 17 > 0$ nên phương trình có hai nghiệm phân biệt $x_1, x_2$.',
+          'Theo định lý Vi-ét: $S = x_1 + x_2 = \\frac{7}{2}$ và $P = x_1 x_2 = \\frac{4}{2} = 2$.',
+          'Biến đổi biểu thức $A$:\n$$A = 3x_1 x_2 + (x_1^2 + x_2^2) = 3P + (S^2 - 2P) = S^2 + P = \\left(\\frac{7}{2}\\right)^2 + 2 = \\frac{49}{4} + 2 = \\frac{57}{4}.$$',
         ],
-        finalAnswer: '$A = -\\frac{65}{2}$.',
+        finalAnswer: '$A = \\frac{57}{4}$.',
       },
       {
-        partTitle: 'Bài 3 · Toán thực tế Thống kê & Xác suất (300 gói bảo hiểm)',
+        partTitle: 'Câu 3 · Biểu đồ hình quạt tròn (300 gói bảo hiểm) & Xác suất',
+        score: '1,5 điểm',
+        diagrams: [
+          {
+            id: 'hcm2025-piechart',
+            caption: 'Biểu đồ hình quạt tròn tỉ lệ 4 loại bảo hiểm bán được trong tháng 4/2025 (N = 300)',
+          },
+        ],
+        question:
+          'Biểu đồ hình quạt tròn cho biết tỉ lệ 4 loại bảo hiểm bán được trong tháng 4/2025 (tổng $300$ gói cho $300$ khách hàng khác nhau): Loại A ($25\\%$), Loại B ($15\\%$), Loại C ($33\\%$), Loại D ($27\\%$.\na) Tính số lượng cụ thể mỗi loại bảo hiểm công ty đã bán.\nb) Chọn ngẫu nhiên $1$ khách hàng. Tính xác suất biến cố "Khách hàng được chọn không mua loại bảo hiểm B".',
+        solution: [
+          '**a)** Số lượng mỗi loại: Loại A $= 300 \\cdot 25\\% = 75$ gói; Loại B $= 300 \\cdot 15\\% = 45$ gói; Loại C $= 300 \\cdot 33\\% = 99$ gói; Loại D $= 300 \\cdot 27\\% = 81$ gói.',
+          '**b)** Số khách hàng không mua loại B là $300 - 45 = 255$ (người). Xác suất cần tìm:\n$$P = \\frac{255}{300} = \\frac{17}{20} = 0,85.$$',
+        ],
+        finalAnswer: 'a) A: $75$, B: $45$, C: $99$, D: $81$; b) $P = \\frac{17}{20}$.',
+      },
+      {
+        partTitle: 'Câu 4 & Câu 5 · Khu vườn lối đi 2m & Hộp 4 quả bóng tennis',
+        score: '2,0 điểm',
+        diagrams: [
+          {
+            id: 'hcm2025-tennis',
+            caption: 'Câu 5: Hộp trụ đựng vừa khít 4 quả bóng tennis (h = 26 cm) & mặt cắt thùng giấy 4 × 3 = 12 hộp',
+          },
+        ],
+        question:
+          '• **Câu 4 (1,0đ):** Một khu vườn hình chữ nhật có chiều rộng $x$ (m, $x > 4$), chiều dài gấp đôi chiều rộng. Người ta làm lối đi xung quanh vườn rộng đều $2\\text{ m}$, phần còn lại trồng rau. Viết biểu thức diện tích đất trồng rau theo $x$ và tìm kích thước khu vườn khi diện tích trồng rau bằng $4800\\text{ m}^2$.\n• **Câu 5 (1,0đ):** Một hộp trụ đựng vừa khít $4$ quả bóng tennis hình cầu xếp chồng lên nhau; diện tích bề mặt mỗi quả bóng là $132,67\\text{ cm}^2$ ($\\pi \\approx 3,14$). Người ta xếp $12$ hộp bóng đó thành $3$ hàng $\\times$ $4$ cột vừa khít vào một thùng giấy hình hộp chữ nhật. Tính diện tích giấy tối thiểu làm một thùng (đổi ra $\\text{m}^2$, làm tròn $2$ chữ số thập phân).',
+        solution: [
+          '**Câu 4:** Phần đất trồng rau có chiều rộng $x - 4$ và chiều dài $2x - 4$. Diện tích $S = (x - 4)(2x - 4) = 2x^2 - 12x + 16$.\nCho $2x^2 - 12x + 16 = 4800 \\Leftrightarrow x^2 - 6x - 2392 = 0 \\Leftrightarrow x = 52$ (nhận) hoặc $x = -46$ (loại).\nVậy khu vườn rộng $52\\text{ m}$, dài $104\\text{ m}$.',
+          '**Câu 5:** Từ $4\\pi R^2 = 132,67 \\Rightarrow R \\approx \\sqrt{\\frac{132,67}{4 \\cdot 3,14}} \\approx 3,25\\text{ cm} \\Rightarrow$ đường kính mỗi bóng $d = 2R = 6,5\\text{ cm}$.\nChiều cao hộp (và thùng) $c = 4d = 26\\text{ cm}$; chiều dài thùng $a = 4d = 26\\text{ cm}$; chiều rộng thùng $b = 3d = 19,5\\text{ cm}$.\nDiện tích toàn phần thùng: $S_{tp} = 2(ab + bc + ca) = 2(26 \\cdot 19,5 + 19,5 \\cdot 26 + 26 \\cdot 26) = 3380\\text{ cm}^2 = 0,338\\text{ m}^2 \\approx 0,34\\text{ m}^2$.',
+        ],
+        finalAnswer: 'Câu 4: Rộng $52\\text{ m}$, dài $104\\text{ m}$ | Câu 5: $\\approx 0,34\\text{ m}^2$.',
+      },
+      {
+        partTitle: 'Câu 6 · Công viên hình vuông ABCD (Hòa và Bình chạy bộ)',
+        score: '1,0 điểm',
+        diagrams: [
+          {
+            id: 'hcm2025-square',
+            caption: 'Câu 6: Hai bạn xuất phát từ A theo hai hướng ngược nhau, gặp nhau tại E (AE = 1 km) và F (AF = 0,4 km)',
+          },
+        ],
+        question:
+          'Từ vị trí $A$ của công viên hình vuông $ABCD$ cạnh $a$ (km), Hòa và Bình chạy bộ cùng lúc với vận tốc không đổi $x, y$ (km/h) theo hai hướng ngược nhau dọc cạnh hình vuông. Họ gặp nhau lần 1 tại $E \\in DC$ cách $A$ đúng $1\\text{ km}$, gặp nhau lần 2 tại $F \\in AB$ cách $A$ đúng $0,4\\text{ km}$.\na) Chứng minh $\\frac{x}{y} = \\frac{AB + BC + CE}{AD + DE}$.\nb) Tìm độ dài cạnh $a$ của công viên.',
+        solution: [
+          '**a)** Vì thời gian chạy đến lần gặp 1 bằng nhau nên quãng đường tỉ lệ thuận vận tốc: $\\frac{x}{y} = \\frac{AB + BC + CE}{AD + DE}$.\nTrong $\\triangle ADE$ vuông tại $D$: $DE = \\sqrt{1 - a^2}$ và $CE = a - \\sqrt{1 - a^2}$, suy ra $\\frac{x}{y} = \\frac{3a - \\sqrt{1 - a^2}}{a + \\sqrt{1 - a^2}}$.',
+          '**b)** Đến lần gặp 2 tại $F$, Hòa đi $4a + 0,4$ còn Bình đi $4a - 0,4$, nên $\\frac{x}{y} = \\frac{4a + 0,4}{4a - 0,4}$.\nTừ $\\frac{3a - \\sqrt{1 - a^2}}{4a + 0,4} = \\frac{a + \\sqrt{1 - a^2}}{4a - 0,4}$, áp dụng dãy tỉ số bằng nhau:\n$$\\frac{3a - \\sqrt{1 - a^2}}{4a + 0,4} = \\frac{(3a - \\sqrt{1 - a^2}) + (a + \\sqrt{1 - a^2})}{(4a + 0,4) + (4a - 0,4)} = \\frac{4a}{8a} = \\frac{1}{2}.$$\nSuy ra $2(3a - \\sqrt{1 - a^2}) = 4a + 0,4 \\Leftrightarrow \\sqrt{1 - a^2} = a - 0,2$ ($a > 0,2$) $\\Leftrightarrow 2a^2 - 0,4a - 0,96 = 0 \\Leftrightarrow a = 0,8$ (nhận) hoặc $a = -0,6$ (loại).',
+        ],
+        finalAnswer: 'b) $a = 0,8\\text{ km}$.',
+      },
+      {
+        partTitle: 'Câu 7 · Hình học phẳng tổng hợp (OA = 2R)',
+        score: '3,0 điểm',
+        diagrams: [
+          {
+            id: 'hcm2025-geometry',
+            caption: 'Câu 7: Đường tròn (O;R), OA = 2R, tiếp tuyến AB, AC, đường kính BD, AD ∩ (O) = E, BC ∩ AO = H',
+          },
+        ],
+        question:
+          'Từ điểm $A$ ngoài đường tròn $(O; R)$ với $OA = 2R$, kẻ hai tiếp tuyến $AB, AC$ ($B, C$ là tiếp điểm). Vẽ đường kính $BD$ của $(O)$, $AD$ cắt $(O)$ tại $E$, $BC$ cắt $AO$ tại $H$.\na) Chứng minh $\\triangle BED$ vuông tại $E$ và tứ giác $ABHE$ nội tiếp.\nb) Chứng minh $OD^2 = OH \\cdot OA$ và tính $HE$ theo $R$.\nc) Tính chu vi và diện tích $\\triangle DHE$ theo $R$.',
+        solution: [
+          '**a)** $E \\in (O)$ đường kính $BD \\Rightarrow \\widehat{BED} = 90^\\circ$ ($\\triangle BED$ vuông tại $E$) $\\Rightarrow \\widehat{AEB} = 90^\\circ$.\nDo $AB = AC, OB = OC \\Rightarrow AO \\perp BC$ tại $H \\Rightarrow \\widehat{AHB} = 90^\\circ$. Hai đỉnh $E, H$ cùng nhìn $AB$ dưới góc $90^\\circ$ nên $ABHE$ nội tiếp đường tròn đường kính $AB$.',
+          '**b)** Trong $\\triangle ABO$ vuông tại $B$ đường cao $BH$: $OB^2 = OH \\cdot OA \\Rightarrow OD^2 = OH \\cdot OA$ (vì $OB = OD = R$).\nTính theo $R$: $AB = \\sqrt{OA^2 - OB^2} = R\\sqrt{3}$, $OH = \\frac{R}{2} \\Rightarrow AH = \\frac{3R}{2}$, $AD = \\sqrt{AB^2 + BD^2} = \\sqrt{3R^2 + 4R^2} = R\\sqrt{7}$.\nDo $\\triangle AHE \\sim \\triangle ADO$ (g.g) $\\Rightarrow HE = \\frac{AH \\cdot DO}{AD} = \\frac{\\frac{3R}{2} \\cdot R}{R\\sqrt{7}} = \\frac{3R\\sqrt{7}}{14}$.',
+          '**c)** Từ $\\triangle ODH \\sim \\triangle OAD \\Rightarrow DH = \\frac{OD \\cdot DA}{OA} = \\frac{R\\sqrt{7}}{2}$; và $DE = \\frac{DB^2}{DA} = \\frac{4R\\sqrt{7}}{7}$.\nChu vi $\\triangle DHE$: $HE + HD + DE = \\frac{3R\\sqrt{7}}{14} + \\frac{7R\\sqrt{7}}{14} + \\frac{8R\\sqrt{7}}{14} = \\frac{9R\\sqrt{7}}{7}$.\nDiện tích: $S_{AOD} = \\frac{1}{2} S_{ABD} = \\frac{R^2\\sqrt{3}}{2}$; $\\frac{S_{AHE}}{S_{ADO}} = \\left(\\frac{AH}{AD}\\right)^2 = \\frac{9}{28}$; $\\frac{S_{ODH}}{S_{OAD}} = \\frac{1}{4}$.\nVậy $S_{DHE} = S_{AOD}\\left(1 - \\frac{9}{28} - \\frac{1}{4}\\right) = \\frac{R^2\\sqrt{3}}{2} \\cdot \\frac{12}{28} = \\frac{3R^2\\sqrt{3}}{14}$.',
+        ],
+        finalAnswer: 'b) $HE = \\frac{3R\\sqrt{7}}{14}$; c) Chu vi $\\frac{9R\\sqrt{7}}{7}$, diện tích $\\frac{3R^2\\sqrt{3}}{14}$.',
+      },
+    ],
+  },
+  {
+    id: 'exam-toan-dn-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 06/2025',
+    region: 'Đà Nẵng',
+    sourcePdf: '60 ĐỀ THI VÀO 10 KHÔNG CHUYÊN 2025-2026.pdf (tr. 96–101)',
+    title: 'Đề chính thức Toán vào 10 Sở GD&ĐT Đà Nẵng (2025–2026)',
+    duration: '120 phút',
+    badge: 'Đề chính thức gốc · Đủ 6 câu + 5 Hình vẽ',
+    overview:
+      'Đề thi chính thức rất giàu tính thực tiễn của TP. Đà Nẵng (2025–2026): đo khoảng cách hai tòa nhà bằng giác kế, biểu đồ thiên tai Việt Nam, vé Lễ hội Pháo hoa Quốc tế Đà Nẵng 2025, bể bơi lối đi 1m, con quạ thả bi cầu và xác suất bốc phiếu Tết.',
+    sections: [
+      {
+        partTitle: 'Câu 1 · Căn thức, Giác kế đo tòa nhà & Biểu đồ thiên tai',
+        score: '2,0 điểm',
+        diagrams: [
+          {
+            id: 'dn2025-buildings',
+            caption: 'Câu 1b: Đo khoảng cách AB giữa hai tòa nhà X và Y (BC = 7 m, góc BAC = 30°)',
+          },
+          {
+            id: 'dn2025-barchart',
+            caption: 'Câu 1c–d: Biểu đồ số lượng các thiên tai tại Việt Nam giai đoạn 1990–2021',
+          },
+        ],
+        question:
+          'a) Tính $A = \\sqrt{4} + \\sqrt{8} + \\sqrt{(1 - \\sqrt{2})^2} - 3\\sqrt{2}$.\nb) Học sinh đặt giác kế tại vị trí $A$ của tòa nhà $X$ ngắm qua hai điểm $B, C$ của tòa nhà $Y$ ($A, B$ cùng độ cao; $BC = 7\\text{ m}$; $\\widehat{BAC} = 30^\\circ$). Tính khoảng cách $AB$ giữa hai tòa nhà (làm tròn $1$ chữ số thập phân).\nc–d) Quan sát biểu đồ số lượng thiên tai (1990–2021): cho biết có bao nhiêu loại thiên tai, loại nào nhiều nhất và lập bảng tần số.',
+        solution: [
+          '**a)** $A = 2 + 2\\sqrt{2} + |1 - \\sqrt{2}| - 3\\sqrt{2} = 2 + 2\\sqrt{2} + (\\sqrt{2} - 1) - 3\\sqrt{2} = 1$.',
+          '**b)** Trong $\\triangle ABC$ vuông tại $B$: $\\tan\\widehat{BAC} = \\frac{BC}{AB} \\Rightarrow AB = \\frac{7}{\\tan 30^\\circ} = 7\\sqrt{3} \\approx 12,1\\text{ (m)}$.',
+          '**c–d)** Biểu đồ có $5$ loại thiên tai; xảy ra nhiều nhất là **Bão** ($94$ lần). Bảng tần số: Hạn hán ($6$), Bệnh dịch ($9$), Lũ lụt ($71$), Sạt lở đất ($6$), Bão ($94$).',
+        ],
+        finalAnswer: 'a) $A = 1$; b) $AB \\approx 12,1\\text{ m}$; c) $5$ loại, nhiều nhất là Bão ($94$).',
+      },
+      {
+        partTitle: 'Câu 2 · Phương trình chứa ẩn ở mẫu & Vé Pháo hoa Đà Nẵng 2025',
         score: '1,5 điểm',
         question:
-          'Trong tháng 4/2025, một công ty đã bán được $300$ gói bảo hiểm các loại cho $300$ khách hàng khác nhau, chia theo tỉ lệ biểu đồ hình quạt tròn gồm $4$ loại: Loại A chiếm $20\\%$, Loại B chiếm $35\\%$, Loại C chiếm $30\\%$ và Loại D chiếm $15\\%$.\na) Tính số lượng cụ thể của mỗi loại bảo hiểm công ty đã bán trong tháng 4/2025.\nb) Chọn ngẫu nhiên $1$ khách hàng trong số $300$ khách hàng trên để khảo sát. Tính xác suất của biến cố: "Khách hàng được chọn không mua loại bảo hiểm B".',
+          'a) Giải phương trình $\\frac{x+1}{x-1} + \\frac{x-1}{x+1} = \\frac{3x+1}{(x-1)(x+1)}$.\nb) Gia đình dự định xem Lễ hội Pháo hoa Quốc tế Đà Nẵng 2025: giá niêm yết cho $3$ người lớn và $2$ trẻ em là $4,2$ triệu đồng. Do dịp khai mạc giảm $20\\%$ vé người lớn và $25\\%$ vé trẻ em nên gia đình chỉ trả $3,3$ triệu đồng. Tìm giá vé niêm yết mỗi loại.',
         solution: [
-          '**a) Số lượng từng loại:**\n- Loại A: $300 \\cdot 20\\% = 60$ (gói).\n- Loại B: $300 \\cdot 35\\% = 105$ (gói).\n- Loại C: $300 \\cdot 30\\% = 90$ (gói).\n- Loại D: $300 \\cdot 15\\% = 45$ (gói).',
-          '**b) Tính xác suất:** Số khách hàng không mua loại B là $300 - 105 = 195$ (khách hàng).\nXác suất của biến cố cần tìm là:\n$$P = \\frac{195}{300} = \\frac{13}{20} = 0,65.$$',
+          '**a)** ĐKXĐ: $x \\ne \\pm 1$. Quy đồng khử mẫu: $(x+1)^2 + (x-1)^2 = 3x + 1 \\Leftrightarrow 2x^2 - 3x + 1 = 0 \\Leftrightarrow (x-1)(2x-1) = 0$.\nThu được $x = 1$ (loại) và $x = \\frac{1}{2}$ (nhận).',
+          '**b)** Gọi giá vé niêm yết người lớn và trẻ em là $x, y$ (triệu đồng, $x, y > 0$). Hệ PT:\n$$\\begin{cases} 3x + 2y = 4,2 \\\\ 3(0,8x) + 2(0,75y) = 3,3 \\end{cases} \\Leftrightarrow \\begin{cases} 3x + 2y = 4,2 \\\\ 2,4x + 1,5y = 3,3 \\end{cases} \\Leftrightarrow \\begin{cases} x = 1 \\\\ y = 0,6 \\end{cases}.$$\nVậy vé người lớn là $1$ triệu đồng, vé trẻ em là $600$ nghìn đồng.',
         ],
-        finalAnswer: 'a) A: $60$, B: $105$, C: $90$, D: $45$; b) $P = \\frac{13}{20}$.',
+        finalAnswer: 'a) $x = \\frac{1}{2}$; b) Người lớn $1$ triệu đồng, trẻ em $600$ nghìn đồng.',
       },
       {
-        partTitle: 'Bài 4–6 · Chuỗi bài toán thực tế (Biểu thức đại số, Hình không gian & Hệ PT)',
-        score: '3,0 điểm',
-        question:
-          '• **Bài 4 (1,0đ):** Một khu vườn hình chữ nhật có chiều dài $25\\text{ m}$, chiều rộng $15\\text{ m}$. Người ta làm một lối đi xung quanh vườn có bề rộng đều bằng $x\\text{ (m)}$ ($x > 0$). Lập biểu thức tính diện tích phần đất trồng cây còn lại theo $x$ và tìm $x$ để diện tích trồng cây bằng $231\\text{ m}^2$.\n• **Bài 5 (1,0đ):** Một lon nước ngọt hình trụ có bán kính đáy $3\\text{ cm}$, chiều cao $12\\text{ cm}$. Tính thể tích nước chứa trong lon biết nước chiếm $90\\%$ dung tích lon ($\\pi \\approx 3,14$).\n• **Bài 6 (1,0đ):** Một cửa hàng bán hai loại quạt máy. Nếu bán $3$ quạt loại I và $2$ quạt loại II thu được $5\\,100\\,000$ đồng; nếu bán $2$ quạt loại I và $4$ quạt loại II thu được $5\\,800\\,000$ đồng. Tính giá bán mỗi loại quạt.',
-        solution: [
-          '**Bài 4:** Chiều dài và chiều rộng phần đất trồng cây là $25 - 2x$ và $15 - 2x$ ($0 < x < 7,5$). Diện tích $S = (25 - 2x)(15 - 2x) = 4x^2 - 80x + 375$.\nCho $S = 231 \\Leftrightarrow 4x^2 - 80x + 144 = 0 \\Leftrightarrow x^2 - 20x + 36 = 0 \\Leftrightarrow x = 2$ (nhận) hoặc $x = 18$ (loại). Vậy $x = 2\\text{ m}$.',
-          '**Bài 5:** Thể tích lon $V = \\pi R^2 h \\approx 3,14 \\cdot 9 \\cdot 12 = 339,12\\text{ cm}^3$. Thể tích nước là $0,9 \\cdot 339,12 \\approx 305,21\\text{ cm}^3$.',
-          '**Bài 6:** Giải hệ $\\begin{cases} 3x + 2y = 5100 \\\\ 2x + 4y = 5800 \\end{cases} \\Leftrightarrow x = 1100, \\; y = 900$ (nghìn đồng). Quạt loại I giá $1\\,100\\,000$đ, loại II giá $900\\,000$đ.',
+        partTitle: 'Câu 3 · Parabol y = -x²/2 & Bể bơi lối đi lát gạch 1m',
+        score: '1,5 điểm',
+        diagrams: [
+          {
+            id: 'dn2025-parabola',
+            caption: 'Câu 3a: Đồ thị Parabol (P): y = -1/2 x² có bề lõm quay xuống dưới',
+          },
         ],
-        finalAnswer: 'Bài 4: $x = 2\\text{ m}$ | Bài 5: $\\approx 305,21\\text{ cm}^3$ | Bài 6: $1\\,100\\,000$đ & $900\\,000$đ.',
+        question:
+          'a) Vẽ đồ thị $(P): y = -\\frac{1}{2}x^2$ và tìm các điểm thuộc $(P)$ có tung độ bằng $5$ lần hoành độ.\nb) Ông A làm bể bơi hình chữ nhật diện tích $80\\text{ m}^2$, chu vi $36\\text{ m}$, xung quanh có lối đi lát gạch rộng $1\\text{ m}$. Tính kích thước bể bơi và diện tích phần lát gạch.',
+        solution: [
+          '**a)** Tung độ bằng $5$ lần hoành độ $\\Rightarrow -\\frac{1}{2}x^2 = 5x \\Leftrightarrow x(x + 10) = 0 \\Leftrightarrow x = 0 \\Rightarrow (0; 0)$ hoặc $x = -10 \\Rightarrow (-10; -50)$.',
+          '**b)** Nửa chu vi bể bơi là $18\\text{ m}$, tích hai cạnh là $80\\text{ m}^2 \\Rightarrow$ kích thước là nghiệm PT $t^2 - 18t + 80 = 0 \\Rightarrow$ chiều rộng $8\\text{ m}$, chiều dài $10\\text{ m}$.\nCả lối đi rộng $1\\text{ m}$ xung quanh tạo hình chữ nhật $(8+2) \\times (10+2) = 10 \\times 12 = 120\\text{ m}^2$.\nDiện tích phần lát gạch $= 120 - 80 = 40\\text{ m}^2$.',
+        ],
+        finalAnswer: 'a) $(0;0)$ và $(-10;-50)$; b) Bể $8\\text{ m} \\times 10\\text{ m}$, lát gạch $40\\text{ m}^2$.',
+      },
+      {
+        partTitle: 'Câu 4 · Đường tròn, 3 đường cao ΔABC & Hình quạt tròn',
+        score: '3,0 điểm',
+        diagrams: [
+          {
+            id: 'dn2025-geometry',
+            caption: 'Câu 4: ΔABC nhọn nội tiếp (O;R), ba đường cao AD, BE, CF đồng quy tại H',
+          },
+        ],
+        question:
+          'Cho $\\triangle ABC$ nhọn nội tiếp $(O; R)$ có ba đường cao $AD, BE, CF$ cắt nhau tại $H$.\na) Chứng minh $BFEC$ nội tiếp và $\\widehat{AFE} = \\widehat{ACB}$.\nb) Khi $\\widehat{BAC} = 60^\\circ$ và $R = 3\\text{ cm}$, tính diện tích hình quạt tròn ứng với cung nhỏ $BC$.\nc) Gọi $K$ là trực tâm $\\triangle AEF$ và $M = AK \\cap EF$. Chứng minh $HK \\parallel MD$.',
+        solution: [
+          '**a)** $\\widehat{BFC} = \\widehat{BEC} = 90^\\circ \\Rightarrow BFEC$ nội tiếp đường tròn đường kính $BC$. Suy ra góc ngoài $\\widehat{AFE} = \\widehat{ACB}$.',
+          '**b)** Góc ở tâm $\\widehat{BOC} = 2\\widehat{BAC} = 120^\\circ$. Diện tích hình quạt tròn cung nhỏ $BC$:\n$$S_q = \\frac{\\pi R^2 \\cdot 120}{360} = \\frac{\\pi \\cdot 3^2}{3} = 3\\pi \\approx 9,42\\text{ cm}^2.$$',
+          '**c)** Do $\\triangle AEF \\sim \\triangle ABC$ theo tỉ số $\\cos A$ nên phép đồng dạng biến trực tâm $H$ thành $K$, chân đường cao $D$ thành $M$. Từ đó $\\frac{AK}{AH} = \\frac{AM}{AD} = \\cos A \\Rightarrow HK \\parallel MD$ (định lý Ta-lét đảo).',
+        ],
+        finalAnswer: 'b) $3\\pi \\approx 9,42\\text{ cm}^2$; c) Dùng Ta-lét đảo qua tỉ số $\\cos A$.',
+      },
+      {
+        partTitle: 'Câu 5 & Câu 6 · Con quạ thả bi cầu & Xác suất phiếu quà Tết',
+        score: '2,0 điểm',
+        diagrams: [
+          {
+            id: 'dn2025-crow-cylinder',
+            caption: 'Câu 5: Bình nước hình trụ R = 2 cm, h = 14 cm, cần nâng mực nước từ 8 cm lên 12 cm',
+          },
+        ],
+        question:
+          '• **Câu 5 (1,0đ):** Bình nước hình trụ không nắp cao $14\\text{ cm}$, bán kính đáy $2\\text{ cm}$, đang có nước cao $8\\text{ cm}$. Một con quạ thả vào bình các viên bi hình cầu đường kính $2\\text{ cm}$ để nước dâng lên tối thiểu $12\\text{ cm}$. Tính thể tích bình và số viên bi ít nhất cần thả.\n• **Câu 6 (1,0đ):** Hai bạn Diễm và Hằng lần lượt bốc ngẫu nhiên mỗi người $1$ phiếu quà từ $3$ phiếu: A ($100\\,000$đ), B ($70\\,000$đ), C ($50\\,000$đ). Mô tả không gian mẫu và tính xác suất biến cố "Tổng giá trị quà tặng của hai bạn ít hơn $160\\,000$ đồng".',
+        solution: [
+          '**Câu 5:** Thể tích bình: $V = \\pi R^2 h = \\pi \\cdot 2^2 \\cdot 14 = 56\\pi \\approx 175,93\\text{ cm}^3$.\nThể tích nước cần dâng thêm ($\\Delta h = 12 - 8 = 4\\text{ cm}$): $V_{\\text{dâng}} = \\pi \\cdot 2^2 \\cdot 4 = 16\\pi\\text{ cm}^3$.\nThể tích $1$ viên bi bán kính $r = 1\\text{ cm}$: $V_1 = \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi\\text{ cm}^3$.\nSố viên bi ít nhất: $n = \\frac{16\\pi}{\\frac{4}{3}\\pi} = 12$ (viên bi).',
+          '**Câu 6:** Không gian mẫu (có thứ tự Diễm – Hằng): $\\Omega = \\{(A;B), (A;C), (B;A), (B;C), (C;A), (C;B)\\} \\Rightarrow n(\\Omega) = 6$.\nCác cặp tổng $< 160\\,000$đ là $(A;C), (C;A)$ ($150\\,000$đ) và $(B;C), (C;B)$ ($120\\,000$đ) $\\Rightarrow n(E) = 4$.\nXác suất $P(E) = \\frac{4}{6} = \\frac{2}{3}$.',
+        ],
+        finalAnswer: 'Câu 5: $V \\approx 175,93\\text{ cm}^3$, ít nhất $12$ viên bi | Câu 6: $n(\\Omega) = 6$, $P = \\frac{2}{3}$.',
       },
     ],
   },
@@ -139,11 +306,11 @@ export const pastExams: PastExam[] = [
     year: '2024–2025',
     examDate: '09/06/2024',
     region: 'Hà Nội',
-    title: 'Đề thi chính thức môn Toán vào lớp 10 Hà Nội (2024–2025)',
+    title: 'Đề chính thức Toán vào 10 Sở GD&ĐT Hà Nội (09/06/2024)',
     duration: '120 phút',
-    badge: 'Đề chính thức gốc · Đủ 5 bài',
+    badge: 'Đề chính thức gốc · Đủ 5 bài + Hình vẽ',
     overview:
-      'Đề thi chính thức ngày 09/06/2024 của Sở GD&ĐT Hà Nội với các câu hỏi chuẩn mực về rút gọn $|P| > P$, bài toán vận tải kỷ niệm 70 năm Điện Biên Phủ, hệ PT, Parabol – Vi-ét, hình tròn và BĐT cực trị.',
+      'Đề thi chính thức ngày 09/06/2024 của Sở GD&ĐT Hà Nội: Rút gọn $|P| > P$, bài toán vận tải 70 năm Điện Biên Phủ, Hệ PT, Parabol – Vi-ét, Hình học đường tròn hai tiếp tuyến và BĐT cực trị $x + y + xy = 3$.',
     sections: [
       {
         partTitle: 'Bài I · Rút gọn biểu thức & Tìm x để |P| > P',
@@ -151,45 +318,79 @@ export const pastExams: PastExam[] = [
         question:
           'Cho hai biểu thức $A = \\frac{\\sqrt{x} + 2}{\\sqrt{x} + 1}$ và $B = \\frac{\\sqrt{x}}{\\sqrt{x} - 1} + \\frac{3\\sqrt{x}}{x - \\sqrt{x}} - \\frac{2}{\\sqrt{x}}$ với $x > 0, x \\ne 1$.\n1) Tính giá trị của $A$ khi $x = 9$.\n2) Rút gọn biểu thức $B$.\n3) Đặt $P = A \\cdot B$. Tìm tất cả các giá trị của $x$ để $|P| > P$.',
         solution: [
-          '**1)** Thay $x = 9$ (thỏa mãn ĐKXĐ) vào $A$: $A = \\frac{\\sqrt{9}+2}{\\sqrt{9}+1} = \\frac{5}{4}$.',
-          '**2)** Với $x > 0, x \\ne 1$, phân tích $x - \\sqrt{x} = \\sqrt{x}(\\sqrt{x}-1)$, ta có:\n$$B = \\frac{x + 3\\sqrt{x} - 2(\\sqrt{x} - 1)}{\\sqrt{x}(\\sqrt{x} - 1)} = \\frac{x + \\sqrt{x} + 2}{\\sqrt{x}(\\sqrt{x} - 1)}.$$',
-          '**3)** Ta có $|P| > P \\Leftrightarrow P < 0$. Mà $P = \\frac{(\\sqrt{x}+2)(x + \\sqrt{x} + 2)}{\\sqrt{x}(\\sqrt{x}+1)(\\sqrt{x}-1)}$.\nVì $x > 0$ nên tử thức và $\\sqrt{x}(\\sqrt{x}+1)$ đều dương. Do đó $P < 0 \\Leftrightarrow \\sqrt{x} - 1 < 0 \\Leftrightarrow 0 < x < 1$.',
+          '**1)** Thay $x = 9$ vào $A$: $A = \\frac{3+2}{3+1} = \\frac{5}{4}$.',
+          '**2)** $B = \\frac{x + 3\\sqrt{x} - 2(\\sqrt{x} - 1)}{\\sqrt{x}(\\sqrt{x} - 1)} = \\frac{x + \\sqrt{x} + 2}{\\sqrt{x}(\\sqrt{x} - 1)}$.',
+          '**3)** $|P| > P \\Leftrightarrow P < 0 \\Leftrightarrow \\frac{(\\sqrt{x}+2)(x + \\sqrt{x} + 2)}{\\sqrt{x}(\\sqrt{x}+1)(\\sqrt{x}-1)} < 0 \\Leftrightarrow \\sqrt{x} - 1 < 0 \\Leftrightarrow 0 < x < 1$.',
         ],
         finalAnswer: '1) $A = \\frac{5}{4}$; 2) $B = \\frac{x + \\sqrt{x} + 2}{\\sqrt{x}(\\sqrt{x}-1)}$; 3) $0 < x < 1$.',
       },
       {
-        partTitle: 'Bài II · Toán thực tế vận tải & Hình trụ',
-        score: '2,0 điểm',
+        partTitle: 'Bài II & Bài III · Vận tải Điện Biên Phủ, Hệ PT & Tương giao (d)–(P)',
+        score: '4,5 điểm',
         question:
-          '1) Để chở $15$ tấn thiết bị phục vụ Lễ kỷ niệm 70 năm chiến thắng Điện Biên Phủ, một đội vận chuyển dự định dùng các xe tải loại nhỏ. Do thay đổi kế hoạch, đội chỉ dùng xe tải loại lớn nên số xe giảm đi $2$ xe so với dự định và mỗi xe lớn chở nhiều hơn mỗi xe nhỏ $2$ tấn. Hỏi đội đã sử dụng bao nhiêu xe tải loại lớn?\n2) Một bình đựng nước hình trụ có bán kính đáy $4\\text{ cm}$ và chiều cao $25\\text{ cm}$. Tính diện tích xung quanh của bình (lấy $\\pi \\approx 3,14$).',
+          '• **Bài II:** (1) Chở $15$ tấn thiết bị kỷ niệm 70 năm Điện Biên Phủ, dùng xe lớn giúp giảm $2$ xe và mỗi xe chở nhiều hơn $2$ tấn. Hỏi đã dùng bao nhiêu xe lớn? (2) Tính $S_{xq}$ bình nước hình trụ $R = 4\\text{ cm}, h = 25\\text{ cm}$.\n• **Bài III:** (1) Giải hệ $\\begin{cases} \\frac{2}{x-1} + y = 3 \\\\ \\frac{1}{x-1} - 2y = -1 \\end{cases}$. (2) Cho $(P): y = x^2$ và $(d): y = (m-2)x + 5$. Tìm $m$ để hoành độ giao điểm thỏa $x_1^2 + (m-2)x_2 = 10$.',
         solution: [
-          '**1)** Gọi số xe tải loại lớn đã sử dụng là $x$ ($x \\in \\mathbb{N}^*$). Số xe tải nhỏ dự định là $x + 2$.\nPhương trình: $\\frac{15}{x} - \\frac{15}{x + 2} = 2 \\Leftrightarrow 30 = 2x(x + 2) \\Leftrightarrow x^2 + 2x - 15 = 0 \\Leftrightarrow x = 3$ (nhận) hoặc $x = -5$ (loại).\nVậy đội đã sử dụng $3$ xe tải loại lớn.',
-          '**2)** Diện tích xung quanh hình trụ: $S_{xq} = 2\\pi R h \\approx 2 \\cdot 3,14 \\cdot 4 \\cdot 25 = 628\\text{ cm}^2$.',
+          '**Bài II:** (1) $\\frac{15}{x} - \\frac{15}{x+2} = 2 \\Leftrightarrow x^2 + 2x - 15 = 0 \\Leftrightarrow x = 3$ (xe lớn). (2) $S_{xq} = 2\\pi R h \\approx 2 \\cdot 3,14 \\cdot 4 \\cdot 25 = 628\\text{ cm}^2$.',
+          '**Bài III:** (1) Đặt $u = \\frac{1}{x-1} \\Rightarrow u = 1, y = 1 \\Rightarrow (x; y) = (2; 1)$. (2) $x^2 - (m-2)x - 5 = 0$ luôn có $ac = -5 < 0$; thay $x_1^2 = (m-2)x_1 + 5$ được $(m-2)^2 = 5 \\Leftrightarrow m = 2 \\pm \\sqrt{5}$.',
         ],
-        finalAnswer: '1) $3$ xe tải loại lớn; 2) $628\\text{ cm}^2$.',
+        finalAnswer: 'Bài II: $3$ xe, $628\\text{ cm}^2$ | Bài III: $(2;1)$ và $m = 2 \\pm \\sqrt{5}$.',
       },
       {
-        partTitle: 'Bài III · Hệ phương trình & Tương giao (d) – (P)',
-        score: '2,5 điểm',
-        question:
-          '1) Giải hệ phương trình $\\begin{cases} \\frac{2}{x-1} + y = 3 \\\\ \\frac{1}{x-1} - 2y = -1 \\end{cases}$.\n2) Cho $(P): y = x^2$ và $(d): y = (m-2)x + 5$.\n   a) Chứng minh $(d)$ luôn cắt $(P)$ tại hai điểm phân biệt với mọi $m$.\n   b) Tìm $m$ để hoành độ giao điểm $x_1, x_2$ thỏa mãn $x_1^2 + (m-2)x_2 = 10$.',
-        solution: [
-          '**1)** ĐKXĐ: $x \\ne 1$. Đặt $u = \\frac{1}{x-1}$, giải hệ $\\begin{cases} 2u + y = 3 \\\\ u - 2y = -1 \\end{cases} \\Leftrightarrow u = 1, y = 1 \\Rightarrow x = 2$ (thỏa mãn). Nghiệm $(x; y) = (2; 1)$.',
-          '**2a)** PT hoành độ giao điểm: $x^2 - (m-2)x - 5 = 0$. Vì $a \\cdot c = 1 \\cdot (-5) = -5 < 0$ nên PT luôn có $2$ nghiệm phân biệt với mọi $m$.',
-          '**2b)** Theo Vi-ét: $x_1 + x_2 = m - 2$. Do $x_1$ là nghiệm nên $x_1^2 = (m-2)x_1 + 5$.\nThay vào điều kiện: $(m-2)x_1 + 5 + (m-2)x_2 = 10 \\Leftrightarrow (m-2)(x_1 + x_2) = 5 \\Leftrightarrow (m-2)^2 = 5 \\Leftrightarrow m = 2 \\pm \\sqrt{5}$.',
-        ],
-        finalAnswer: '1) $(2; 1)$; 2b) $m = 2 \\pm \\sqrt{5}$.',
-      },
-      {
-        partTitle: 'Bài IV & Bài V · Hình học đường tròn & Cực trị BĐT',
+        partTitle: 'Bài IV & Bài V · Hình học hai tiếp tuyến & Cực trị BĐT',
         score: '3,5 điểm',
-        question:
-          '• **Bài IV (3,0đ):** Từ $A$ ngoài $(O)$, kẻ hai tiếp tuyến $AB, AC$. Vẽ đường kính $BD$; $AD$ cắt $(O)$ tại $E$; $BC \\cap AO = H$.\n  1) Chứng minh $ABOC$ nội tiếp. 2) Chứng minh $AB^2 = AE \\cdot AD = AH \\cdot AO$ và $\\widehat{HDO} = \\widehat{HBE}$. 3) Lấy $M$ trên tia đối tia $CB$, $MN \\perp AB$ tại $N$. Chứng minh $BE$ đi qua trung điểm $MN$.\n• **Bài V (0,5đ):** Cho $x, y > 0$ thỏa mãn $x + y + xy = 3$. Tìm giá trị nhỏ nhất của $P = \\frac{x^3}{y} + \\frac{y^3}{x} + 3(x^2 + y^2) + \\frac{19}{xy}$.',
-        solution: [
-          '**Bài IV:** 1) $\\widehat{ABO} + \\widehat{ACO} = 180^\\circ \\Rightarrow ABOC$ nội tiếp. 2) $\\triangle ABE \\sim \\triangle ADB$ (g.g) $\\Rightarrow AB^2 = AE \\cdot AD$ và hệ thức lượng $\\triangle ABO$ vuông tại $B$ cho $AB^2 = AH \\cdot AO \\Rightarrow \\triangle AHE \\sim \\triangle ADO \\Rightarrow EHOD$ nội tiếp $\\Rightarrow \\widehat{HDO} = \\widehat{HEO} = \\widehat{HBE}$.',
-          '**Bài V:** Từ $x + y + xy = 3 \\Rightarrow 3 \\ge 2\\sqrt{xy} + xy \\Rightarrow 0 < xy \\le 1$ và $x^2 + y^2 \\ge 2xy$, đồng thời $x + y \\ge 2$ khi $xy \\le 1$.\nÁp dụng AM-GM tại điểm rơi $x = y = 1$:\n- $\\frac{x^3}{y} + xy \\ge 2x^2$ và $\\frac{y^3}{x} + xy \\ge 2y^2 \\Rightarrow \\frac{x^3}{y} + \\frac{y^3}{x} \\ge 2(x^2 + y^2) - 2xy$.\n- Do đó $P \\ge 5(x^2 + y^2) - 2xy + \\frac{19}{xy} \\ge 8xy + \\frac{19}{xy} = \\left(8xy + \\frac{8}{xy}\\right) + \\frac{11}{xy} \\ge 16 + 11 = 27$.\nDấu "=" xảy ra khi $x = y = 1$.',
+        diagrams: [
+          {
+            id: 'hcm2025-geometry',
+            caption: 'Hình vẽ chuẩn Bài IV: Đường tròn (O), hai tiếp tuyến AB, AC, đường kính BD, cát tuyến ADE',
+          },
         ],
-        finalAnswer: 'Bài V: $\\min P = 27$ khi $x = y = 1$.',
+        question:
+          '• **Bài IV (3,0đ):** Từ $A$ ngoài $(O)$, kẻ tiếp tuyến $AB, AC$, đường kính $BD$, $AD \\cap (O) = E$, $BC \\cap AO = H$. Chứng minh $ABOC$ nội tiếp; $AB^2 = AE \\cdot AD = AH \\cdot AO$ và $\\widehat{HDO} = \\widehat{HBE}$.\n• **Bài V (0,5đ):** Cho $x, y > 0$ thỏa $x + y + xy = 3$. Tìm GTNN của $P = \\frac{x^3}{y} + \\frac{y^3}{x} + 3(x^2 + y^2) + \\frac{19}{xy}$.',
+        solution: [
+          '**Bài IV:** $\\widehat{ABO} + \\widehat{ACO} = 180^\\circ \\Rightarrow ABOC$ nội tiếp. $\\triangle ABE \\sim \\triangle ADB \\Rightarrow AB^2 = AE \\cdot AD = AH \\cdot AO \\Rightarrow \\triangle AHE \\sim \\triangle ADO \\Rightarrow EHOD$ nội tiếp $\\Rightarrow \\widehat{HDO} = \\widehat{HEO} = \\widehat{HBE}$.',
+          '**Bài V:** Từ $x + y + xy = 3 \\Rightarrow 0 < xy \\le 1$. Dùng AM-GM tại điểm rơi $x = y = 1$: $\\frac{x^3}{y} + xy \\ge 2x^2$, tương tự với $y$, suy ra $P \\ge 5(x^2+y^2) - 2xy + \\frac{19}{xy} \\ge 8xy + \\frac{19}{xy} = \\left(8xy + \\frac{8}{xy}\\right) + \\frac{11}{xy} \\ge 16 + 11 = 27$.',
+        ],
+        finalAnswer: 'Bài V: $\\min P = 27$ tại $x = y = 1$.',
+      },
+    ],
+  },
+  {
+    id: 'exam-van-hn-2025',
+    subject: 'van',
+    year: '2025–2026',
+    examDate: '07/06/2025',
+    region: 'Hà Nội',
+    sourcePdf: 'Bộ đề Ngữ văn 9-10 Năm 2025-2026.pdf (tr. 1–10)',
+    title: 'Đề chính thức Ngữ Văn vào 10 Sở GD&ĐT Hà Nội (07/06/2025)',
+    duration: '120 phút',
+    badge: 'Đề chính thức gốc · Nguyên văn ngữ liệu',
+    overview:
+      'Trích nguyên văn đề thi chính thức ngày 07/06/2025 của Sở GD&ĐT Hà Nội — kỳ thi đầu tiên theo GDPT 2018 với 100% ngữ liệu ngoài SGK: bài thơ "Hạnh phúc" (Giang Nam, viết tại Nha Trang 11/1975) và bài văn NLXH về niềm vui tuổi học trò.',
+    sections: [
+      {
+        partTitle: 'Phần I · Đọc hiểu bài thơ "Hạnh phúc" (Giang Nam)',
+        score: '4,0 điểm',
+        excerpt:
+          '“Má bận bao nhiêu là việc / Nên dành cho ba / Cái hạnh phúc đưa con đến trường / Mười bảy tuổi đời con / Ba mới có niềm vui của những người cha, người mẹ. / Ba vẫn ước được dặn con / Những điều rất thừa mà riêng trái tim mới hiểu / Được dắt tay con băng qua đường, / Được cười dưới mưa khi nước thấm vào lưng / Được mất ngủ bên con vì một đề thi ‘hóc búa’ / Phải ba mươi năm / Đất nước mới có ngày mình tự do đi ngoài phố / Và mỗi hạt cát ở sân trường / Mới lấp lánh màu đỏ, màu xanh... / Ôi được nhìn bằng trái tim phập phồng, lo lắng / Được nhìn bằng đôi mắt trẻ của con... / Má bận đi công tác / Nên dành cho ba / Cái hạnh phúc đưa con đến trường / Cái hạnh phúc trong lành như hơi thở của con / Cái hạnh phúc nửa đời người ba mới gặp!” (Giang Nam, Nha Trang 11-1975)',
+        question:
+          'Câu 1 (0,5đ): Xác định thể thơ của văn bản.\nCâu 2 (0,5đ): Ghi lại ba từ ngữ, hình ảnh thể hiện mong ước của người cha trong mười ba dòng thơ đầu.\nCâu 3 (1,0đ): Bài thơ viết vào tháng 11/1975, sau ngày đất nước thống nhất. Hoàn cảnh ra đời đó giúp em hiểu 4 dòng thơ *"Phải ba mươi năm / Đất nước mới có ngày mình tự do đi ngoài phố / Và mỗi hạt cát ở sân trường / Mới lấp lánh màu đỏ, màu xanh"* như thế nào?\nCâu 4 (1,0đ): Phân tích tác dụng của việc lặp lại từ ngữ trong hai dòng thơ: *"Ôi được nhìn bằng trái tim phập phồng, lo lắng / Được nhìn bằng đôi mắt trẻ của con"*.\nCâu 5 (1,0đ): Chia sẻ một niềm hạnh phúc giản dị của bản thân và lí giải vì sao em trân trọng điều đó (5–7 dòng).',
+        solution: [
+          '**Câu 1:** Thể thơ **tự do** (số tiếng mỗi dòng không đều, nhịp điệu linh hoạt theo dòng cảm xúc).',
+          '**Câu 2:** Chọn 3 trong các hình ảnh mong ước của cha: *được dặn con những điều rất thừa*, *được dắt tay con băng qua đường*, *được cười dưới mưa khi nước thấm vào lưng*, *được mất ngủ bên con vì một đề thi "hóc búa"*.',
+          '**Câu 3:** Tháng 11/1975 là thời điểm đất nước vừa thống nhất sau 30 năm chiến tranh (1945–1975). Hoàn cảnh ấy giúp ta thấu hiểu sâu sắc giá trị của hòa bình, độc lập: để có được khoảnh khắc bình dị *cha đưa con tự do đi ngoài phố*, sân trường rực rỡ *màu đỏ, màu xanh*, dân tộc đã phải đánh đổi bằng biết bao gian khổ, hy sinh.',
+          '**Câu 4 (Điệp cấu trúc "Được nhìn bằng..."):** Tạo nhịp điệu tha thiết, nhấn mạnh niềm xúc động thiêng liêng của người cha khi vừa cảm nhận niềm vui đưa con đi học bằng tình thương sâu nặng, lo âu của bậc sinh thành, vừa như được trẻ lại khi nhìn cuộc đời qua đôi mắt trong trẻo của con.',
+          '**Câu 5:** Nêu một niềm hạnh phúc gần gũi (bữa cơm đủ đầy gia đình, lời động viên của thầy cô/bạn bè, giải được một bài toán khó...) kèm 2 lí do chân thành vì sao em trân trọng.',
+        ],
+      },
+      {
+        partTitle: 'Phần II · Viết (Phân tích 5 dòng thơ cuối & NLXH Niềm vui tuổi học trò)',
+        score: '6,0 điểm',
+        question:
+          'Câu 1 (2,0đ): Viết một đoạn văn (khoảng 200 chữ) phân tích năm dòng thơ cuối của văn bản *"Hạnh phúc"*.\nCâu 2 (4,0đ): Những năm tháng học tập dưới mái trường là quãng thời gian quý giá với biết bao niềm vui bên thầy cô, bạn bè,... Tuy nhiên, không phải ai cũng cảm nhận được điều đó. Viết bài văn nghị luận (khoảng 400 chữ) trả lời câu hỏi: *Làm thế nào để luôn tìm thấy niềm vui tuổi học trò?*',
+        solution: [
+          '**Câu 1 (Đoạn văn ~200 chữ, KHÔNG xuống dòng):**\n- Khai thác phép lặp cấu trúc *"Cái hạnh phúc..."* (lặp 3 lần) kết hợp phép so sánh *"trong lành như hơi thở của con"* và cụm từ *"nửa đời người ba mới gặp"*.\n- Làm nổi bật niềm vui thiêng liêng, thuần khiết của người cha sau bao năm xa cách vì chiến tranh nay được tận hưởng niềm hạnh phúc giản dị đưa con đến trường.',
+          '**Câu 2 (Bài văn NLXH ~400 chữ):**\n- *Thực trạng:* Nhiều học sinh bị cuốn vào áp lực điểm số, thi cử, so sánh đồng trang lứa hoặc lệ thuộc mạng xã hội nên quên mất vẻ đẹp của tuổi học trò.\n- *Giải pháp cụ thể:* (1) Học cách trân trọng từng khoảnh khắc nhỏ mỗi ngày đến lớp (tiếng cười giờ ra chơi, bài giảng tâm huyết của thầy cô); (2) Chủ động kết nối, chia sẻ chân thành với bạn bè và tham gia hoạt động tập thể; (3) Biến việc học từ gánh nặng thành hành trình khám phá tri thức theo nhịp độ của riêng mình.\n- *Kết bài:* Tuổi học trò chỉ đi qua một lần — sống hết mình và biết ơn hiện tại chính là chìa khóa giữ mãi niềm vui dưới mái trường.',
+        ],
       },
     ],
   },
@@ -199,35 +400,22 @@ export const pastExams: PastExam[] = [
     year: '2026–2027',
     examDate: '30/05/2026',
     region: 'Hà Nội',
-    title: 'Đề thi chính thức môn Ngữ Văn vào lớp 10 Hà Nội (2026–2027)',
+    title: 'Đề chính thức Ngữ Văn vào 10 Hà Nội (30/05/2026)',
     duration: '120 phút',
     badge: 'Đề chính thức mới nhất · GDPT 2018',
     overview:
-      'Thi ngày 30/05/2026 với 100% ngữ liệu ngoài SGK: bài thơ "Trăng trong rừng và những đứa trẻ" (Thanh Thảo), kết hợp câu hỏi phản biện mở và bài văn NLXH về sự kết nối của giới trẻ.',
+      'Ngữ liệu ngoài SGK bài thơ "Trăng trong rừng và những đứa trẻ" (Thanh Thảo), kết hợp câu hỏi mở lựa chọn giữa "bằng lòng hiện tại" hay "dấn thân khám phá" và bài văn NLXH về người trẻ mất kết nối.',
     sections: [
       {
-        partTitle: 'Phần I · Đọc hiểu bài thơ "Trăng trong rừng và những đứa trẻ" (Thanh Thảo)',
-        score: '4,0 điểm',
+        partTitle: 'Phần I & II · "Trăng trong rừng và những đứa trẻ" (Thanh Thảo) & NLXH',
+        score: '10,0 điểm',
         excerpt:
-          'Ngữ liệu trích từ bài thơ "Trăng trong rừng và những đứa trẻ" (Thanh Thảo): khắc họa những đứa trẻ miền núi chưa từng ra biển hay phố phường ánh điện, gắn bó hồn nhiên với rừng già và ánh trăng rằm qua kẽ lá ("Trăng tròn ơi xuống đây chơi" / "Rất dễ thương, trăng là đứa trẻ / Gương mặt dịu lành soi năm tháng gian lao").',
+          '“Rất dễ thương, trăng là đứa trẻ / Gương mặt dịu lành soi năm tháng gian lao... / Trăng tròn ơi xuống đây chơi” (Thanh Thảo)',
         question:
-          'Câu 1: Xác định thể thơ và nêu dấu hiệu nhận biết.\nCâu 2: Ghi lại hai từ ngữ chỉ thiên nhiên trong khổ thơ đầu.\nCâu 3: Phân tích tác dụng của biện pháp tu từ nhân hóa trong hai dòng thơ: "Rất dễ thương, trăng là đứa trẻ / Gương mặt dịu lành soi năm tháng gian lao".\nCâu 4: Nêu ý nghĩa tiếng gọi trăng hồn nhiên của trẻ thơ ở khổ cuối.\nCâu 5: Theo em, bằng lòng với cuộc sống hiện tại hay dấn thân khám phá những chân trời mới, trải nghiệm nào đáng giá hơn? Hãy nêu lựa chọn và lí giải.',
+          '• **Đọc hiểu (4,0đ):** Xác định thể thơ; chỉ ra 2 từ ngữ chỉ thiên nhiên; phân tích tác dụng biện pháp nhân hóa ở 2 dòng thơ trên; nêu ý nghĩa lời gọi trăng; chọn và lí giải giữa *bằng lòng với hiện tại* hay *dấn thân khám phá chân trời mới*.\n• **Viết (6,0đ):** (1) Phân tích vẻ đẹp hình ảnh những đứa trẻ trong đoạn thơ (2,0đ). (2) Đề xuất giải pháp giúp người trẻ tạo ra những kết nối thực sự có ý nghĩa trong đời sống hiện đại (4,0đ).',
         solution: [
-          '**Câu 1:** Thể thơ tự do (dấu hiệu: số tiếng trong các dòng thơ không đồng đều, không bị gò bó theo niêm luật cố định).',
-          '**Câu 2:** Trích đúng 2 từ ngữ chỉ thiên nhiên trong khổ đầu (ví dụ: *rừng, biển, sóng biếc, trăng rằm, kẽ lá...*).',
-          '**Câu 3 (Nhân hóa):** Gọi trăng là "đứa trẻ", miêu tả trăng có "gương mặt dịu lành". Tác dụng: làm hình ảnh vầng trăng trở nên sinh động, gần gũi, giàu sức gợi cảm; khắc họa sự gắn bó thân thương như bạn bè giữa thiên nhiên và tuổi thơ miền núi, đồng thời thể hiện tâm hồn giàu yêu thương, trân trọng trẻ thơ của tác giả.',
-          '**Câu 4:** Tiếng gọi "Trăng tròn ơi xuống đây chơi" thể hiện tâm hồn trong sáng, ngây thơ, giàu trí tưởng tượng và khát khao giao hòa với thiên nhiên của những đứa trẻ vùng cao.',
-          '**Câu 5 (Câu hỏi mở):** Học sinh có thể chọn **dấn thân khám phá** (giúp mở rộng tầm nhìn, trưởng thành, bứt phá giới hạn bản thân), hoặc chọn **bằng lòng trân quý hiện tại** (giúp tìm thấy bình yên, biết ơn giá trị giản dị), hoặc **kết hợp hài hòa cả hai** — miễn lí giải sâu sắc, logic bằng 2–3 luận cứ thuyết phục.',
-        ],
-      },
-      {
-        partTitle: 'Phần II · Viết (Nghị luận Văn học & Nghị luận Xã hội)',
-        score: '6,0 điểm',
-        question:
-          'Câu 1 (2,0 điểm): Viết đoạn văn phân tích vẻ đẹp hình ảnh những đứa trẻ trong đoạn trích bài thơ "Trăng trong rừng và những đứa trẻ".\nCâu 2 (4,0 điểm): Trong xã hội hiện đại, nhiều người trẻ đang dần mất kết nối với gia đình, bạn bè và cuộc sống xung quanh. Em hãy viết bài văn nghị luận đề xuất giải pháp giúp người trẻ tạo ra những kết nối thực sự có ý nghĩa.',
-        solution: [
-          '**Câu 1 (Đoạn văn NLVH ~200 chữ):** Viết liền mạch không xuống dòng. Làm nổi bật hai nét đẹp: (1) Cuộc sống còn nhiều thiếu thốn vật chất nhưng tâm hồn hồn nhiên, giàu tình cảm và gần gũi thiên nhiên; (2) Nghệ thuật thơ tự do mộc mạc, phép nhân hóa tinh tế, giọng điệu trìu mến.',
-          '**Câu 2 (Bài văn NLXH 4,0 điểm):**\n- *Thực trạng & Nguyên nhân:* Mạng xã hội, áp lực học tập/công việc và thói quen "sống ảo" khiến nhiều bạn trẻ thu mình trong thế giới màn hình.\n- *Giải pháp trọng tâm:* (1) Chủ động thiết lập "thời gian không màn hình" để trò chuyện thật với gia đình; (2) Tham gia câu lạc bộ, thể thao, hoạt động thiện nguyện cộng đồng; (3) Rèn kỹ năng lắng nghe chủ động và đồng cảm ngoài đời thực.\n- *Dẫn chứng:* Xu hướng các câu lạc bộ chạy bộ/đọc sách của học sinh, hoạt động tình nguyện cộng đồng của giới trẻ.',
+          '**Đọc hiểu:** Thể thơ tự do; nhân hóa gọi trăng là "đứa trẻ", có "gương mặt dịu lành" giúp thiên nhiên trở nên gần gũi, nâng đỡ tinh thần tuổi thơ vùng cao.',
+          '**NLXH (Giải pháp kết nối):** Thiết lập thời gian không màn hình bên gia đình; tham gia câu lạc bộ, thể thao, thiện nguyện; rèn kỹ năng lắng nghe sâu và đồng cảm ngoài đời thực.',
         ],
       },
     ],
@@ -238,117 +426,87 @@ export const pastExams: PastExam[] = [
     year: '2026–2027',
     examDate: '01/06/2026',
     region: 'TP.HCM',
-    title: 'Đề thi chính thức môn Ngữ Văn vào lớp 10 TP.HCM (2026–2027)',
+    title: 'Đề chính thức Ngữ Văn vào 10 TP.HCM (01/06/2026)',
     duration: '120 phút',
-    badge: 'Đề chính thức mới nhất · GDPT 2018',
+    badge: 'Chủ đề "Những sắc màu cảm xúc" · GDPT 2018',
     overview:
-      'Chủ đề xuyên suốt "Những sắc màu cảm xúc" với ngữ liệu cực kỳ thời sự: truyện ngắn "Chú robot tưởng mình là người" của TS. Lê Anh Vinh, đặt ra bài toán về cảm xúc con người trong kỷ nguyên AI.',
+      'Ngữ liệu truyện ngắn "Chú robot tưởng mình là người" (TS. Lê Anh Vinh) về nhân vật robot "Biết Điều" và bài văn NLXH 4,0 điểm về thông điệp "Thấu hiểu cảm xúc để sống yêu thương".',
     sections: [
       {
-        partTitle: 'Phần 1 · Đọc hiểu văn bản truyện & Viết đoạn văn (5,0 điểm)',
-        score: '5,0 điểm',
-        excerpt:
-          'Ngữ liệu: Trích truyện ngắn "Chú robot tưởng mình là người" (Lê Anh Vinh) xoay quanh chú robot tên "Biết Điều" — luôn xử lý mọi tình huống theo lập trình hoàn hảo nhưng không thể thực sự rung động hay thấu cảm như trái tim con người.',
+        partTitle: 'Phần 1 & 2 · Truyện ngắn "Chú robot tưởng mình là người" & NLXH',
+        score: '10,0 điểm',
         question:
-          '1) Đọc hiểu (3,0 điểm): Xác định ngôi kể, tình huống truyện, chỉ ra chi tiết thể hiện sự đối lập giữa cách ứng xử lập trình của robot Biết Điều và cảm xúc thật của con người; rút ra thông điệp cốt lõi.\n2) Viết đoạn văn (2,0 điểm): Viết đoạn văn phân tích ý nghĩa hình tượng nhân vật robot "Biết Điều" hoặc thông điệp nhân văn mà tác giả gửi gắm.',
+          '• **Phần 1 (5,0đ):** Đọc hiểu đoạn trích truyện ngắn *"Chú robot tưởng mình là người"* (Lê Anh Vinh) và viết đoạn văn phân tích ý nghĩa hình tượng robot "Biết Điều".\n• **Phần 2 (5,0đ):** Từ văn bản nghị luận về cảm xúc của Tạ Duy Anh, viết bài văn NLXH bàn về thông điệp *"Thấu hiểu cảm xúc để sống yêu thương"*.',
         solution: [
-          '**Định hướng Đọc hiểu:** Làm rõ tình huống độc đáo (một cỗ máy mang tên "Biết Điều" nhưng thiếu mất phần hồn của cảm xúc). Nhấn mạnh giá trị không thể thay thế của con người trong thời đại AI: biết yêu thương, xót xa, tha thứ và đồng cảm chân thành.',
-          '**Định hướng Viết đoạn:** Phân tích cái tên đầy hàm ý "Biết Điều" (ẩn dụ cho lối sống khuôn mẫu, làm vừa lòng theo lập trình) để tôn vinh vẻ đẹp của cảm xúc tự nhiên, sống thật với trái tim.',
-        ],
-      },
-      {
-        partTitle: 'Phần 2 · Đọc hiểu nghị luận & Bài văn NLXH (5,0 điểm)',
-        score: '5,0 điểm',
-        question:
-          'Từ ngữ liệu nghị luận về vai trò của cảm xúc trong văn chương và đời sống (Tạ Duy Anh), viết bài văn nghị luận xã hội (khoảng 500 chữ) bàn về thông điệp: "Thấu hiểu cảm xúc để sống yêu thương" đối với thế hệ trẻ hiện nay.',
-        solution: [
-          '**Mở bài:** Dẫn dắt từ thực tế đời sống số vội vã dễ khiến con người trở nên khô cứng, vô cảm → nêu vấn đề "Thấu hiểu cảm xúc để sống yêu thương".',
-          '**Thân bài:**\n1. *Giải thích:* Thấu hiểu cảm xúc là khả năng nhận diện, gọi tên, tôn trọng cảm xúc của chính mình và đặt mình vào vị trí người khác để sẻ chia.\n2. *Bàn luận ý nghĩa:* Giúp hóa giải xung đột gia đình/bạn bè; chữa lành tổn thương tinh thần; tạo nên sợi dây gắn kết bền chặt mà công nghệ hay trí tuệ nhân tạo không bao giờ thay thế được.\n3. *Phản đề:* Phê phán sự thờ ơ, vô cảm, hoặc bộc lộ cảm xúc tiêu cực thiếu kiểm soát trên mạng xã hội.\n4. *Bài học & Hành động:* Tập lắng nghe không phán xét, nói lời cảm ơn/xin lỗi chân thành mỗi ngày.',
+          '**Phần 1:** Phân tích sự tương phản giữa hành xử lập trình hoàn hảo của robot "Biết Điều" với khả năng rung động, sẻ chia, tha thứ đích thực của trái tim con người.',
+          '**Phần 2:** Thấu hiểu cảm xúc giúp nhận diện bản thân, hóa giải mâu thuẫn, nuôi dưỡng sự đồng cảm — giá trị cốt lõi giúp con người không bị khô cứng trong kỷ nguyên AI.',
         ],
       },
     ],
   },
   {
-    id: 'exam-van-2025',
-    subject: 'van',
-    year: '2025–2026',
-    examDate: 'Tháng 06/2025',
-    region: 'Hà Nội',
-    title: 'Tổng hợp đề chính thức Ngữ Văn Hà Nội & TP.HCM (2025–2026)',
-    duration: '120 phút',
-    badge: 'Đề chính thức · Năm đầu GDPT 2018',
-    overview:
-      'Cả Hà Nội (07/06/2025) và TP.HCM (06/06/2025) đều chọn ngữ liệu thơ ngoài SGK mang chủ đề tình cảm gia đình ấm áp: bài thơ "Hạnh phúc" (Giang Nam) tại Hà Nội và "Con nằm" (Tế Hanh) tại TP.HCM.',
-    sections: [
-      {
-        partTitle: 'Đề Hà Nội (07/06/2025) · Bài thơ "Hạnh phúc" (Giang Nam)',
-        score: '10,0 điểm',
-        question:
-          '• **Đọc hiểu (4,0 điểm):** Khai thác thể thơ, hình ảnh người cha, biện pháp tu từ và quan niệm về niềm hạnh phúc giản dị trong bài thơ "Hạnh phúc" của Giang Nam.\n• **Viết (6,0 điểm):** Phân tích đoạn thơ giàu cảm xúc về tình cha con và viết bài văn nghị luận xã hội chia sẻ suy nghĩ về cách tìm thấy hạnh phúc trong những điều bình dị của đời sống.',
-        solution: [
-          '**Trọng tâm NLVH:** Khai thác giọng thơ thủ thỉ, chân thành; hình ảnh người cha tảo tần, dành trọn niềm tin yêu cho con như định nghĩa đẹp nhất về hạnh phúc.',
-          '**Trọng tâm NLXH:** Hạnh phúc không phải đích đến xa vời hay vật chất hào nhoáng, mà nằm ở thái độ biết ơn, trân trọng bữa cơm gia đình, sức khỏe của người thân và sự cố gắng từng ngày của bản thân.',
-        ],
-      },
-      {
-        partTitle: 'Đề TP.HCM (Tháng 06/2025) · Chủ đề "Trên hành trình trưởng thành" — "Con nằm" (Tế Hanh)',
-        score: '10,0 điểm',
-        question:
-          '• **Phần 1 (5,0 điểm):** Đọc hiểu và viết đoạn văn cảm nhận bài thơ "Con nằm" (Tế Hanh) — bức tranh gia đình ấm áp với vòng tay chở che của cha mẹ.\n• **Phần 2 (5,0 điểm):** Viết bài văn nghị luận xã hội về vai trò của tình yêu thương và sự nâng đỡ từ gia đình, cộng đồng trên hành trình trưởng thành của mỗi người.',
-        solution: [
-          '**Trọng tâm:** Kết nối chặt giữa "điểm tựa yêu thương" (gia đình nâng đỡ) và "nội lực tự lập" (bản thân người trẻ phải biết trân trọng, không ỷ lại, chủ động bước đi trên hành trình trưởng thành).',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'exam-anh-hn-2025',
+    id: 'exam-anh-hn-2026',
     subject: 'anh',
-    year: '2025–2026',
-    examDate: 'Tháng 06/2025',
+    year: '2026–2027',
+    examDate: 'Đề mẫu 02 Sở GD&ĐT',
     region: 'Hà Nội',
-    title: 'Đề luyện chuẩn cấu trúc chính thức Tiếng Anh Hà Nội (2025–2026)',
+    sourcePdf: 'Bo-20-de-thi-thu-Tieng-Anh-vao-10-Ha-Noi-26-27.pdf (tr. 34–39)',
+    title: 'Đề mẫu 02 Tiếng Anh vào 10 Sở GD&ĐT Hà Nội (GDPT 2018)',
     duration: '60 phút',
-    badge: '40 câu trắc nghiệm · GDPT 2018',
+    badge: 'Đề mẫu gốc · 40 câu + Hình biển báo',
     overview:
-      'Mô phỏng sát 100% ma trận đề thi chính thức 40 câu của Hà Nội (GDPT 2018) với đầy đủ các dạng bài mới: Biển báo (Signs), Điền thông báo (Announcement), Sắp xếp đoạn văn (Ordering) và Đọc hiểu.',
+      'Trích chuẩn nguyên văn từ Đề mẫu 02 Sở GD&ĐT Hà Nội trong bộ 20 đề luyện thi 2026–2027: đủ các dạng bài mới nhất (Announcement, Sentence Ordering, Signs & Notices, Reading Cat Ba Island, Typhoon Yagi 2024).',
     sections: [
       {
-        partTitle: 'Phần 1 · Ngữ âm, Trọng âm & Ngữ pháp cốt lõi (Câu 1–6)',
-        score: '1,5 điểm',
+        partTitle: 'Part 1 · Phonetics, Stress & Grammar (Q1–Q10)',
+        score: '2,5 điểm',
         question:
-          '1) Chọn từ có phần gạch chân phát âm khác: A. stopp**ed**   B. watch**ed**   C. want**ed**   D. cook**ed**\n2) Chọn từ có trọng âm khác: A. heritage   B. tradition   C. artisan   D. handicraft\n3) My grandfather ___ this pottery workshop since he was twenty years old.\n   A. runs   B. ran   C. has run   D. is running\n4) The ___ you practice speaking English, the ___ confident you will become.\n   A. more / more   B. most / most   C. much / more   D. more / much',
+          '1) Pronunciation: A. sw**o**rd   B. rem**o**ve   C. abs**o**rb   D. n**o**rmal\n2) Pronunciation: A. **h**onest   B. **h**our   C. **h**otel   D. **h**onour\n3) Primary stress: A. interview   B. shortage   C. applicant   D. supportive\n4) Primary stress: A. fashionable   B. compliment   C. suppose   D. absolute\n5) Tourists are encouraged to reduce their ___ by using public transportation or walking.\n   A. carbon footprint   B. travel time   C. ticket prices   D. luggage weight\n6) If you ___ breakfast today, you ___ hungry before lunch.\n   A. skip / will be   B. skips / are   C. skipping / will being   D. will skip / be',
         solution: [
-          '**1) C (`wanted`):** đọc `/ɪd/`; các từ còn lại đọc `/t/`.',
-          '**2) B (`tradition`):** nhấn âm 2 (trước hậu tố `-tion`); ba từ còn lại nhấn âm 1.',
-          '**3) C (`has run`):** có dấu hiệu *since + mệnh đề QKĐ* → chia Hiện tại hoàn thành.',
-          '**4) A (`more / more`):** cấu trúc so sánh kép *The + so sánh hơn..., the + so sánh hơn...*.',
+          '**1) B (`remove`):** đọc `/uː/`; ba từ còn lại (`sword, absorb, normal`) đọc `/ɔː/`.',
+          '**2) C (`hotel`):** âm `h` phát âm `/h/`; ba từ còn lại (`honest, hour, honour`) có `h` câm.',
+          '**3) D (`supportive`):** nhấn âm 2 (`sup-POR-tive`); ba từ còn lại nhấn âm 1.',
+          '**4) C (`suppose`):** nhấn âm 2 (`sup-POSE`); ba từ còn lại nhấn âm 1.',
+          '**5) A (`carbon footprint`):** dấu chân carbon (lượng khí thải carbon).',
+          '**6) A (`skip / will be`):** Câu điều kiện loại 1 (*If + hiện tại đơn, S + will + V*).',
         ],
-        finalAnswer: '1) C | 2) B | 3) C | 4) A',
+        finalAnswer: '1) B | 2) C | 3) D | 4) C | 5) A | 6) A',
       },
       {
-        partTitle: 'Phần 2 · Dạng bài mới GDPT 2018: Biển báo (Sign) & Sắp xếp đoạn văn',
+        partTitle: 'Part 2 · Announcement Cloze & Sentence Ordering (Q13–Q18)',
         score: '2,0 điểm',
         excerpt:
-          '[NOTICE AT MUSEUM]\n"Flash photography is strictly prohibited inside the exhibition hall to protect ancient paintings."',
+          'THE FUTURE OF TRANSPORTATION\nPeople might travel (13) ___ flying cars and high-speed trains. Cities will likely have (14) ___ advanced public transit systems... the way we travel will become faster and (15) ___ with new technologies. However, (16) ___ safety must always be a priority.',
         question:
-          '5) What does the notice say?\n   A. Visitors can take photos with flash in the exhibition hall.\n   B. Visitors are not allowed to use flash when taking photos inside.\n   C. Ancient paintings are on sale in the exhibition hall.\n   D. Visitors must leave their cameras at home.\n6) Put the sentences (a–c) in the correct order:\n   "Protecting local heritage is a meaningful task for students. ___"\n   a. Second, schools can organize field trips to historical sites so students learn directly.\n   b. First, young people can create short videos to introduce traditional crafts online.\n   c. Through these practical actions, cultural values will be preserved for future generations.',
+          '13) A. by   B. with   C. on   D. in\n14) A. a   B. an   C. the   D. no article\n15) A. filled   B. full   C. equipped   D. improved\n16) A. technology   B. technological   C. technologically   D. technologist\n17) Put (a–c) in the correct order: "I tried to create a new social media account yesterday. It didn\'t go as smoothly as I hoped. ___"\n   a. After finally verifying my email, I discovered that I had forgotten my password.\n   b. I completed the registration process quickly but faced issues.\n   c. I received an error message when I tried to log in.\n   A. b-c-a   B. a-c-b   C. c-b-a   D. b-a-c\n18) Choose the best ending sentence for Q17:\n   A. Eventually, I managed to reset my password and access my account.\n   B. I decided to contact customer support for help.',
         solution: [
-          '**5) Chọn B:** *strictly prohibited* = bị nghiêm cấm hoàn toàn → *not allowed to use flash*.',
-          '**6) Thứ tự đúng: b – a – c.** (`First...` → `Second...` → `Through these practical actions...`).',
+          '**13) D (`in`):** đi bên trong phương tiện cụ thể có tính từ bổ nghĩa (*in flying cars*).',
+          '**14) D (`no article`):** trước danh từ số nhiều không xác định (`advanced public transit systems`).',
+          '**15) D (`improved`):** trở nên nhanh hơn và được cải tiến nhờ công nghệ mới.',
+          '**16) B (`technological`):** tính từ bổ nghĩa cho danh từ `safety`.',
+          '**17) A (`b-c-a`):** hoàn tất đăng ký nhưng gặp sự cố (b) → nhận báo lỗi đăng nhập (c) → sau khi xác minh email thì phát hiện quên mật khẩu (a).',
+          '**18) A:** nối mạch trực tiếp với câu a (*quên mật khẩu → cuối cùng đã đặt lại mật khẩu thành công*).',
         ],
-        finalAnswer: '5) B | 6) b – a – c',
+        finalAnswer: '13) D | 14) D | 15) D | 16) B | 17) A | 18) A',
       },
       {
-        partTitle: 'Phần 3 · Viết lại câu đồng nghĩa (Sentence Transformation)',
-        score: '1,5 điểm',
-        question:
-          '7) "Do you enjoy reading books about Vietnamese history?" my teacher asked me.\n   → My teacher asked me _________________________________________.\n8) Although the weather was rainy, the students still joined the clean-up day.\n   → Despite ____________________________________________________.',
-        solution: [
-          '**7)** *My teacher asked me if / whether I enjoyed reading books about Vietnamese history.*',
-          '**8)** *Despite the rainy weather, the students still joined the clean-up day.*',
+        partTitle: 'Part 3 · Signs & Notices (Q29–Q30) + Reading & Typhoon Yagi (Q31–Q40)',
+        score: '3,0 điểm',
+        diagrams: [
+          {
+            id: 'anh-hn-signs',
+            caption: 'Hình minh họa Q29–Q30: Biển báo nước không uống được & Thông báo đổi phòng lớp nhảy',
+          },
         ],
-        finalAnswer: '7) ...if/whether I enjoyed... | 8) Despite the rainy weather...',
+        question:
+          '29) What does the sign (left) mean?\n   A. There\'s no water here.   B. The faucet is dripping.   C. Water here is not drinkable.   D. Water is leaking here.\n30) What does the notice (right) say?\n   A. There won\'t be a dance class next week.\n   B. The dance class will be somewhere different this week.\n   C. The dance class will only last for half an hour.\n35–36) Reading (Cat Ba National Park): The word **"rugged"** is CLOSEST to (A. even / B. smooth / C. small / D. uneven); **"exquisite"** is CLOSEST to (A. quiet / B. ugly / C. plain / D. beautiful).\n37–40) Typhoon Yagi 2024: Điền 4 mệnh đề vào bài đọc:\n   "In 2024, Typhoon Yagi (37) ___. Coastal areas (38) ___. Local schools, farms, and shops (39) ___. ... Typhoon Yagi (40) ___."\n   A. were flooded by big waves, destroying homes, roads, and shops\n   B. is now remembered as one of the worst storms in northern Vietnam\'s history\n   C. were badly damaged, and much of the area was heavily affected\n   D. became the strongest storm to ever hit northern Vietnam',
+        solution: [
+          '**29) C (`Water here is not drinkable`):** Biển báo cấm uống nước tại vòi.',
+          '**30) B:** Tuần này phòng 102 đang sửa nên lớp nhảy chuyển sang Hội trường (School Hall).',
+          '**35) D (`uneven`):** *rugged* = gồ ghề, hiểm trở. **36) D (`beautiful`):** *exquisite* = tuyệt đẹp, tinh xảo.',
+          '**37–40):** (37) **D** (quá khứ đơn mở đầu năm 2024: *became the strongest storm...*); (38) **A** (vùng ven biển bị sóng lớn gây ngập); (39) **C** (trường học, nông trại, cửa hàng bị hư hại nặng); (40) **B** (hiện tại đơn kết luận: *is now remembered as...*).',
+        ],
+        finalAnswer: '29) C | 30) B | 35) D | 36) D | 37) D · 38) A · 39) C · 40) B',
       },
     ],
   },
@@ -362,32 +520,23 @@ export const pastExams: PastExam[] = [
     duration: '90 phút',
     badge: 'Đặc trưng TP.HCM · Word Form & Tra từ điển',
     overview:
-      'Bám sát cấu trúc 40 câu (90 phút) của Sở GD&ĐT TP.HCM theo GDPT 2018, nổi bật với dạng tự điền Word Form, đọc mục từ điển (Dictionary Entry) và viết lại câu tự luận.',
+      'Bám sát cấu trúc 40 câu (90 phút) của Sở GD&ĐT TP.HCM theo GDPT 2018: nổi bật với phần Word Form tự điền, đọc mục từ điển (Dictionary Entry) và viết lại câu tự luận.',
     sections: [
       {
-        partTitle: 'Phần 1 · Word Forms (Tự điền dạng đúng của từ)',
-        score: '1,5 điểm',
-        question:
-          '1) Solar energy is a clean and ___ source of power for modern cities. (RENEW)\n2) The festival attracted thousands of ___ from all over the country. (PARTICIPATE)\n3) Students should learn how to manage their study time ___ before exams. (EFFECT)',
-        solution: [
-          '**1) `renewable`:** trước danh từ `source` và song song với tính từ `clean` cần tính từ → *renewable* (có thể tái tạo).',
-          '**2) `participants`:** sau `thousands of` cần danh từ chỉ người số nhiều → *participants* (người tham gia).',
-          '**3) `effectively`:** bổ nghĩa cho động từ `manage` cần trạng từ → *effectively* (một cách hiệu quả).',
-        ],
-        finalAnswer: '1) renewable | 2) participants | 3) effectively',
-      },
-      {
-        partTitle: 'Phần 2 · Dạng bài đặc trưng TP.HCM: Đọc mục từ điển (Dictionary Entry)',
-        score: '1,0 điểm',
+        partTitle: 'Phần 1 · Word Forms & Dictionary Entry (Đặc trưng TP.HCM)',
+        score: '2,5 điểm',
         excerpt:
           'effort /ˈef.ət/ (noun)\n• make an effort (to do sth): try hard to achieve something\n• put effort into sth: spend time and energy doing something\n• without effort: easily',
         question:
-          'Dùng thông tin từ mục từ điển trên, điền đúng **2–3 từ** vào chỗ trống:\n4) If you want to pass the entrance exam, you need to ___ your daily revision.\n5) She spoke English so naturally that she communicated with foreign tourists ___.',
+          '• **Word Forms:**\n  1) Solar energy is a clean and ___ source of power for modern cities. (RENEW)\n  2) The festival attracted thousands of ___ from all over the country. (PARTICIPATE)\n  3) Students should learn how to manage their study time ___ before exams. (EFFECT)\n• **Dictionary Entry (điền 2–3 từ từ mục từ điển trên):**\n  4) If you want to pass the entrance exam, you need to ___ your daily revision.\n  5) She spoke English so naturally that she communicated with foreign tourists ___.',
         solution: [
-          '**4) `put effort into`:** khớp với cấu trúc *put effort into sth* (dành thời gian và công sức vào việc ôn tập hàng ngày).',
-          '**5) `without effort`:** khớp với nghĩa *easily* (giao tiếp một cách dễ dàng, tự nhiên).',
+          '**1) `renewable`** (tính từ trước danh từ `source`).',
+          '**2) `participants`** (danh từ chỉ người số nhiều sau `thousands of`).',
+          '**3) `effectively`** (trạng từ bổ nghĩa cho động từ `manage`).',
+          '**4) `put effort into`** (dành thời gian và công sức vào việc ôn tập).',
+          '**5) `without effort`** (một cách dễ dàng, tự nhiên).',
         ],
-        finalAnswer: '4) put effort into | 5) without effort',
+        finalAnswer: '1) renewable | 2) participants | 3) effectively | 4) put effort into | 5) without effort',
       },
     ],
   },

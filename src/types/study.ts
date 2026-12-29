@@ -75,7 +75,9 @@ export type DiagramId =
   | 'dn2025-parabola'
   | 'dn2025-geometry'
   | 'dn2025-crow-cylinder'
-  | 'anh-hn-signs';
+  | 'anh-hn-signs'
+  | 'ag2025-coil'
+  | 'na2025-bowl';
 
 export interface PastExamSection {
   partTitle: string;
@@ -92,7 +94,7 @@ export interface PastExam {
   subject: SubjectId;
   year: string; // e.g., "2026–2027", "2025–2026", "2024–2025"
   examDate: string; // e.g., "08/06/2025"
-  region: 'Hà Nội' | 'TP.HCM' | 'Đà Nẵng';
+  region: string;
   sourcePdf?: string;
   title: string;
   duration: string;

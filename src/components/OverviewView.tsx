@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, CheckCircle2, ClipboardCheck, FileText, Layers } from 'lucide-react';
-import { allTopics, examBlueprints, pastExams, subjectMeta } from '../data';
+import { allTopics, examBlueprints, subjectMeta } from '../data';
 import type { SubjectId } from '../types/study';
 import { RichText } from './RichText';
 
@@ -44,8 +44,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
               Tổng hợp đầy đủ {totalTopics} chuyên đề cốt lõi cho 3 môn thi công lập Toán, Ngữ Văn và
-              Tiếng Anh theo Chương trình GDPT 2018, kèm {pastExams.length} bộ đề thi chính thức hai
-              năm gần nhất (2024–2026) của Hà Nội & TP.HCM có lời giải chi tiết.
+              Tiếng Anh theo Chương trình GDPT 2018, kèm kho 141 bộ đề thi chính thức & thi thử
+              (Hà Nội, TP.HCM, Đà Nẵng, An Giang, Nghệ An, toàn quốc & Chuyên Anh) có lời giải chi
+              tiết và 15 hình vẽ SVG chuẩn tọa độ.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button
@@ -62,7 +63,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
               >
                 <FileText className="h-4 w-4" />
-                Xem đề thi 2024–2026
+                Mở kho 141 đề thi
               </button>
               <button
                 type="button"

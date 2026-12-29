@@ -9,7 +9,7 @@ import {
   Menu,
   X,
 } from 'lucide-react';
-import { allTopics, pastExams, subjectMeta } from './data';
+import { allTopics, subjectMeta } from './data';
 import type { SubjectId } from './types/study';
 import { OverviewView } from './components/OverviewView';
 import { TopicDetailView } from './components/TopicDetailView';
@@ -163,7 +163,7 @@ export default function App() {
               }`}
             >
               <FileText className="h-4 w-4" />
-              Đề thi 2024–2026 ({pastExams.length})
+              Kho đề thi (141)
             </button>
             <button
               type="button"

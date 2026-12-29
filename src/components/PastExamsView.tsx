@@ -1,26 +1,87 @@
-import React, { useState, useMemo } from 'react';
-import { Calendar, Clock, Eye, EyeOff, FileCheck, MapPin, Printer } from 'lucide-react';
-import { pastExams, subjectMeta } from '../data';
-import type { SubjectId } from '../types/study';
+import React, { useState, useMemo, useEffect } from 'react';
+import {
+  Calendar,
+  Clock,
+  Eye,
+  EyeOff,
+  FileCheck,
+  Loader2,
+  MapPin,
+  Printer,
+  Search,
+} from 'lucide-react';
+import { pastExams as flagshipExams, subjectMeta } from '../data';
+import type { PastExam, SubjectId } from '../types/study';
 import { RichText } from './RichText';
 import { ExamDiagram } from './ExamDiagram';
 
+type RegionGroup = 'all' | 'Hà Nội' | 'TP.HCM' | 'Đà Nẵng' | 'Tỉnh/thành khác' | 'Chuyên Anh' | 'Toàn quốc';
+
+const PAGE_SIZE = 20;
+
 export const PastExamsView: React.FC = () => {
+  const [extraExams, setExtraExams] = useState<PastExam[]>([]);
+  const [loadingExtra, setLoadingExtra] = useState(true);
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
-  const [regionFilter, setRegionFilter] = useState<'all' | 'Hà Nội' | 'TP.HCM' | 'Đà Nẵng'>('all');
-  const [selectedId, setSelectedId] = useState<string>(pastExams[0].id);
+  const [regionFilter, setRegionFilter] = useState<RegionGroup>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [selectedId, setSelectedId] = useState<string>(flagshipExams[0].id);
   const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
 
+  useEffect(() => {
+    let active = true;
+    fetch('/data/extracted-exams.json')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data: PastExam[]) => {
+        if (active && Array.isArray(data)) {
+          setExtraExams(data);
+        }
+      })
+      .catch(() => {
+        // Fallback to flagship exams if offline
+      })
+      .finally(() => {
+        if (active) setLoadingExtra(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allExams = useMemo(() => [...flagshipExams, ...extraExams], [extraExams]);
+
   const filteredExams = useMemo(() => {
-    return pastExams.filter((exam) => {
+    const q = searchQuery.trim().toLowerCase();
+    return allExams.filter((exam) => {
       const matchSub = subjectFilter === 'all' || exam.subject === subjectFilter;
-      const matchReg = regionFilter === 'all' || exam.region === regionFilter;
-      return matchSub && matchReg;
+      if (!matchSub) return false;
+
+      let matchReg = true;
+      if (regionFilter === 'Hà Nội') matchReg = exam.region === 'Hà Nội';
+      else if (regionFilter === 'TP.HCM') matchReg = exam.region === 'TP.HCM';
+      else if (regionFilter === 'Đà Nẵng') matchReg = exam.region === 'Đà Nẵng';
+      else if (regionFilter === 'Chuyên Anh') matchReg = exam.region === 'Chuyên Anh';
+      else if (regionFilter === 'Toàn quốc') matchReg = exam.region === 'Toàn quốc';
+      else if (regionFilter === 'Tỉnh/thành khác') {
+        matchReg = !['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Chuyên Anh', 'Toàn quốc'].includes(
+          exam.region
+        );
+      }
+      if (!matchReg) return false;
+
+      if (!q) return true;
+      return (
+        exam.title.toLowerCase().includes(q) ||
+        exam.region.toLowerCase().includes(q) ||
+        exam.overview.toLowerCase().includes(q) ||
+        (exam.sourcePdf ?? '').toLowerCase().includes(q)
+      );
     });
-  }, [subjectFilter, regionFilter]);
+  }, [allExams, subjectFilter, regionFilter, searchQuery]);
 
   const currentExam =
-    filteredExams.find((e) => e.id === selectedId) ?? filteredExams[0] ?? pastExams[0];
+    filteredExams.find((e) => e.id === selectedId) ?? filteredExams[0] ?? flagshipExams[0];
 
   const meta = subjectMeta[currentExam.subject];
 
@@ -36,23 +97,50 @@ export const PastExamsView: React.FC = () => {
     setOpenSolutions(next);
   };
 
+  const visibleExams = filteredExams.slice(0, visibleCount);
+
   return (
     <div className="mx-auto max-w-7xl pb-16">
       <div className="no-print border-b border-slate-200 pb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
-          Kho đề thi vào 10 hai năm gần nhất (2024–2026)
-        </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Tuyển chọn đề thi chính thức và đề bám sát ma trận chuẩn Hà Nội – TP.HCM (Toán, Ngữ Văn,
-          Tiếng Anh) kèm lời giải chi tiết ẩn/hiện từng phần.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+              Kho đề thi tuyển sinh vào 10 ({allExams.length} bộ đề)
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Trích xuất đầy đủ từ 10 tài liệu PDF tuyển sinh 2024–2027 (Toán, Ngữ Văn, Tiếng Anh &
+              Chuyên Anh), gồm 11 đề trọng điểm có 15 hình vẽ SVG chuẩn tọa độ + 130 đề luyện tập
+              nguyên văn.
+            </p>
+          </div>
+          {loadingExtra && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              Đang tải thêm 130 bộ đề từ PDF...
+            </span>
+          )}
+        </div>
 
-        {/* Filters */}
+        {/* Search & Filters */}
         <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="relative w-full sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              placeholder="Tìm tỉnh, trường, tên đề, PDF..."
+              className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-[#0F172A] placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
+            />
+          </div>
+
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { id: 'all', label: `Tất cả (${pastExams.length})` },
+                { id: 'all', label: `Tất cả (${allExams.length})` },
                 { id: 'toan', label: 'Toán' },
                 { id: 'van', label: 'Ngữ Văn' },
                 { id: 'anh', label: 'Tiếng Anh' },
@@ -61,7 +149,10 @@ export const PastExamsView: React.FC = () => {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setSubjectFilter(item.id)}
+                onClick={() => {
+                  setSubjectFilter(item.id);
+                  setVisibleCount(PAGE_SIZE);
+                }}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   subjectFilter === item.id
                     ? 'border-[#0F172A] bg-[#0F172A] text-white'
@@ -76,12 +167,25 @@ export const PastExamsView: React.FC = () => {
           <span className="hidden h-4 w-px bg-slate-200 sm:inline-block" />
 
           <div className="flex flex-wrap gap-1.5">
-            {(['all', 'Hà Nội', 'TP.HCM', 'Đà Nẵng'] as const).map((reg) => (
+            {(
+              [
+                'all',
+                'Hà Nội',
+                'TP.HCM',
+                'Đà Nẵng',
+                'Tỉnh/thành khác',
+                'Chuyên Anh',
+                'Toàn quốc',
+              ] as RegionGroup[]
+            ).map((reg) => (
               <button
                 key={reg}
                 type="button"
-                onClick={() => setRegionFilter(reg)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                onClick={() => {
+                  setRegionFilter(reg);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                   regionFilter === reg
                     ? 'border-slate-800 bg-slate-100 text-[#0F172A]'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -96,13 +200,17 @@ export const PastExamsView: React.FC = () => {
 
       {filteredExams.length === 0 ? (
         <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
-          Chưa có đề thi khớp bộ lọc hiện tại. Hãy chọn "Mọi khu vực" hoặc "Tất cả".
+          Không tìm thấy đề thi khớp bộ lọc hiện tại. Hãy xóa từ khóa tìm kiếm hoặc chọn "Mọi khu
+          vực".
         </div>
       ) : (
-        <div className="mt-6 grid gap-8 lg:grid-cols-[310px_1fr]">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[320px_1fr]">
           {/* Exam List Sidebar */}
           <aside className="no-print space-y-2 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
-            {filteredExams.map((exam) => {
+            <div className="px-1 text-[11px] font-semibold text-slate-500">
+              Hiển thị {visibleExams.length} / {filteredExams.length} đề phù hợp
+            </div>
+            {visibleExams.map((exam) => {
               const eMeta = subjectMeta[exam.subject];
               const isActive = exam.id === currentExam.id;
               return (
@@ -139,6 +247,17 @@ export const PastExamsView: React.FC = () => {
                 </button>
               );
             })}
+
+            {visibleCount < filteredExams.length && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="w-full rounded-lg border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Tải thêm {Math.min(PAGE_SIZE, filteredExams.length - visibleCount)} đề nữa (còn{' '}
+                {filteredExams.length - visibleCount})
+              </button>
+            )}
           </aside>
 
           {/* Exam Reader */}

@@ -536,5 +536,55 @@ function renderSvg(id: DiagramId): React.ReactNode {
           </g>
         </svg>
       );
+
+    case 'ag2025-coil':
+      return (
+        <svg viewBox="0 0 380 205" className="h-auto w-full" role="img" aria-label="Cuộn thép hình trụ rỗng An Giang 2025">
+          {/* Outer cylinder body */}
+          <path d="M125,35 L255,35 A32,68 0 0,1 255,171 L125,171" fill="#CBD5E1" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Left face outer ellipse */}
+          <ellipse cx="125" cy="103" rx="32" ry="68" fill="#E2E8F0" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Left face inner hole ellipse */}
+          <ellipse cx="125" cy="103" rx="11" ry="23" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="1.6" />
+          {/* Dimension arrows */}
+          <line x1="125" y1="20" x2="255" y2="20" stroke="#0F172A" strokeWidth="1.3" />
+          <line x1="125" y1="15" x2="125" y2="25" stroke="#0F172A" strokeWidth="1.3" />
+          <line x1="255" y1="15" x2="255" y2="25" stroke="#0F172A" strokeWidth="1.3" />
+          <text x="190" y="15" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">Khổ ngang L = 1,25 m</text>
+          {/* Outer diameter */}
+          <line x1="305" y1="35" x2="305" y2="171" stroke="#DC2626" strokeWidth="1.4" />
+          <line x1="299" y1="35" x2="311" y2="35" stroke="#DC2626" strokeWidth="1.4" />
+          <line x1="299" y1="171" x2="311" y2="171" stroke="#DC2626" strokeWidth="1.4" />
+          <text x="313" y="107" fontSize="11.5" fontWeight="700" fill="#DC2626">D = 1,8 m</text>
+          {/* Inner diameter */}
+          <line x1="72" y1="80" x2="72" y2="126" stroke="#1D4ED8" strokeWidth="1.4" />
+          <line x1="66" y1="80" x2="78" y2="80" stroke="#1D4ED8" strokeWidth="1.4" />
+          <line x1="66" y1="126" x2="78" y2="126" stroke="#1D4ED8" strokeWidth="1.4" />
+          <text x="12" y="107" fontSize="11" fontWeight="700" fill="#1D4ED8">d = 0,6 m</text>
+          <text x="190" y="194" textAnchor="middle" fontSize="11" fontWeight="600" fill="#475569">Khối lượng riêng thép: 7 850 kg/m³</text>
+        </svg>
+      );
+
+    case 'na2025-bowl':
+      return (
+        <svg viewBox="0 0 380 195" className="h-auto w-full" role="img" aria-label="Bình trụ nước chè xanh và bát nửa hình cầu">
+          {/* Left: Cylindrical bottle R=4, h=10 */}
+          <path d="M52,38 L52,158 A36,10 0 0,0 124,158 L124,38" fill="#BBF7D0" fillOpacity="0.65" stroke="#166534" strokeWidth="1.8" />
+          <ellipse cx="88" cy="38" rx="36" ry="10" fill="#DCFCE7" stroke="#166534" strokeWidth="1.6" />
+          <line x1="88" y1="158" x2="124" y2="158" stroke="#166534" strokeWidth="1.4" />
+          <text x="88" y="178" textAnchor="middle" fontSize="11" fontWeight="700" fill="#166534">Bình trụ: R = 4 cm, h = 10 cm</text>
+          {/* Arrow */}
+          <path d="M148,100 L192,100" stroke="#0F172A" strokeWidth="2" />
+          <polygon points="196,100 187,95 187,105" fill="#0F172A" />
+          <text x="170" y="90" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#475569">Đổ sang</text>
+          {/* Right: Hemisphere bowl R=6 */}
+          <path d="M218,86 A64,64 0 0,0 346,86 Z" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="1.8" />
+          <ellipse cx="282" cy="86" rx="64" ry="14" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.6" />
+          <line x1="282" y1="86" x2="346" y2="86" stroke="#DC2626" strokeWidth="1.5" />
+          <circle cx="282" cy="86" r="2.8" fill="#DC2626" />
+          <text x="314" y="80" textAnchor="middle" fontSize="11" fontWeight="700" fill="#DC2626">R = 6 cm</text>
+          <text x="282" y="178" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1D4ED8">Bát nửa hình cầu (R = 6 cm)</text>
+        </svg>
+      );
   }
 }

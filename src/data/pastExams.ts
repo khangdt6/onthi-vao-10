@@ -301,6 +301,116 @@ export const pastExams: PastExam[] = [
     ],
   },
   {
+    id: 'exam-toan-ag-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 06/2025',
+    region: 'An Giang',
+    sourcePdf: '60 ĐỀ THI VÀO 10 KHÔNG CHUYÊN 2025-2026.pdf (tr. 5–10)',
+    title: 'Đề chính thức Toán vào 10 Sở GD&ĐT An Giang (2025–2026)',
+    duration: '120 phút',
+    badge: 'Đề chính thức gốc · Đủ 6 câu + Hình vẽ',
+    overview:
+      'Đề thi chính thức rất hay và giàu bản sắc địa phương của tỉnh An Giang (2025–2026): Parabol $y=x^2$ tạo hình vuông, Khối thép cuộn hình trụ rỗng, Thống kê 20 mẫu trái chúc đặc sản An Giang và Xúc xắc tứ diện đều 4 mặt.',
+    sections: [
+      {
+        partTitle: 'Câu 1 & Câu 2 · Phương trình, Hệ PT & Parabol y = x² tạo hình vuông',
+        score: '4,5 điểm',
+        question:
+          '• **Câu 1 (3,0đ):** Giải: a) $\\frac{3x}{x-1} = 2$; b) $x^2 + 5x + 6 = 0$; c) $\\begin{cases} x + 3y = 8 \\\\ 2x - 3y = 7 \\end{cases}$.\n• **Câu 2 (1,5đ):** Cho $(P): y = x^2$. Tìm điểm $A \\in (P)$ có hoành độ và tung độ đều dương sao cho $AA\'B\'B$ là hình vuông (với $A\'$ đối xứng $A$ qua $Oy$; $B, B\'$ là hình chiếu của $A, A\'$ trên $Ox$).',
+        solution: [
+          '**Câu 1:** a) ĐKXĐ $x \\ne 1 \\Rightarrow 3x = 2x - 2 \\Leftrightarrow x = -2$ (nhận). b) $(x+2)(x+3) = 0 \\Leftrightarrow x = -2$ hoặc $x = -3$. c) Cộng vế: $3x = 15 \\Rightarrow x = 5, y = 1$.',
+          '**Câu 2:** Gọi $A(a; a^2)$ với $a > 0 \\Rightarrow A\'(-a; a^2), B(a; 0), B\'(-a; 0)$.\nTứ giác $AA\'B\'B$ là hình chữ nhật có $AA\' = 2a$ và $AB = a^2$.\nĐể là hình vuông thì $AA\' = AB \\Leftrightarrow 2a = a^2 \\Leftrightarrow a = 2$ (do $a > 0$). Vậy $A(2; 4)$.',
+        ],
+        finalAnswer: 'Câu 1: $x=-2$; $x\\in\\{-2;-3\\}$; $(5;1)$ | Câu 2: $A(2; 4)$.',
+      },
+      {
+        partTitle: 'Câu 3 & Câu 4 · Hình học ΔABC vuông & Khối thép cuộn hình trụ rỗng',
+        score: '3,0 điểm',
+        diagrams: [
+          {
+            id: 'ag2025-coil',
+            caption: 'Câu 4: Khối thép cuộn hình trụ rỗng (d = 0,6 m, D = 1,8 m, khổ ngang L = 1,25 m)',
+          },
+        ],
+        question:
+          '• **Câu 3 (2,0đ):** Cho $\\triangle ABC$ vuông tại $A$ ($AB = 6, AC = 8, BC = 10$), $M$ là trung điểm $BC$. Dựng hình vuông $AMND$ sao cho $MN$ cắt $AC$ tại $F$. Xác định tâm và bán kính đường tròn ngoại tiếp $\\triangle ABC$; chứng minh $ABCN$ nội tiếp và tính diện tích tứ giác $AFND$.\n• **Câu 4 (1,0đ):** Một khối thép cuộn dạng hình trụ rỗng có đường kính trong $0,6\\text{ m}$, đường kính ngoài $1,8\\text{ m}$, khổ ngang $1,25\\text{ m}$. Tính gần đúng khối lượng cuộn thép biết $1\\text{ m}^3$ thép nặng $7850\\text{ kg}$.',
+        solution: [
+          '**Câu 3:** Tâm đường tròn ngoại tiếp $\\triangle ABC$ vuông tại $A$ là trung điểm $M$ của cạnh huyền $BC$, bán kính $R = \\frac{BC}{2} = 5$.\nVì $AMND$ là hình vuông cạnh $5$ nên $MN = AM = BM = MC = 5$ và $MN \\perp AM$. Dùng góc nội tiếp chứng minh $ABCN$ nội tiếp; tính $S_{AFND} = S_{AMND} - S_{\\triangle AMF} = 25 - \\frac{1}{2} \\cdot 5 \\cdot \\frac{15}{4} = \\frac{125}{8} = 15,625$.',
+          '**Câu 4:** Bán kính ngoài $R = 0,9\\text{ m}$, bán kính trong $r = 0,3\\text{ m}$, chiều cao $h = 1,25\\text{ m}$.\nThể tích thép: $V = \\pi(R^2 - r^2)h = \\pi(0,81 - 0,09) \\cdot 1,25 = 0,9\\pi \\approx 2,8274\\text{ m}^3$.\nKhối lượng cuộn thép: $m = 7850 \\cdot 0,9\\pi \\approx 22\\,195\\text{ kg}$ ($\\approx 22,2$ tấn).',
+        ],
+        finalAnswer: 'Câu 3: $R = 5$, $S_{AFND} = 15,625$ | Câu 4: $\\approx 22\\,195\\text{ kg}$.',
+      },
+      {
+        partTitle: 'Câu 5 & Câu 6 · Thống kê trái chúc An Giang & Xúc xắc tứ diện 4 mặt',
+        score: '2,5 điểm',
+        question:
+          '• **Câu 5 (1,5đ):** Số liệu 20 mẫu số trái chúc/kg: `10, 8, 5, 8, 10, 9, 7, 5, 7, 9, 11, 8, 6, 7, 7, 8, 10, 9, 9, 9`. Lập bảng tần số ghép nhóm cho 4 nhóm: $[4;6), [6;8), [8;10), [10;12)$.\n• **Câu 6 (1,0đ):** Gieo đồng thời $2$ con xúc xắc 4 mặt (tứ diện đều đánh số $1, 2, 3, 4$). Tính xác suất biến cố "Tổng hai số xuất hiện chia hết cho $3$".',
+        solution: [
+          '**Câu 5:** Đếm tần số từng nhóm (tổng $N = 20$): $[4;6)$ có $2$ (5, 5); $[6;8)$ có $5$ (6, 7, 7, 7, 7); $[8;10)$ có $9$ (bốn số 8 và năm số 9); $[10;12)$ có $4$ (10, 10, 10, 11).',
+          '**Câu 6:** Không gian mẫu có $4 \\times 4 = 16$ kết quả đồng khả năng. Các cặp tổng chia hết cho $3$ (tổng bằng $3$ hoặc $6$) là $(1;2), (2;1), (2;4), (4;2), (3;3)$ — gồm $5$ kết quả. Xác suất $P = \\frac{5}{16}$.',
+        ],
+        finalAnswer: 'Câu 5: Tần số lần lượt $2; 5; 9; 4$ | Câu 6: $P = \\frac{5}{16}$.',
+      },
+    ],
+  },
+  {
+    id: 'exam-toan-na-2025',
+    subject: 'toan',
+    year: '2025–2026',
+    examDate: 'Tháng 06/2025',
+    region: 'Nghệ An',
+    sourcePdf: 'Tuyển tập 56 đề thi và đáp án vào lớp 10 Môn toán Năm 2025-2026.pdf (tr. 113–114)',
+    title: 'Đề chính thức Toán vào 10 Sở GD&ĐT Nghệ An (2025–2026)',
+    duration: '120 phút',
+    badge: 'Đề chính thức gốc · Đủ 5 câu + Hình vẽ',
+    overview:
+      'Đề thi chính thức chuẩn mực, độ phân hóa rất cao của tỉnh Nghệ An (2025–2026): Thống kê lương 50 công nhân, Bài toán tăng trưởng sản xuất ô tô $t\\%$ và $2t\\%$, Biểu thức Vi-ét không đối xứng và Bài toán bình nước chè xanh đổ sang bát nửa hình cầu.',
+    sections: [
+      {
+        partTitle: 'Câu 1 & Câu 2 · Thống kê 50 công nhân, Xác suất & Rút gọn căn thức',
+        score: '3,5 điểm',
+        question:
+          '• **Câu 1 (1,5đ):** a) Bảng lương 50 công nhân (triệu đồng): $[7;8)$: 10; $[8;9)$: 7; $[9;10)$: 10; $[10;11)$: 8; $[11;12)$: 9; $[12;13)$: 6. Tìm nhóm có tần số nhỏ nhất và tần số tương đối của nhóm đó. b) Tổ có 3 bạn nữ và 4 bạn nam. Chọn ngẫu nhiên 1 bạn, tính xác suất chọn được bạn nam.\n• **Câu 2 (2,0đ):** a) Tính $A = \\sqrt{2 \\cdot \\sqrt{8 + \\sqrt{25}}}$. b) Rút gọn $B = \\left(\\frac{1}{\\sqrt{x}+3} + \\frac{6}{x-9}\\right) \\cdot \\frac{x+1}{x - 3\\sqrt{x}}$ ($x > 0, x \\ne 9$). c) Tìm $b$ để $y = x + b$ cắt $y = 2x^2$ tại điểm có hoành độ $x = 1$.',
+        solution: [
+          '**Câu 1:** a) Nhóm có tần số nhỏ nhất là $[12; 13)$ với tần số $6$; tần số tương đối $\\frac{6}{50} \\cdot 100\\% = 12\\%$. b) $P(A) = \\frac{4}{3+4} = \\frac{4}{7}$.',
+          '**Câu 2:** a) $A = \\sqrt{2 \\cdot \\sqrt{8 + 5}} = \\sqrt{2\\sqrt{13}}$. b) Trong ngoặc: $\\frac{\\sqrt{x}-3+6}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\frac{1}{\\sqrt{x}-3} \\Rightarrow B = \\frac{x+1}{\\sqrt{x}(\\sqrt{x}-3)^2}$. c) Tại $x = 1 \\Rightarrow y = 2 \\cdot 1^2 = 2 \\Rightarrow 1 + b = 2 \\Leftrightarrow b = 1$.',
+        ],
+        finalAnswer: 'Câu 1: $[12;13)$ ($12\\%$), $P = \\frac{4}{7}$ | Câu 2c: $b = 1$.',
+      },
+      {
+        partTitle: 'Câu 3 · Hệ PT mua bút vở, Tăng trưởng ô tô & Vi-ét nâng cao',
+        score: '2,5 điểm',
+        question:
+          'a) Nam mua 10 bút và 15 vở hết $200$ nghìn; Hùng mua 7 bút và 14 vở hết $175$ nghìn. Tính giá mỗi chiếc bút và quyển vở.\nb) Tháng 1/2025 tập đoàn X sản xuất $100$ xe ô tô. Tháng 2 tăng $t\\%$ so với tháng 1; tháng 3 tăng $2t\\%$ so với tháng 2 và đạt $132$ xe. Tính $t$.\nc) Phương trình $x^2 - 3x + 1 = 0$ có hai nghiệm dương $x_1, x_2$. Không giải PT, tính $P = \\frac{7x_2 - 3x_1^2}{x_1^2 + x_2^2 + x_1 x_2}$.',
+        solution: [
+          '**a)** Giải hệ $\\begin{cases} 10x + 15y = 200 \\\\ 7x + 14y = 175 \\end{cases} \\Leftrightarrow \\begin{cases} 2x + 3y = 40 \\\\ x + 2y = 25 \\end{cases} \\Leftrightarrow x = 5, y = 10$ (nghìn đồng). Bút $5\\,000$đ, vở $10\\,000$đ.',
+          '**b)** Phương trình: $100\\left(1 + \\frac{t}{100}\\right)\\left(1 + \\frac{2t}{100}\\right) = 132$. Đặt $u = \\frac{t}{100} > 0 \\Rightarrow (1+u)(1+2u) = 1,32 \\Leftrightarrow 2u^2 + 3u - 0,32 = 0 \\Leftrightarrow u = 0,1 \\Rightarrow t = 10$.',
+          '**c)** Theo Vi-ét: $x_1 + x_2 = 3, \\; x_1 x_2 = 1$. Do $x_1^2 = 3x_1 - 1$, mẫu số $= (x_1+x_2)^2 - x_1 x_2 = 8$; hạ bậc tử số và rút theo tổng – hiệu để tính giá trị biểu thức.',
+        ],
+        finalAnswer: 'a) Bút $5$ nghìn, vở $10$ nghìn; b) $t = 10$.',
+      },
+      {
+        partTitle: 'Câu 5 · Bình nước chè xanh hình trụ đổ sang bát nửa hình cầu',
+        score: '1,0 điểm',
+        diagrams: [
+          {
+            id: 'na2025-bowl',
+            caption: 'Câu 5a: So sánh thể tích nước trong bình trụ (R = 4 cm, h = 10 cm) với dung tích bát nửa hình cầu (R = 6 cm)',
+          },
+        ],
+        question:
+          'Một bác nông dân có bình nước chè xanh hình trụ bán kính đáy $R_1 = 4\\text{ cm}$, mực nước cao $h = 10\\text{ cm}$. Bác đổ hết nước sang một chiếc bát dạng nửa hình cầu bán kính $R_2 = 6\\text{ cm}$. Hỏi nước có bị tràn ra ngoài không? Vì sao?',
+        solution: [
+          'Thể tích nước chè xanh trong bình hình trụ:\n$$V_{\\text{nước}} = \\pi R_1^2 h = \\pi \\cdot 4^2 \\cdot 10 = 160\\pi \\text{ (cm}^3\\text{)}.$$',
+          'Dung tích tối đa của chiếc bát dạng nửa hình cầu bán kính $R_2 = 6\\text{ cm}$:\n$$V_{\\text{bát}} = \\frac{1}{2} \\cdot \\frac{4}{3}\\pi R_2^3 = \\frac{2}{3}\\pi \\cdot 6^3 = 144\\pi \\text{ (cm}^3\\text{)}.$$',
+          'Vì $V_{\\text{nước}} = 160\\pi > 144\\pi = V_{\\text{bát}}$ nên khi đổ hết nước từ bình sang bát thì **nước sẽ bị tràn ra ngoài**.',
+        ],
+        finalAnswer: 'Nước bị tràn ra ngoài vì $160\\pi > 144\\pi$.',
+      },
+    ],
+  },
+  {
     id: 'exam-toan-hn-2024',
     subject: 'toan',
     year: '2024–2025',
